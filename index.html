@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CWTC 小学互动练习中心 · Primary Interactive Teacher Hub</title>
+  <meta name="description" content="CW Tuition Centre SJKC 一至六年级（S1–S6）互动练习与教师备课共享平台：概念实验室、逐页全题练习、教师模式与一键分享。" />
+  <link rel="stylesheet" href="assets/hub.css" />
+</head>
+<body>
+  <header class="hub-header">
+    <div class="hub-header-inner">
+      <div class="hub-brand">
+        <div class="brand-mark">CW</div>
+        <div class="brand-text">
+          <h1>CWTC 小学互动练习中心</h1>
+          <p id="hdr-sub">SJKC S1–S6 教师共享与学生互动练习平台 · 支持在线与离线使用</p>
+        </div>
+      </div>
+      <div class="hub-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-lang" onclick="toggleLang()">EN + 中文</button>
+        <a class="btn btn-ghost btn-sm" id="btn-drive-root" target="_blank" rel="noopener">📂 Google Drive 总目录</a>
+        <button class="btn btn-primary btn-sm" onclick="copyHubLink()">🔗 复制平台链接给老师</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h2 id="hero-title">把每一页小学教材，变成随手可分享的互动课堂。</h2>
+        <p id="hero-desc">
+          专为 CW Tuition Centre 老师打造：涵盖 <b>S1–S6 核心 V1–V4 教材</b>。每本已转化练习册皆包含<b>概念互动实验室</b>、<b>逐页全题自动批改</b>、<b>教师授课模式（含白板画笔与完整解析）</b>及<b>单页直达分享链接</b>，在浏览器或 Google Drive 同步文件夹皆可直接打开。
+        </p>
+      </div>
+      <div class="hero-stats" id="hero-stats"></div>
+    </section>
+
+    <!-- Live Interactive Workbooks -->
+    <section aria-labelledby="live-heading">
+      <div class="sec-head">
+        <h3 id="live-heading">✨ 已上线互动练习册 · Ready to Teach</h3>
+        <p id="live-sub">Phase 1 标杆验证：完整转化 S4 数学 V1（单元 1 &amp; 单元 2 共 33 页 242 题）+ 整合既有互动教材</p>
+      </div>
+      <div class="live-grid" id="live-grid"></div>
+    </section>
+
+    <!-- Full S1-S6 Core Library -->
+    <section aria-labelledby="lib-heading">
+      <div class="sec-head">
+        <h3 id="lib-heading">📚 S1–S6 核心教材总库（V1–V4 + 历史）</h3>
+        <p id="lib-sub">按年级、科目与册数即时检索全部核心教材，可直达 Google Drive 原档或追踪转化进度</p>
+      </div>
+
+      <div class="explorer-shell">
+        <div class="filter-bar">
+          <div class="filter-row">
+            <div class="pill-group" id="grade-pills"></div>
+            <input class="search-inp" id="search-inp" type="search" placeholder="🔍 搜索单元、课本名或老师缩写 (如 ANJ, LWK)..." oninput="renderSources(true)" />
+          </div>
+          <div class="filter-row">
+            <div class="pill-group" id="subject-pills"></div>
+            <div class="pill-group" id="vol-pills"></div>
+          </div>
+        </div>
+
+        <div class="lib-summary" id="lib-summary"></div>
+        <div class="source-list" id="source-list"></div>
+        <div class="load-more-wrap" id="load-more-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <span>CW Tuition Centre · Primary Interactive Learning Platform (Offline-Ready &amp; GitHub Pages Ready)</span>
+    <span>提示：点击任何单元的「复制学生链接」即可贴到 WhatsApp / Google Classroom 直接派发作业。</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/curriculum-data.js"></script>
+  <script>
+    const CAT = window.CWTC_CATALOG;
+    let bilingual = false;
+    let selGrade = 'ALL';
+    let selSubj = 'ALL';
+    let selVol = 'ALL';
+    let visibleCount = 30;
+
+    const SUBJ_MAP = Object.fromEntries(CAT.subjects.map(s => [s.id, s]));
+    const GRADE_MAP = Object.fromEntries(CAT.grades.map(g => [g.id, g]));
+
+    document.getElementById('btn-drive-root').href = CAT.driveRootUrl;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function absUrl(rel) {
+      try { return new URL(rel, window.location.href).href; }
+      catch (e) { return rel; }
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard?.writeText(text).then(
+        () => showToast(`✓ 已复制${label}！`),
+        () => showToast(`链接：${text}`)
+      );
+    }
+
+    function copyHubLink() {
+      copyText(window.location.href.split('#')[0], '教师中心链接');
+    }
+
+    function toggleLang() {
+      bilingual = !bilingual;
+      document.getElementById('btn-lang').textContent = bilingual ? '中文 Only' : 'EN + 中文';
+      document.getElementById('hero-title').textContent = bilingual
+        ? 'Transform Every Primary Workbook Page into Shareable Interactive Practice.'
+        : '把每一页小学教材，变成随手可分享的互动课堂。';
+      renderHeroStats();
+      renderLiveCards();
+      renderFilters();
+      renderSources(false);
+    }
+
+    function renderHeroStats() {
+      const totalPages = CAT.interactive.reduce((s, x) => s + x.pages, 0);
+      const totalQs = CAT.interactive.reduce((s, x) => s + x.questions, 0);
+      document.getElementById('hero-stats').innerHTML = `
+        <div class="h-stat"><div class="h-stat-num">${CAT.interactive.length}</div><div class="h-stat-lbl">${bilingual ? 'Live Interactive Sets' : '已上线互动单元'}</div></div>
+        <div class="h-stat"><div class="h-stat-num">${totalPages} 页 · ${totalQs} 题</div><div class="h-stat-lbl">${bilingual ? 'Interactive Pages & Qs' : '已转化互动页数与题目'}</div></div>
+        <div class="h-stat"><div class="h-stat-num">${CAT.sources.length}</div><div class="h-stat-lbl">${bilingual ? 'S1–S6 Core Files Indexed' : 'S1–S6 核心总库档案'}</div></div>
+      `;
+    }
+
+    function renderLiveCards() {
+      document.getElementById('live-grid').innerHTML = CAT.interactive.map(item => {
+        const subj = SUBJ_MAP[item.subject] || { zh: item.subject, en: item.subject, color: '#334155' };
+        const gr = GRADE_MAP[item.grade] || { zh: item.grade, en: item.grade };
+        const qjHtml = item.quickJumps.length ? `
+          <div class="quick-jumps">
+            ${item.quickJumps.map(q => `<a class="qj-link" href="${item.href}${q.hash}">${q.label}</a>`).join('')}
+          </div>` : '';
+        return `
+          <article class="live-card ${item.featured ? 'featured' : ''}">
+            <div class="card-meta-row">
+              <div class="tag-group">
+                <span class="tag tag-live">● ${bilingual ? 'Interactive Ready' : '已上线互动'}</span>
+                <span class="tag">${item.grade} ${gr.zh} · ${item.volume}</span>
+                <span class="tag tag-subj" style="background:${subj.color}">${subj.zh} ${subj.id}</span>
+              </div>
+              <span style="font-size:0.75rem;font-weight:800;color:var(--muted);">${item.format}</span>
+            </div>
+            <div>
+              <h4>${item.title}</h4>
+              <p class="card-desc">${item.subtitle}</p>
+            </div>
+            <div class="card-metrics">
+              <span>📖 ${item.pages} ${bilingual ? 'pages' : '页'}</span>
+              <span>✍️ ${item.questions} ${bilingual ? 'questions' : '道互动题'}</span>
+            </div>
+            ${qjHtml}
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="${item.href}">🎓 ${bilingual ? 'Student Practice' : '学生练习模式'}</a>
+              <a class="btn btn-teacher btn-sm" href="${item.teacherHref}">👨‍🏫 ${bilingual ? 'Teacher Mode' : '教师授课模式'}</a>
+              <button class="btn btn-ghost btn-sm" onclick="copyText(absUrl('${item.href}'), '「${item.title}」学生链接')">🔗 ${bilingual ? 'Copy Link' : '复制学生链接'}</button>
+              <a class="btn btn-ghost btn-sm" href="${item.driveUrl}" target="_blank" rel="noopener">📂 Drive</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderFilters() {
+      const gWrap = document.getElementById('grade-pills');
+      gWrap.innerHTML = `<span class="pill-lbl">${bilingual ? 'Grade:' : '年级：'}</span>` +
+        [{ id: 'ALL', zh: '全部 S1–S6' }, ...CAT.grades].map(g =>
+          `<button class="f-pill ${selGrade===g.id ? 'active' : ''}" onclick="selGrade='${g.id}';renderFilters();renderSources(true)">${g.id === 'ALL' ? g.zh : g.id + ' ' + g.zh}</button>`
+        ).join('');
+
+      const sWrap = document.getElementById('subject-pills');
+      sWrap.innerHTML = `<span class="pill-lbl">${bilingual ? 'Subject:' : '科目：'}</span>` +
+        [{ id: 'ALL', zh: '全部科目' }, ...CAT.subjects].map(s =>
+          `<button class="f-pill ${selSubj===s.id ? 'active' : ''}" onclick="selSubj='${s.id}';renderFilters();renderSources(true)">${s.id === 'ALL' ? s.zh : s.zh + ' ' + s.id}</button>`
+        ).join('');
+
+      const vWrap = document.getElementById('vol-pills');
+      vWrap.innerHTML = `<span class="pill-lbl">${bilingual ? 'Volume:' : '册数：'}</span>` +
+        ['ALL', 'V1', 'V2', 'V3', 'V4', 'Sejarah'].map(v =>
+          `<button class="f-pill ${selVol===v ? 'active' : ''}" onclick="selVol='${v}';renderFilters();renderSources(true)">${v === 'ALL' ? '全部' : v}</button>`
+        ).join('');
+    }
+
+    function getFilteredSources() {
+      const q = (document.getElementById('search-inp').value || '').trim().toLowerCase();
+      return CAT.sources.filter(s => {
+        if (selGrade !== 'ALL' && s.grade !== selGrade) return false;
+        if (selSubj !== 'ALL' && s.subject !== selSubj) return false;
+        if (selVol !== 'ALL' && s.volume !== selVol) return false;
+        if (q && !(s.name.toLowerCase().includes(q) || s.folder.toLowerCase().includes(q) || s.grade.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function renderSources(resetCount) {
+      if (resetCount) visibleCount = 30;
+      const list = getFilteredSources();
+      const shown = list.slice(0, visibleCount);
+      document.getElementById('lib-summary').innerHTML = `
+        <span>显示 <b>${shown.length}</b> / <b>${list.length}</b> 份核心教材（总库共 ${CAT.sources.length} 份）</span>
+        <span>💡 如需优先把某本教材转为互动版，记下文件名即可批量生成</span>
+      `;
+      if (!shown.length) {
+        document.getElementById('source-list').innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);font-weight:700;">没有符合条件的教材，请调整筛选条件。</div>`;
+        document.getElementById('load-more-wrap').innerHTML = '';
+        return;
+      }
+      document.getElementById('source-list').innerHTML = shown.map(s => {
+        const subj = SUBJ_MAP[s.subject] || { zh: s.subject, color: '#475569' };
+        const matchedLive = CAT.interactive.find(it => it.driveUrl.includes(s.id));
+        return `
+          <div class="source-row">
+            <div class="source-info">
+              <div class="source-name" title="${s.name}">${s.name}</div>
+              <div class="source-sub">
+                <span><b>${s.grade}</b> · ${s.folder}</span>
+                <span style="color:${subj.color};font-weight:800;">${subj.zh}</span>
+                <span class="ext-badge">${s.ext}</span>
+                <span>${s.sizeMB} MB</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              ${matchedLive ? `<a class="btn btn-primary btn-sm" href="${matchedLive.href}">✨ 打开互动版</a>` : ''}
+              <a class="btn btn-ghost btn-sm" href="${s.driveUrl}" target="_blank" rel="noopener">📂 原档</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('load-more-wrap').innerHTML = list.length > visibleCount
+        ? `<button class="btn btn-ghost" onclick="visibleCount+=40;renderSources(false)">加载更多（还有 ${list.length - visibleCount} 份）</button>`
+        : '';
+    }
+
+    renderHeroStats();
+    renderLiveCards();
+    renderFilters();
+    renderSources(true);
+  </script>
+</body>
+</html>

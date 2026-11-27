@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二年级数学：空间互动探索乐园</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Inter + Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Noto Sans SC', 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #FFFDF5 0%, #F4F9FF 100%);
+      color: #1E293B;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Consistent Color Tokens for the 5 Geometric Concepts */
+    :root {
+      --c-flat: #3B82F6;     /* 平面 Sky Blue */
+      --c-curved: #F97316;   /* 曲面 Orange */
+      --c-edge: #10B981;     /* 边 / 直边 Emerald Green */
+      --c-cedge: #A855F7;    /* 曲边 Purple */
+      --c-vertex: #EF4444;   /* 顶点 Rose Red */
+    }
+
+    /* Playful tactile button press */
+    .btn-pop {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+    .btn-pop:active {
+      transform: scale(0.96);
+    }
+
+    /* Animations for Concept Explorer SVG Demos */
+    @keyframes slideFlat {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(95px); }
+    }
+    .anim-slide-flat {
+      animation: slideFlat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes rollBall {
+      0% { transform: translateX(0px) rotate(0deg); }
+      50% { transform: translateX(130px) rotate(360deg); }
+      100% { transform: translateX(0px) rotate(0deg); }
+    }
+    .anim-roll-ball {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rollBall 2.8s ease-in-out infinite;
+    }
+
+    @keyframes traceDash {
+      0% { stroke-dashoffset: 320; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .anim-trace {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: traceDash 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.85; }
+    }
+    .anim-pulse-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseDot 1.1s ease-in-out infinite;
+    }
+
+    /* 2D Interactive SVG elements */
+    .svg-hit-edge {
+      cursor: pointer;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+    }
+    .svg-hit-edge:hover {
+      filter: brightness(1.1);
+    }
+    .svg-hit-vertex {
+      cursor: pointer;
+      transition: transform 0.2s ease, fill 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-hit-vertex:hover {
+      transform: scale(1.25);
+    }
+
+    /* 3D Canvas wrapper */
+    #three-container {
+      touch-action: none; /* Prevent page scrolling while rotating 3D model */
+      cursor: grab;
+    }
+    #three-container:active {
+      cursor: grabbing;
+    }
+
+    /* Smooth tab panel entrance */
+    .tab-panel {
+      animation: fadeUp 0.28s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- App Title -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md text-2xl">
+              🧊
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-800">
+                二年级数学：<span class="text-blue-600">空间</span>探索乐园
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                KSSR 华小二年级 · 平面 · 曲面 · 直边 · 曲边 · 顶点
+              </p>
+            </div>
+          </div>
+
+          <!-- Sound Toggle (Mobile visible here) -->
+          <button id="sound-toggle-mobile" onclick="toggleSound()" class="md:hidden btn-pop p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-1" title="开关音效">
+            <span class="sound-icon">🔊</span>
+          </button>
+        </div>
+
+        <!-- 4 Navigation Tabs -->
+        <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="主导航">
+          <button onclick="switchTab('concepts')" id="nav-concepts" class="tab-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-sm bg-blue-600 text-white">
+            <span>💡</span><span>认识概念</span>
+          </button>
+          <button onclick="switchTab('lab3d')" id="nav-lab3d" class="tab-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <span>🧊</span><span>3D 立体</span>
+          </button>
+          <button onclick="switchTab('lab2d')" id="nav-lab2d" class="tab-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <span>📐</span><span>2D 平面</span>
+          </button>
+          <button onclick="switchTab('quiz')" id="nav-quiz" class="tab-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <span>🏆</span><span>互动闯关</span>
+          </button>
+        </nav>
+
+        <!-- Sound Toggle (Desktop) -->
+        <button id="sound-toggle-desktop" onclick="toggleSound()" class="hidden md:flex btn-pop px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm items-center gap-1.5" title="开关音效">
+          <span class="sound-icon">🔊</span>
+          <span class="sound-label">音效开</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 pt-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 认识五大概念 (Concept Explorer)                     -->
+    <!-- ========================================================= -->
+    <section id="tab-concepts" class="tab-panel space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+            <span>🌟</span> 认识空间的五大好朋友
+          </h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">
+            点击下面任意一张卡片，看看它们长什么样子、摸起来有什么感觉！
+          </p>
+        </div>
+        <!-- Color Legend Pills -->
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">平面 · 蓝</span>
+          <span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-700">曲面 · 橙</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">直边 · 绿</span>
+          <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">曲边 · 紫</span>
+          <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700">顶点 · 红</span>
+        </div>
+      </div>
+
+      <!-- 5 Concept Cards Selector -->
+      <div id="concept-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Interactive Spotlight Stage -->
+      <div id="concept-spotlight" class="bg-white rounded-3xl shadow-md border-2 border-blue-200 overflow-hidden transition-colors duration-300">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Definition & Real-life Examples -->
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span id="spot-badge" class="px-3.5 py-1 rounded-full text-white font-bold text-sm shadow-sm bg-blue-500">
+                  概念 1
+                </span>
+                <span id="spot-en" class="text-sm font-bold text-slate-400 uppercase tracking-wider">Flat Face</span>
+              </div>
+              <h3 id="spot-title" class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">平面</h3>
+              <p id="spot-desc" class="text-lg sm:text-xl text-slate-700 leading-relaxed font-medium bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                平平的面，手摸上去平平的，放在桌上稳稳的，不会自己滚走！
+              </p>
+              <div id="spot-tip" class="mt-4 flex items-start gap-2.5 text-sm sm:text-base text-slate-600 bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
+                <span class="text-xl leading-none">💡</span>
+                <span id="spot-tip-text">小口诀：平平的、稳稳的，像桌面和黑板！</span>
+              </div>
+            </div>
+
+            <!-- Everyday Examples -->
+            <div>
+              <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">生活中的例子</h4>
+              <div id="spot-examples" class="grid grid-cols-3 gap-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive SVG Mini-Demo -->
+          <div class="lg:col-span-6 bg-slate-50 p-6 sm:p-8 flex flex-col items-center justify-between border-t lg:border-t-0 lg:border-l border-slate-100">
+            <div class="w-full flex items-center justify-between mb-3">
+              <span class="text-sm font-bold text-slate-500">🎬 互动小剧场</span>
+              <button id="spot-anim-btn" onclick="toggleConceptAnim()" class="btn-pop px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">
+                <span id="spot-anim-icon">▶️</span>
+                <span id="spot-anim-label">动画演示</span>
+              </button>
+            </div>
+
+            <!-- SVG Stage -->
+            <div id="spot-svg-container" class="w-full max-w-md aspect-[4/3] bg-white rounded-2xl border-2 border-slate-200 shadow-inner flex items-center justify-center p-4 overflow-hidden">
+              <!-- Dynamic SVG inserted by JS -->
+            </div>
+
+            <p id="spot-caption" class="mt-4 text-center text-sm sm:text-base font-bold text-slate-600">
+              点击上方“动画演示”，看看平面是怎么滑动的！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 3D 立体实验室 (Interactive 3D Shape Explorer)       -->
+    <!-- ========================================================= -->
+    <section id="tab-lab3d" class="tab-panel hidden space-y-5">
+      <!-- Shape Selector Row -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+            <span>🧊</span> 选择一个 3D 立体图形
+          </h2>
+          <span class="text-xs sm:text-sm text-slate-500 font-medium">👆 用手指或鼠标拖动立体图形，360° 转一转！</span>
+        </div>
+        <div id="shape3d-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Main 3D Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left/Center: 3D Canvas & Feature Highlight Controls -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200 flex flex-col">
+          <!-- Top Utility Bar inside 3D Card -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span id="active-3d-icon" class="text-2xl">🧊</span>
+              <h3 id="active-3d-name" class="text-xl sm:text-2xl font-black text-slate-800">正方体</h3>
+              <span id="active-3d-en" class="text-xs sm:text-sm font-bold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">Cube</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- X-Ray Toggle -->
+              <button id="btn-xray" onclick="toggleXRay()" class="btn-pop px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 flex items-center gap-1.5">
+                <span>🔍</span><span>透视模式 (X-Ray)</span>
+              </button>
+              <!-- Auto Rotate Toggle -->
+              <button id="btn-autorotate" onclick="toggleAutoRotate()" class="btn-pop px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 flex items-center gap-1.5">
+                <span>🔄</span><span id="autorotate-label">自动旋转: 开</span>
+              </button>
+              <!-- Reset Camera -->
+              <button onclick="reset3DView()" class="btn-pop px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700" title="恢复角度">
+                ↺ 复位
+              </button>
+            </div>
+          </div>
+
+          <!-- Three.js Canvas Container -->
+          <div class="relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 border-2 border-slate-200 shadow-inner">
+            <div id="three-container" class="w-full h-full"></div>
+
+            <!-- Floating Toast for 0-feature feedback -->
+            <div id="three-toast" class="hidden absolute top-4 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur px-4 py-2 rounded-full shadow-lg border-2 border-amber-300 text-slate-800 font-bold text-sm flex items-center gap-2 pointer-events-none whitespace-nowrap">
+              <span>✨</span>
+              <span id="three-toast-text">提示信息</span>
+            </div>
+
+            <!-- Active Highlight Pill -->
+            <div id="three-mode-pill" class="absolute bottom-3 left-3 bg-black/55 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 pointer-events-none">
+              <span id="three-mode-dot" class="w-3 h-3 rounded-full bg-white"></span>
+              <span id="three-mode-text">当前显示：全部特征</span>
+            </div>
+          </div>
+
+          <!-- 6 Highlight Buttons Row -->
+          <div class="mt-4">
+            <p class="text-xs sm:text-sm font-bold text-slate-500 mb-2">✨ 点击下方按钮，在 3D 图形上点亮对应的特征：</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              <button onclick="set3DHighlight('all')" id="hl-all" class="hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 bg-slate-800 text-white border-slate-800 shadow-sm">
+                全部显示
+              </button>
+              <button onclick="set3DHighlight('flat')" id="hl-flat" class="hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100">
+                🔵 平面
+              </button>
+              <button onclick="set3DHighlight('curved')" id="hl-curved" class="hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100">
+                🟠 曲面
+              </button>
+              <button onclick="set3DHighlight('straightEdge')" id="hl-straightEdge" class="hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100">
+                🟢 直边
+              </button>
+              <button onclick="set3DHighlight('curvedEdge')" id="hl-curvedEdge" class="hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100">
+                🟣 曲边
+              </button>
+              <button onclick="set3DHighlight('vertex')" id="hl-vertex" class="hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 bg-red-50 text-red-700 border-red-200 hover:bg-red-100">
+                🔴 顶点
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 图形身份证 (Feature Summary Card) -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <h3 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                <span>🪪</span> 图形身份证
+              </h3>
+              <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">点击行可点亮</span>
+            </div>
+
+            <!-- 5 Clickable Feature Rows -->
+            <div id="id-card-rows" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Observation Tip -->
+            <div class="mt-5 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+              <div class="text-xs font-black text-amber-700 uppercase tracking-wider mb-1">👀 老师的小提示</div>
+              <p id="shape3d-tip" class="text-sm text-slate-700 font-medium leading-relaxed">
+                正方体的 6 个面都是大小一样的正方形，开启“透视模式”就能数清楚后面藏起来的直边和顶点哦！
+              </p>
+            </div>
+          </div>
+
+          <!-- Real Life Objects -->
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-2">生活中的它</div>
+            <div id="shape3d-real-life" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 2D 平面图形 (2D Shapes Interactive Lab)             -->
+    <!-- ========================================================= -->
+    <section id="tab-lab2d" class="tab-panel hidden space-y-5">
+      <!-- 2D Shape Selector -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+            <span>📐</span> 2D 平面图形实验室
+          </h2>
+          <span class="text-xs sm:text-sm text-slate-500 font-medium">👆 点击图形上的边或角，一条一条数一数！</span>
+        </div>
+        <div id="shape2d-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 2D Interactive Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- SVG Canvas Area -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 flex flex-col items-center">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <h3 id="active-2d-name" class="text-2xl font-black text-slate-800">正方形</h3>
+              <span id="active-2d-en" class="text-xs font-bold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">Square</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="highlight2DAll('straightEdge')" class="btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">
+                🟢 点亮直边
+              </button>
+              <button onclick="highlight2DAll('curvedEdge')" class="btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-purple-100 text-purple-800 hover:bg-purple-200">
+                🟣 点亮曲边
+              </button>
+              <button onclick="highlight2DAll('vertex')" class="btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-red-100 text-red-800 hover:bg-red-200">
+                🔴 点亮顶点
+              </button>
+              <button onclick="reset2DCounts()" class="btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                ↺ 重置
+              </button>
+            </div>
+          </div>
+
+          <!-- Large Interactive SVG Canvas -->
+          <div id="svg2d-wrapper" class="w-full max-w-lg aspect-[4/3] bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden">
+            <!-- Populated by JS -->
+          </div>
+
+          <p id="lab2d-feedback" class="mt-4 text-sm sm:text-base font-bold text-blue-600 bg-blue-50 px-4 py-2 rounded-full text-center">
+            试试直接点击图形上的每一条边或每一个红点来数数吧！
+          </p>
+        </div>
+
+        <!-- Right: 2D Stats & 2D vs 3D Comparison -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- 2D Feature Count Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200">
+            <h3 class="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">
+              <span>📋</span> 平面图形特征
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald-500"></span>
+                  <span class="font-bold text-slate-700">直边 (边)</span>
+                </div>
+                <span class="text-xl font-black text-emerald-600"><span id="count-2d-straight">4</span> 条</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-purple-500"></span>
+                  <span class="font-bold text-slate-700">曲边</span>
+                </div>
+                <span class="text-xl font-black text-purple-600"><span id="count-2d-curved">0</span> 条</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-red-50 border border-red-200">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-red-500"></span>
+                  <span class="font-bold text-slate-700">顶点</span>
+                </div>
+                <span class="text-xl font-black text-red-600"><span id="count-2d-vertex">4</span> 个</span>
+              </div>
+            </div>
+            <p id="shape2d-desc" class="mt-4 text-sm text-slate-600 font-medium bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              正方形有 4 条一样长的直边和 4 个顶点。
+            </p>
+          </div>
+
+          <!-- 2D vs 3D Comparison Box -->
+          <div class="bg-gradient-to-br from-indigo-50 to-sky-50 rounded-3xl p-5 sm:p-6 border-2 border-indigo-100 shadow-sm">
+            <h4 class="text-base sm:text-lg font-black text-indigo-900 mb-3 flex items-center gap-2">
+              <span>🤔</span> 2D 平面图形 vs 3D 立体图形
+            </h4>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="bg-white/90 p-3.5 rounded-2xl border border-indigo-100">
+                <div class="font-black text-blue-600 mb-1">📄 2D 平面图形</div>
+                <p class="text-slate-600 leading-relaxed">
+                  扁扁的、平平的，像画在纸上的图画，<strong>只有平平的一个面</strong>，没有厚度。
+                </p>
+              </div>
+              <div class="bg-white/90 p-3.5 rounded-2xl border border-indigo-100">
+                <div class="font-black text-orange-600 mb-1">🧊 3D 立体图形</div>
+                <p class="text-slate-600 leading-relaxed">
+                  胖胖的、可以拿在手里，有<strong>平面或曲面</strong>，可以站立或滚动！
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 互动小闯关 (Interactive Quiz Game)                  -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="tab-panel hidden">
+      <div class="max-w-3xl mx-auto">
+        <!-- Quiz Active Screen -->
+        <div id="quiz-active" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+          <!-- Top Progress & Score Header -->
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-black text-lg sm:text-xl flex items-center gap-2">
+                <span>🏆</span> 空间小达人闯关赛
+              </span>
+              <div class="flex items-center gap-3">
+                <span class="bg-white/20 px-3 py-1 rounded-full font-bold text-sm">
+                  第 <span id="quiz-q-num">1</span> / 10 题
+                </span>
+                <span class="bg-amber-400 text-slate-900 px-3 py-1 rounded-full font-black text-sm shadow-sm">
+                  ⭐ <span id="quiz-score">0</span> 分
+                </span>
+              </div>
+            </div>
+            <!-- Star Progress Bar -->
+            <div id="quiz-stars-bar" class="grid grid-cols-10 gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Optional Visual Diagram -->
+            <div id="quiz-visual-box" class="hidden w-full max-w-sm mx-auto bg-slate-50 rounded-2xl border-2 border-slate-200 p-4 flex items-center justify-center">
+              <!-- Inline SVG Diagram -->
+            </div>
+
+            <!-- Question Text -->
+            <h3 id="quiz-question-text" class="text-xl sm:text-2xl font-black text-slate-800 text-center leading-snug">
+              题目加载中...
+            </h3>
+
+            <!-- Answer Options -->
+            <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="quiz-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div id="quiz-fb-title" class="text-lg font-black mb-1">答对啦！</div>
+                  <p id="quiz-fb-explain" class="text-sm sm:text-base font-medium text-slate-700">解释文字</p>
+                </div>
+                <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="btn-pop shrink-0 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-base shadow-md">
+                  下一题 ➜
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="quiz-result" class="hidden bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-8 sm:p-10 text-center space-y-6">
+          <div id="result-trophy" class="text-7xl">🏆</div>
+          <h2 id="result-title" class="text-3xl sm:text-4xl font-black text-slate-800">太棒了！闯关成功！</h2>
+          <div id="result-stars" class="text-5xl tracking-widest">⭐⭐⭐</div>
+          <div class="inline-flex items-center gap-4 bg-amber-50 border border-amber-200 px-6 py-4 rounded-2xl">
+            <div class="text-left">
+              <div class="text-xs font-bold text-amber-700 uppercase">最终得分</div>
+              <div class="text-3xl font-black text-slate-800"><span id="result-score">100</span> / 100</div>
+            </div>
+            <div class="w-px h-10 bg-amber-200"></div>
+            <div class="text-left">
+              <div class="text-xs font-bold text-amber-700 uppercase">答对题数</div>
+              <div class="text-3xl font-black text-emerald-600"><span id="result-correct">10</span> / 10</div>
+            </div>
+          </div>
+          <p id="result-msg" class="text-slate-600 font-medium text-base sm:text-lg max-w-md mx-auto">
+            你已经完全掌握了平面、曲面、直边、曲边和顶点！
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="startQuiz()" class="btn-pop px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-lg shadow-md">
+              🔄 再玩一次
+            </button>
+            <button onclick="switchTab('lab3d')" class="btn-pop px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">
+              🧊 回到 3D 实验室
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+     * 1. AUDIO SYNTHESIZER (Gentle Web Audio API chimes, no external URLs)
+     * ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playPop() {
+      playTone(540, 0.09, 'sine', 0.1);
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0.14, 0);
+      playTone(659.25, 0.14, 'triangle', 0.14, 0.1);
+      playTone(783.99, 0.24, 'triangle', 0.16, 0.2);
+    }
+
+    function playWrong() {
+      playTone(310, 0.16, 'sine', 0.12, 0);
+      playTone(255, 0.22, 'sine', 0.12, 0.13);
+    }
+
+    function playCelebrate() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.22, 'triangle', 0.15, i * 0.11));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? '音效开' : '音效关');
+      if (soundEnabled) playPop();
+    }
+
+    /* =====================================================================
+     * 2. NAVIGATION TAB CONTROLLER
+     * ===================================================================== */
+    let currentTab = 'concepts';
+
+    function switchTab(tabId) {
+      playPop();
+      currentTab = tabId;
+
+      const tabs = ['concepts', 'lab3d', 'lab2d', 'quiz'];
+      tabs.forEach(t => {
+        const panel = document.getElementById('tab-' + t);
+        const btn = document.getElementById('nav-' + t);
+        if (t === tabId) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-sm bg-blue-600 text-white';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+
+      // Ensure Three.js canvas updates dimensions when Tab 2 becomes visible
+      if (tabId === 'lab3d') {
+        requestAnimationFrame(() => {
+          resizeThreeCanvas();
+        });
+      }
+    }
+
+    /* =====================================================================
+     * 3. TAB 1: 认识五大概念 (CONCEPT EXPLORER)
+     * ===================================================================== */
+    const CONCEPTS = [
+      {
+        id: 'flat',
+        num: '概念 1',
+        name: '平面',
+        en: 'Flat Face',
+        color: '#3B82F6',
+        bgClass: 'bg-blue-500',
+        borderClass: 'border-blue-300',
+        lightBg: 'bg-blue-50',
+        textClass: 'text-blue-600',
+        icon: '🟦',
+        short: '平平的、稳稳的面',
+        desc: '平平的面，手摸上去平平的，放在桌上稳稳的，推一推只能滑动，不会自己滚走！',
+        tip: '小口诀：平平的、稳稳的，像课本的封面和桌面！',
+        caption: '点击“动画演示”：看看木块怎么用平平的面在桌子上稳稳地滑动！',
+        examples: [
+          { icon: '🧊', label: '魔方的面' },
+          { icon: '📖', label: '课本封面' },
+          { icon: '📦', label: '纸箱的面' }
+        ]
+      },
+      {
+        id: 'curved',
+        num: '概念 2',
+        name: '曲面',
+        en: 'Curved Face',
+        color: '#F97316',
+        bgClass: 'bg-orange-500',
+        borderClass: 'border-orange-300',
+        lightBg: 'bg-orange-50',
+        textClass: 'text-orange-600',
+        icon: '🟠',
+        short: '弯弯的、会滚的面',
+        desc: '弯弯的面，像滑梯、足球或汽水罐的侧面，放在桌上轻轻一推就会滚动！',
+        tip: '小口诀：弯弯的、圆滚滚，轻轻一推就会滚！',
+        caption: '点击“动画演示”：看看球体怎样靠弯弯的曲面滚起来！',
+        examples: [
+          { icon: '⚽', label: '足球表面' },
+          { icon: '🥫', label: '汽水罐侧面' },
+          { icon: '🎉', label: '生日帽侧面' }
+        ]
+      },
+      {
+        id: 'straightEdge',
+        num: '概念 3',
+        name: '边 (直边)',
+        en: 'Straight Edge',
+        color: '#10B981',
+        bgClass: 'bg-emerald-500',
+        borderClass: 'border-emerald-300',
+        lightBg: 'bg-emerald-50',
+        textClass: 'text-emerald-600',
+        icon: '📏',
+        short: '直直的线条',
+        desc: '直直的线，就像用尺画出来的一样！在立体图形里，两个平面相交的地方会形成一条直边。',
+        tip: '小口诀：直直的、不拐弯，像尺子画出来的线！',
+        caption: '点击“动画演示”：沿着绿色发光的线，看看直直的边怎么画出来！',
+        examples: [
+          { icon: '📏', label: '尺子的边' },
+          { icon: '🖼️', label: '相框的边' },
+          { icon: '🚪', label: '门框的边' }
+        ]
+      },
+      {
+        id: 'curvedEdge',
+        num: '概念 4',
+        name: '曲边',
+        en: 'Curved Edge',
+        color: '#A855F7',
+        bgClass: 'bg-purple-500',
+        borderClass: 'border-purple-300',
+        lightBg: 'bg-purple-50',
+        textClass: 'text-purple-600',
+        icon: '⭕',
+        short: '弯弯的线条',
+        desc: '弯弯的线，像圆圈的边、硬币的边，或者汽水罐顶部和底部的圆圈边！',
+        tip: '小口诀：弯弯绕一圈，不用尺子画圆边！',
+        caption: '点击“动画演示”：看看紫色光芒如何绕着圆圈画出弯弯的曲边！',
+        examples: [
+          { icon: '🪙', label: '硬币的边' },
+          { icon: '🕰️', label: '圆钟的边' },
+          { icon: '🥤', label: '杯口的圆边' }
+        ]
+      },
+      {
+        id: 'vertex',
+        num: '概念 5',
+        name: '顶点',
+        en: 'Vertex',
+        color: '#EF4444',
+        bgClass: 'bg-red-500',
+        borderClass: 'border-red-300',
+        lightBg: 'bg-red-50',
+        textClass: 'text-red-600',
+        icon: '📍',
+        short: '尖尖的小角',
+        desc: '尖尖的角，是两条或多条边相交汇合的地方。用手轻轻碰一碰，会觉得尖尖的！',
+        tip: '小口诀：尖尖的、刺刺的，边和边在这里手牵手！',
+        caption: '点击“动画演示”：看看红色的亮光怎样在尖尖的顶点闪耀！',
+        examples: [
+          { icon: '📐', label: '三角尺的尖角' },
+          { icon: '🍦', label: '甜筒的尖顶' },
+          { icon: '🎲', label: '骰子的角' }
+        ]
+      }
+    ];
+
+    let activeConceptId = 'flat';
+    let conceptAnimating = false;
+
+    function renderConceptCards() {
+      const grid = document.getElementById('concept-cards-grid');
+      grid.innerHTML = CONCEPTS.map(c => {
+        const isActive = c.id === activeConceptId;
+        return `
+          <button onclick="selectConcept('${c.id}')"
+            class="btn-pop text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between ${
+              isActive
+                ? `${c.lightBg} ${c.borderClass} shadow-md ring-2 ring-offset-2 ring-blue-300`
+                : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+            }">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl sm:text-3xl">${c.icon}</span>
+              <span class="w-3.5 h-3.5 rounded-full" style="background:${c.color}"></span>
+            </div>
+            <div>
+              <div class="font-black text-base sm:text-lg text-slate-800">${c.name}</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">${c.short}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectConcept(id) {
+      playPop();
+      activeConceptId = id;
+      conceptAnimating = false;
+      renderConceptCards();
+      renderConceptSpotlight();
+    }
+
+    function toggleConceptAnim() {
+      playPop();
+      conceptAnimating = !conceptAnimating;
+      renderConceptSpotlight();
+    }
+
+    function getConceptDemoSVG(id, anim) {
+      if (id === 'flat') {
+        return `
+          <svg viewBox="0 0 320 220" class="w-full h-full">
+            <!-- Tabletop -->
+            <rect x="20" y="165" width="280" height="16" rx="8" fill="#CBD5E1"/>
+            <text x="160" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">平平的桌面（稳稳滑动，不会滚）</text>
+            <!-- Sliding Cube -->
+            <g class="${anim ? 'anim-slide-flat' : ''}">
+              <!-- Top Face -->
+              <polygon points="65,75 95,55 175,55 145,75" fill="#93C5FD" stroke="#2563EB" stroke-width="2.5"/>
+              <!-- Side Face -->
+              <polygon points="145,75 175,55 175,145 145,165" fill="#60A5FA" stroke="#2563EB" stroke-width="2.5"/>
+              <!-- Front Highlighted Flat Face -->
+              <rect x="65" y="75" width="80" height="90" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3" rx="2"/>
+              <text x="105" y="125" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">平面</text>
+              <!-- Bottom contact highlight -->
+              <line x1="65" y1="165" x2="145" y2="165" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            ${anim ? '<text x="245" y="120" font-size="22" font-weight="900" fill="#3B82F6">➡️</text>' : ''}
+          </svg>
+        `;
+      }
+      if (id === 'curved') {
+        return `
+          <svg viewBox="0 0 320 220" class="w-full h-full">
+            <!-- Floor Track -->
+            <rect x="20" y="165" width="280" height="16" rx="8" fill="#CBD5E1"/>
+            <text x="160" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">弯弯的曲面（轻轻一推就会滚动！）</text>
+            <!-- Rolling Sphere -->
+            <g class="${anim ? 'anim-roll-ball' : ''}">
+              <defs>
+                <radialGradient id="ballGrad" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FDBA74"/>
+                  <stop offset="60%" stop-color="#F97316"/>
+                  <stop offset="100%" stop-color="#C2410C"/>
+                </radialGradient>
+              </defs>
+              <circle cx="95" cy="115" r="48" fill="url(#ballGrad)" stroke="#EA580C" stroke-width="3"/>
+              <!-- Curved latitude/longitude arcs to show rotation -->
+              <path d="M 55 95 Q 95 120 135 95" fill="none" stroke="#FFF7ED" stroke-width="3" stroke-dasharray="6 4"/>
+              <path d="M 95 67 Q 118 115 95 163" fill="none" stroke="#FFF7ED" stroke-width="3"/>
+              <text x="95" y="122" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">曲面</text>
+            </g>
+          </svg>
+        `;
+      }
+      if (id === 'straightEdge') {
+        return `
+          <svg viewBox="0 0 320 220" class="w-full h-full">
+            <!-- Soft Square Background -->
+            <rect x="85" y="35" width="150" height="130" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="4" rx="4"/>
+            <!-- Highlighted Straight Edges -->
+            <path d="M 85 35 L 235 35 L 235 165 L 85 165 Z" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="${anim ? 'anim-trace' : ''}"/>
+            <!-- Ruler icon below -->
+            <rect x="75" y="182" width="170" height="22" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+            <line x1="95" y1="182" x2="95" y2="192" stroke="#B45309" stroke-width="2"/>
+            <line x1="115" y1="182" x2="115" y2="195" stroke="#B45309" stroke-width="2"/>
+            <line x1="135" y1="182" x2="135" y2="192" stroke="#B45309" stroke-width="2"/>
+            <line x1="155" y1="182" x2="155" y2="195" stroke="#B45309" stroke-width="2"/>
+            <line x1="175" y1="182" x2="175" y2="192" stroke="#B45309" stroke-width="2"/>
+            <line x1="195" y1="182" x2="195" y2="195" stroke="#B45309" stroke-width="2"/>
+            <line x1="215" y1="182" x2="215" y2="192" stroke="#B45309" stroke-width="2"/>
+            <text x="160" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#059669">直直的边</text>
+          </svg>
+        `;
+      }
+      if (id === 'curvedEdge') {
+        return `
+          <svg viewBox="0 0 320 220" class="w-full h-full">
+            <!-- Cylinder faint illustration + Circle -->
+            <circle cx="160" cy="105" r="68" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="6"/>
+            <circle cx="160" cy="105" r="68" fill="none" stroke="#A855F7" stroke-width="9" stroke-linecap="round" class="${anim ? 'anim-trace' : ''}"/>
+            <text x="160" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#7E22CE">弯弯的曲边</text>
+            <text x="160" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#9333EA">像圆圈一样转弯</text>
+            <text x="160" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">圆、圆柱体和圆锥体都有曲边！</text>
+          </svg>
+        `;
+      }
+      // vertex
+      return `
+        <svg viewBox="0 0 320 220" class="w-full h-full">
+          <!-- Triangle with sharp glowing vertices -->
+          <polygon points="160,35 70,175 250,175" fill="#FEF2F2" stroke="#94A3B8" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Glowing Vertex Dots -->
+          <g class="${anim ? 'anim-pulse-dot' : ''}">
+            <circle cx="160" cy="35" r="14" fill="#FEE2E2"/>
+            <circle cx="160" cy="35" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+          </g>
+          <g class="${anim ? 'anim-pulse-dot' : ''}">
+            <circle cx="70" cy="175" r="14" fill="#FEE2E2"/>
+            <circle cx="70" cy="175" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+          </g>
+          <g class="${anim ? 'anim-pulse-dot' : ''}">
+            <circle cx="250" cy="175" r="14" fill="#FEE2E2"/>
+            <circle cx="250" cy="175" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+          </g>
+          <text x="160" y="135" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">尖尖的顶点</text>
+          <text x="160" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">两条边相交的地方就是顶点！</text>
+        </svg>
+      `;
+    }
+
+    function renderConceptSpotlight() {
+      const c = CONCEPTS.find(x => x.id === activeConceptId);
+      if (!c) return;
+
+      const box = document.getElementById('concept-spotlight');
+      box.className = `bg-white rounded-3xl shadow-md border-2 ${c.borderClass} overflow-hidden transition-colors duration-300`;
+
+      const badge = document.getElementById('spot-badge');
+      badge.textContent = c.num;
+      badge.style.backgroundColor = c.color;
+
+      document.getElementById('spot-en').textContent = c.en;
+      document.getElementById('spot-title').textContent = c.name;
+      document.getElementById('spot-title').style.color = c.color;
+      document.getElementById('spot-desc').textContent = c.desc;
+      document.getElementById('spot-tip-text').textContent = c.tip;
+      document.getElementById('spot-caption').textContent = c.caption;
+
+      // Examples
+      document.getElementById('spot-examples').innerHTML = c.examples.map(ex => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+          <div class="text-2xl sm:text-3xl mb-1">${ex.icon}</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-700">${ex.label}</div>
+        </div>
+      `).join('');
+
+      // Anim button
+      const animBtn = document.getElementById('spot-anim-btn');
+      animBtn.style.backgroundColor = c.color;
+      document.getElementById('spot-anim-icon').textContent = conceptAnimating ? '⏸️' : '▶️';
+      document.getElementById('spot-anim-label').textContent = conceptAnimating ? '暂停演示' : '动画演示';
+
+      // SVG
+      document.getElementById('spot-svg-container').innerHTML = getConceptDemoSVG(c.id, conceptAnimating);
+    }
+
+    /* =====================================================================
+     * 4. TAB 2: 3D 立体实验室 (THREE.JS INTERACTIVE ENGINE)
+     * ===================================================================== */
+    const SHAPES_3D = {
+      cube: {
+        id: 'cube', name: '正方体', en: 'Cube', icon: '🧊',
+        flat: 6, curved: 0, straightEdge: 12, curvedEdge: 0, vertex: 8,
+        tip: '正方体的 6 个面都是大小一样的正方形。打开“透视模式”，就能数清楚背面的直边和顶点！',
+        realLife: ['🎲 骰子', '🧊 魔方', '🎁 正方礼盒']
+      },
+      cuboid: {
+        id: 'cuboid', name: '长方体', en: 'Cuboid', icon: '📦',
+        flat: 6, curved: 0, straightEdge: 12, curvedEdge: 0, vertex: 8,
+        tip: '长方体和正方体一样，都有 6 个平面、12 条直边和 8 个顶点，只是它的面主要是长方形！',
+        realLife: ['📦 纸箱', '📚 课本', '🧱 砖块']
+      },
+      pyramid: {
+        id: 'pyramid', name: '正方棱锥体', en: 'Square Pyramid', icon: '🔺',
+        flat: 5, curved: 0, straightEdge: 8, curvedEdge: 0, vertex: 5,
+        tip: '底面是 1 个正方形，侧面有 4 个三角形，合起来一共 5 个平面，最上面有 1 个尖尖的顶点，加上底部 4 个，共 5 个顶点！',
+        realLife: ['🏜️ 金字塔', '⛺ 帐篷顶', '🍙 粽子']
+      },
+      cylinder: {
+        id: 'cylinder', name: '圆柱体', en: 'Cylinder', icon: '🥫',
+        flat: 2, curved: 1, straightEdge: 0, curvedEdge: 2, vertex: 0,
+        tip: '注意看！圆柱体顶部和底部是 2 个圆形平面，中间绕一圈是 1 个曲面；平面和曲面交接处形成 2 条弯弯的曲边，没有顶点哦！',
+        realLife: ['🥫 汽水罐', '🥁 大鼓', '🔋 电池']
+      },
+      cone: {
+        id: 'cone', name: '圆锥体', en: 'Cone', icon: '🎉',
+        flat: 1, curved: 1, straightEdge: 0, curvedEdge: 1, vertex: 1,
+        tip: '圆锥体底部有 1 个圆形平面，侧面是 1 个曲面，底部边缘是 1 条曲边，最顶端还有 1 个尖尖的顶点！',
+        realLife: ['🎉 生日帽', '🍦 冰淇淋筒', '🚧 路锥']
+      },
+      sphere: {
+        id: 'sphere', name: '球体', en: 'Sphere', icon: '⚽',
+        flat: 0, curved: 1, straightEdge: 0, curvedEdge: 0, vertex: 0,
+        tip: '球体全身上下只有 1 个圆滚滚的曲面，没有平面，没有直边，没有曲边，也没有顶点！',
+        realLife: ['⚽ 足球', '🏀 篮球', '🌍 地球仪']
+      }
+    };
+
+    const COLORS_HEX = {
+      flat: 0x3B82F6,         // Sky Blue
+      curved: 0xF97316,       // Orange
+      straightEdge: 0x10B981, // Emerald Green
+      curvedEdge: 0xA855F7,   // Purple
+      vertex: 0xEF4444,       // Rose Red
+      defaultFace: 0xE2E8F0,  // Clean soft white-slate
+      defaultEdge: 0x475569   // Subtle slate edge
+    };
+
+    let scene, camera, renderer, shapeGroup;
+    let currentShape3D = 'cube';
+    let currentHighlight = 'all';
+    let isXRay = false;
+    let isAutoRotate = true;
+    let isDragging = false;
+    let prevPointer = { x: 0, y: 0 };
+    let pulseClock = 0;
+
+    // References to categorized meshes of the active 3D shape
+    let activeParts = {
+      flatMeshes: [],
+      curvedMeshes: [],
+      straightEdgeMeshes: [],
+      curvedEdgeMeshes: [],
+      vertexMeshes: []
+    };
+
+    function initThreeJS() {
+      const container = document.getElementById('three-container');
+      scene = new THREE.Scene();
+
+      const w = container.clientWidth || 600;
+      const h = container.clientHeight || 400;
+      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      camera.position.set(0, 1.35, 5.2);
+      camera.lookAt(0, 0, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Balanced studio lighting
+      const ambient = new THREE.AmbientLight(0xffffff, 0.68);
+      scene.add(ambient);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.78);
+      dirLight1.position.set(5, 8, 6);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x93C5FD, 0.35);
+      dirLight2.position.set(-6, -4, -5);
+      scene.add(dirLight2);
+
+      shapeGroup = new THREE.Group();
+      scene.add(shapeGroup);
+
+      // Custom Pointer Drag Controls (Mouse + Touch)
+      const dom = renderer.domElement;
+      dom.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevPointer = { x: e.clientX, y: e.clientY };
+        dom.setPointerCapture(e.pointerId);
+      });
+      dom.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        shapeGroup.rotation.y += dx * 0.011;
+        shapeGroup.rotation.x += dy * 0.011;
+        // Clamp vertical tilt slightly to keep orientation comfortable
+        shapeGroup.rotation.x = Math.max(-Math.PI / 1.8, Math.min(Math.PI / 1.8, shapeGroup.rotation.x));
+        prevPointer = { x: e.clientX, y: e.clientY };
+      });
+      dom.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        try { dom.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+      dom.addEventListener('pointercancel', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('resize', resizeThreeCanvas);
+
+      render3DShapeButtons();
+      load3DShape('cube');
+    }
+
+    function resizeThreeCanvas() {
+      if (!renderer || !camera) return;
+      const container = document.getElementById('three-container');
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    }
+
+    // Helper: create a cylinder tube between two 3D points for thick crisp straight edges
+    function createEdgeTube(p1, p2, radius = 0.032) {
+      const v1 = new THREE.Vector3(...p1);
+      const v2 = new THREE.Vector3(...p2);
+      const dir = new THREE.Vector3().subVectors(v2, v1);
+      const len = dir.length();
+      const geom = new THREE.CylinderGeometry(radius, radius, len, 12);
+      const mat = new THREE.MeshStandardMaterial({
+        color: COLORS_HEX.defaultEdge,
+        roughness: 0.35,
+        metalness: 0.1
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.copy(v1).add(v2).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      return mesh;
+    }
+
+    // Helper: create a glowing vertex sphere
+    function createVertexSphere(pos, radius = 0.095) {
+      const geom = new THREE.SphereGeometry(radius, 20, 20);
+      const mat = new THREE.MeshStandardMaterial({
+        color: COLORS_HEX.vertex,
+        emissive: 0x000000,
+        roughness: 0.25
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.set(...pos);
+      return mesh;
+    }
+
+    // Helper: create standard face material
+    function createFaceMat(colorHex) {
+      return new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.42,
+        metalness: 0.05,
+        side: THREE.DoubleSide,
+        transparent: false,
+        opacity: 1.0
+      });
+    }
+
+    // Build accurate, cleanly separated geometry for each of the 6 KSSR shapes
+    function build3DGeometry(shapeId) {
+      // Clear old meshes
+      while (shapeGroup.children.length > 0) {
+        const obj = shapeGroup.children[0];
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
+        shapeGroup.remove(obj);
+      }
+      activeParts = {
+        flatMeshes: [],
+        curvedMeshes: [],
+        straightEdgeMeshes: [],
+        curvedEdgeMeshes: [],
+        vertexMeshes: []
+      };
+
+      if (shapeId === 'cube' || shapeId === 'cuboid') {
+        const w = shapeId === 'cube' ? 1.9 : 2.5;
+        const h = shapeId === 'cube' ? 1.9 : 1.5;
+        const d = shapeId === 'cube' ? 1.9 : 1.5;
+        const hw = w / 2, hh = h / 2, hd = d / 2;
+
+        // Flat faces mesh
+        const boxGeom = new THREE.BoxGeometry(w, h, d);
+        const boxMesh = new THREE.Mesh(boxGeom, createFaceMat(0xDBEAFE));
+        shapeGroup.add(boxMesh);
+        activeParts.flatMeshes.push(boxMesh);
+
+        // 8 Vertices
+        const verts = [
+          [-hw, -hh, -hd], [hw, -hh, -hd], [hw, -hh, hd], [-hw, -hh, hd],
+          [-hw,  hh, -hd], [hw,  hh, -hd], [hw,  hh, hd], [-hw,  hh, hd]
+        ];
+        verts.forEach(v => {
+          const s = createVertexSphere(v);
+          shapeGroup.add(s);
+          activeParts.vertexMeshes.push(s);
+        });
+
+        // 12 Straight Edges
+        const edgePairs = [
+          [0,1],[1,2],[2,3],[3,0], // bottom
+          [4,5],[5,6],[6,7],[7,4], // top
+          [0,4],[1,5],[2,6],[3,7]  // vertical
+        ];
+        edgePairs.forEach(([a, b]) => {
+          const tube = createEdgeTube(verts[a], verts[b]);
+          shapeGroup.add(tube);
+          activeParts.straightEdgeMeshes.push(tube);
+        });
+      }
+
+      else if (shapeId === 'pyramid') {
+        // Explicit Square-based Pyramid: 1 square base + 4 triangular sides
+        const s = 1.05; // half base width
+        const yBot = -0.95;
+        const yTop = 1.15;
+
+        const verts = [
+          [-s, yBot, -s], // 0
+          [ s, yBot, -s], // 1
+          [ s, yBot,  s], // 2
+          [-s, yBot,  s], // 3
+          [ 0, yTop,  0]  // 4 apex
+        ];
+
+        // Build exact BufferGeometry for all 5 flat faces
+        const positions = new Float32Array([
+          // Base (2 triangles)
+          ...verts[0], ...verts[1], ...verts[2],
+          ...verts[0], ...verts[2], ...verts[3],
+          // 4 Side triangles
+          ...verts[0], ...verts[4], ...verts[1],
+          ...verts[1], ...verts[4], ...verts[2],
+          ...verts[2], ...verts[4], ...verts[3],
+          ...verts[3], ...verts[4], ...verts[0]
+        ]);
+        const pyrGeom = new THREE.BufferGeometry();
+        pyrGeom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        pyrGeom.computeVertexNormals();
+
+        const pyrMesh = new THREE.Mesh(pyrGeom, createFaceMat(0xDBEAFE));
+        shapeGroup.add(pyrMesh);
+        activeParts.flatMeshes.push(pyrMesh);
+
+        // 5 Vertices
+        verts.forEach(v => {
+          const sp = createVertexSphere(v);
+          shapeGroup.add(sp);
+          activeParts.vertexMeshes.push(sp);
+        });
+
+        // 8 Straight Edges
+        const edgePairs = [
+          [0,1],[1,2],[2,3],[3,0], // 4 base edges
+          [0,4],[1,4],[2,4],[3,4]  // 4 slant edges
+        ];
+        edgePairs.forEach(([a, b]) => {
+          const tube = createEdgeTube(verts[a], verts[b]);
+          shapeGroup.add(tube);
+          activeParts.straightEdgeMeshes.push(tube);
+        });
+      }
+
+      else if (shapeId === 'cylinder') {
+        const r = 1.0;
+        const h = 2.1;
+        const hh = h / 2;
+
+        // 1. Curved lateral surface (openEnded = true!)
+        const sideGeom = new THREE.CylinderGeometry(r, r, h, 48, 1, true);
+        const sideMesh = new THREE.Mesh(sideGeom, createFaceMat(0xFFEDD5));
+        shapeGroup.add(sideMesh);
+        activeParts.curvedMeshes.push(sideMesh);
+
+        // 2. Two flat circular caps (top and bottom)
+        const capGeomTop = new THREE.CircleGeometry(r, 48);
+        const capTop = new THREE.Mesh(capGeomTop, createFaceMat(0xDBEAFE));
+        capTop.rotation.x = -Math.PI / 2;
+        capTop.position.y = hh;
+        shapeGroup.add(capTop);
+        activeParts.flatMeshes.push(capTop);
+
+        const capGeomBot = new THREE.CircleGeometry(r, 48);
+        const capBot = new THREE.Mesh(capGeomBot, createFaceMat(0xDBEAFE));
+        capBot.rotation.x = Math.PI / 2;
+        capBot.position.y = -hh;
+        shapeGroup.add(capBot);
+        activeParts.flatMeshes.push(capBot);
+
+        // 3. Two curved edges (top & bottom torus rings)
+        [hh, -hh].forEach(yPos => {
+          const torusGeom = new THREE.TorusGeometry(r, 0.036, 16, 64);
+          const torusMat = new THREE.MeshStandardMaterial({ color: COLORS_HEX.defaultEdge, roughness: 0.3 });
+          const ring = new THREE.Mesh(torusGeom, torusMat);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = yPos;
+          shapeGroup.add(ring);
+          activeParts.curvedEdgeMeshes.push(ring);
+        });
+      }
+
+      else if (shapeId === 'cone') {
+        const r = 1.1;
+        const h = 2.2;
+        const hh = h / 2;
+
+        // 1. Curved lateral surface (openEnded = true!)
+        const sideGeom = new THREE.ConeGeometry(r, h, 48, 1, true);
+        const sideMesh = new THREE.Mesh(sideGeom, createFaceMat(0xFFEDD5));
+        shapeGroup.add(sideMesh);
+        activeParts.curvedMeshes.push(sideMesh);
+
+        // 2. One flat circular base
+        const baseGeom = new THREE.CircleGeometry(r, 48);
+        const baseMesh = new THREE.Mesh(baseGeom, createFaceMat(0xDBEAFE));
+        baseMesh.rotation.x = Math.PI / 2;
+        baseMesh.position.y = -hh;
+        shapeGroup.add(baseMesh);
+        activeParts.flatMeshes.push(baseMesh);
+
+        // 3. One curved edge (base torus ring)
+        const torusGeom = new THREE.TorusGeometry(r, 0.038, 16, 64);
+        const torusMat = new THREE.MeshStandardMaterial({ color: COLORS_HEX.defaultEdge, roughness: 0.3 });
+        const ring = new THREE.Mesh(torusGeom, torusMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = -hh;
+        shapeGroup.add(ring);
+        activeParts.curvedEdgeMeshes.push(ring);
+
+        // 4. One apex vertex
+        const apex = createVertexSphere([0, hh, 0], 0.11);
+        shapeGroup.add(apex);
+        activeParts.vertexMeshes.push(apex);
+      }
+
+      else if (shapeId === 'sphere') {
+        const r = 1.3;
+        const spGeom = new THREE.SphereGeometry(r, 48, 36);
+        const spMesh = new THREE.Mesh(spGeom, createFaceMat(0xFFEDD5));
+        shapeGroup.add(spMesh);
+        activeParts.curvedMeshes.push(spMesh);
+      }
+
+      shapeGroup.rotation.set(0.32, 0.52, 0);
+      apply3DMaterials();
+    }
+
+    function apply3DMaterials() {
+      const hl = currentHighlight;
+      const xrayOpacity = 0.24;
+
+      // Helper for faces
+      const updateFaces = (meshes, isTarget, targetColor, defaultColor) => {
+        meshes.forEach(m => {
+          const mat = m.material;
+          if (hl === 'all') {
+            mat.color.setHex(defaultColor);
+            mat.emissive.setHex(0x000000);
+            mat.transparent = isXRay;
+            mat.opacity = isXRay ? xrayOpacity : 0.96;
+            mat.depthWrite = !isXRay;
+          } else if (isTarget) {
+            mat.color.setHex(targetColor);
+            mat.emissive.setHex(targetColor);
+            mat.emissiveIntensity = 0.35;
+            mat.transparent = isXRay;
+            mat.opacity = isXRay ? 0.55 : 0.98;
+            mat.depthWrite = !isXRay;
+          } else {
+            // Dim non-targeted faces so highlighted features pop
+            mat.color.setHex(0x475569);
+            mat.emissive.setHex(0x000000);
+            mat.transparent = true;
+            mat.opacity = isXRay ? 0.16 : 0.32;
+            mat.depthWrite = false;
+          }
+          mat.needsUpdate = true;
+        });
+      };
+
+      updateFaces(activeParts.flatMeshes, hl === 'flat', COLORS_HEX.flat, 0xBFDBFE);
+      updateFaces(activeParts.curvedMeshes, hl === 'curved', COLORS_HEX.curved, 0xFED7AA);
+
+      // Straight Edges
+      activeParts.straightEdgeMeshes.forEach(m => {
+        const isTarget = hl === 'straightEdge';
+        m.material.color.setHex(isTarget ? COLORS_HEX.straightEdge : (hl === 'all' ? 0x334155 : 0x64748B));
+        m.material.emissive.setHex(isTarget ? COLORS_HEX.straightEdge : 0x000000);
+        m.material.emissiveIntensity = isTarget ? 0.65 : 0;
+        m.scale.set(isTarget ? 1.85 : 1, 1, isTarget ? 1.85 : 1);
+      });
+
+      // Curved Edges
+      activeParts.curvedEdgeMeshes.forEach(m => {
+        const isTarget = hl === 'curvedEdge';
+        m.material.color.setHex(isTarget ? COLORS_HEX.curvedEdge : (hl === 'all' ? 0x334155 : 0x64748B));
+        m.material.emissive.setHex(isTarget ? COLORS_HEX.curvedEdge : 0x000000);
+        m.material.emissiveIntensity = isTarget ? 0.75 : 0;
+        m.scale.set(1, 1, isTarget ? 2.1 : 1);
+      });
+
+      // Vertices
+      activeParts.vertexMeshes.forEach(m => {
+        const isTarget = hl === 'vertex';
+        m.visible = (hl === 'all' || hl === 'vertex' || isXRay);
+        m.material.color.setHex(isTarget ? COLORS_HEX.vertex : 0xF87171);
+        m.material.emissive.setHex(isTarget ? COLORS_HEX.vertex : 0x000000);
+        m.material.emissiveIntensity = isTarget ? 0.7 : 0;
+        if (!isTarget) m.scale.set(0.75, 0.75, 0.75);
+      });
+    }
+
+    function render3DShapeButtons() {
+      const container = document.getElementById('shape3d-buttons');
+      container.innerHTML = Object.values(SHAPES_3D).map(s => {
+        const active = s.id === currentShape3D;
+        return `
+          <button onclick="load3DShape('${s.id}')"
+            class="btn-pop px-3 py-3 rounded-2xl border-2 font-bold text-sm flex flex-col items-center justify-center gap-1 ${
+              active
+                ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+            <span class="text-2xl">${s.icon}</span>
+            <span>${s.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function load3DShape(shapeId) {
+      playPop();
+      currentShape3D = shapeId;
+      currentHighlight = 'all';
+      render3DShapeButtons();
+      build3DGeometry(shapeId);
+      update3DInfoUI();
+      updateHighlightButtonsUI();
+      hideThreeToast();
+    }
+
+    function update3DInfoUI() {
+      const s = SHAPES_3D[currentShape3D];
+      document.getElementById('active-3d-icon').textContent = s.icon;
+      document.getElementById('active-3d-name').textContent = s.name;
+      document.getElementById('active-3d-en').textContent = s.en;
+      document.getElementById('shape3d-tip').textContent = s.tip;
+
+      document.getElementById('shape3d-real-life').innerHTML = s.realLife.map(item => `
+        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">${item}</span>
+      `).join('');
+
+      const rows = [
+        { key: 'flat', label: '平面', count: s.flat, unit: '个', color: '#3B82F6', bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700' },
+        { key: 'curved', label: '曲面', count: s.curved, unit: '个', color: '#F97316', bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-700' },
+        { key: 'straightEdge', label: '边 (直边)', count: s.straightEdge, unit: '条', color: '#10B981', bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700' },
+        { key: 'curvedEdge', label: '曲边', count: s.curvedEdge, unit: '条', color: '#A855F7', bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-700' },
+        { key: 'vertex', label: '顶点', count: s.vertex, unit: '个', color: '#EF4444', bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-700' }
+      ];
+
+      document.getElementById('id-card-rows').innerHTML = rows.map(r => {
+        const selected = currentHighlight === r.key;
+        return `
+          <button onclick="set3DHighlight('${r.key}')"
+            class="btn-pop w-full flex items-center justify-between p-3.5 rounded-2xl border-2 transition-all ${
+              selected ? `${r.bg} ${r.border} ring-2 ring-offset-1 ring-slate-300 shadow-sm` : 'bg-slate-50 border-slate-100 hover:border-slate-300'
+            }">
+            <div class="flex items-center gap-3">
+              <span class="w-4 h-4 rounded-full shadow-sm" style="background:${r.color}"></span>
+              <span class="font-bold text-slate-700 text-base">${r.label}</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-black ${r.count > 0 ? r.text : 'text-slate-400'}">${r.count}</span>
+              <span class="text-xs font-bold text-slate-500">${r.unit}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function set3DHighlight(mode) {
+      playPop();
+      currentHighlight = mode;
+      apply3DMaterials();
+      updateHighlightButtonsUI();
+      update3DInfoUI();
+
+      const s = SHAPES_3D[currentShape3D];
+      const names = {
+        all: '全部特征',
+        flat: '平面 (蓝色)',
+        curved: '曲面 (橙色)',
+        straightEdge: '直边 (绿色)',
+        curvedEdge: '曲边 (紫色)',
+        vertex: '顶点 (红色)'
+      };
+      const dotColors = {
+        all: '#FFFFFF', flat: '#3B82F6', curved: '#F97316',
+        straightEdge: '#10B981', curvedEdge: '#A855F7', vertex: '#EF4444'
+      };
+
+      document.getElementById('three-mode-dot').style.backgroundColor = dotColors[mode];
+      document.getElementById('three-mode-text').textContent = '当前点亮：' + names[mode];
+
+      if (mode !== 'all' && s[mode] === 0) {
+        const cleanLabel = names[mode].split(' ')[0];
+        showThreeToast(`提示：${s.name}没有${cleanLabel}哦！(0)`);
+      } else {
+        hideThreeToast();
+      }
+    }
+
+    let toastTimer = null;
+    function showThreeToast(msg) {
+      const el = document.getElementById('three-toast');
+      document.getElementById('three-toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function hideThreeToast() {
+      document.getElementById('three-toast').classList.add('hidden');
+    }
+
+    function updateHighlightButtonsUI() {
+      const styles = {
+        all: { on: 'bg-slate-800 text-white border-slate-800', off: 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200' },
+        flat: { on: 'bg-blue-600 text-white border-blue-600', off: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' },
+        curved: { on: 'bg-orange-500 text-white border-orange-500', off: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100' },
+        straightEdge: { on: 'bg-emerald-600 text-white border-emerald-600', off: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' },
+        curvedEdge: { on: 'bg-purple-600 text-white border-purple-600', off: 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100' },
+        vertex: { on: 'bg-red-500 text-white border-red-500', off: 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100' }
+      };
+      Object.keys(styles).forEach(k => {
+        const btn = document.getElementById('hl-' + k);
+        if (!btn) return;
+        const active = currentHighlight === k;
+        btn.className = `hl-btn btn-pop px-3 py-2.5 rounded-xl font-bold text-sm border-2 shadow-sm ${active ? styles[k].on : styles[k].off}`;
+      });
+    }
+
+    function toggleXRay() {
+      playPop();
+      isXRay = !isXRay;
+      const btn = document.getElementById('btn-xray');
+      if (isXRay) {
+        btn.className = 'btn-pop px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm flex items-center gap-1.5';
+      } else {
+        btn.className = 'btn-pop px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 flex items-center gap-1.5';
+      }
+      apply3DMaterials();
+    }
+
+    function toggleAutoRotate() {
+      playPop();
+      isAutoRotate = !isAutoRotate;
+      document.getElementById('autorotate-label').textContent = isAutoRotate ? '自动旋转: 开' : '自动旋转: 关';
+    }
+
+    function reset3DView() {
+      playPop();
+      if (shapeGroup) shapeGroup.rotation.set(0.32, 0.52, 0);
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (shapeGroup && isAutoRotate && !isDragging) {
+        shapeGroup.rotation.y += 0.0065;
+      }
+      // Pulse glowing vertices when vertex mode is active
+      if (currentHighlight === 'vertex' && activeParts.vertexMeshes.length > 0) {
+        pulseClock += 0.09;
+        const sc = 1.25 + Math.sin(pulseClock) * 0.25;
+        activeParts.vertexMeshes.forEach(m => m.scale.set(sc, sc, sc));
+      }
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
+
+    /* =====================================================================
+     * 5. TAB 3: 2D 平面图形 (2D SHAPES INTERACTIVE LAB)
+     * ===================================================================== */
+    const SHAPES_2D = {
+      square: {
+        id: 'square', name: '正方形', en: 'Square', icon: '🟦',
+        straight: 4, curved: 0, vertex: 4,
+        desc: '正方形有 4 条一样长的直边和 4 个尖尖的顶点，没有曲边。',
+        fillPoints: '100,45 260,45 260,205 100,205',
+        edges: [
+          { x1: 100, y1: 45, x2: 260, y2: 45, lx: 180, ly: 28 },
+          { x1: 260, y1: 45, x2: 260, y2: 205, lx: 282, ly: 125 },
+          { x1: 260, y1: 205, x2: 100, y2: 205, lx: 180, ly: 228 },
+          { x1: 100, y1: 205, x2: 100, y2: 45, lx: 78, ly: 125 }
+        ],
+        vertices: [
+          { cx: 100, cy: 45, lx: 78, ly: 35 },
+          { cx: 260, cy: 45, lx: 282, ly: 35 },
+          { cx: 260, cy: 205, lx: 282, ly: 218 },
+          { cx: 100, cy: 205, lx: 78, ly: 218 }
+        ]
+      },
+      rectangle: {
+        id: 'rectangle', name: '长方形', en: 'Rectangle', icon: '🟩',
+        straight: 4, curved: 0, vertex: 4,
+        desc: '长方形有 4 条直边（两条长边、两条短边）和 4 个顶点，没有曲边。',
+        fillPoints: '60,65 300,65 300,185 60,185',
+        edges: [
+          { x1: 60, y1: 65, x2: 300, y2: 65, lx: 180, ly: 48 },
+          { x1: 300, y1: 65, x2: 300, y2: 185, lx: 322, ly: 125 },
+          { x1: 300, y1: 185, x2: 60, y2: 185, lx: 180, ly: 208 },
+          { x1: 60, y1: 185, x2: 60, y2: 65, lx: 38, ly: 125 }
+        ],
+        vertices: [
+          { cx: 60, cy: 65, lx: 40, ly: 52 },
+          { cx: 300, cy: 65, lx: 320, ly: 52 },
+          { cx: 300, cy: 185, lx: 320, ly: 200 },
+          { cx: 60, cy: 185, lx: 40, ly: 200 }
+        ]
+      },
+      triangle: {
+        id: 'triangle', name: '三角形', en: 'Triangle', icon: '🔺',
+        straight: 3, curved: 0, vertex: 3,
+        desc: '三角形有 3 条直边和 3 个尖尖的顶点，没有曲边。',
+        fillPoints: '180,40 285,205 75,205',
+        edges: [
+          { x1: 180, y1: 40, x2: 285, y2: 205, lx: 252, ly: 112 },
+          { x1: 285, y1: 205, x2: 75, y2: 205, lx: 180, ly: 228 },
+          { x1: 75, y1: 205, x2: 180, y2: 40, lx: 108, ly: 112 }
+        ],
+        vertices: [
+          { cx: 180, cy: 40, lx: 180, ly: 19 },
+          { cx: 285, cy: 205, lx: 308, ly: 215 },
+          { cx: 75, cy: 205, lx: 52, ly: 215 }
+        ]
+      },
+      circle: {
+        id: 'circle', name: '圆', en: 'Circle', icon: '🟣',
+        straight: 0, curved: 1, vertex: 0,
+        desc: '圆只有 1 条弯弯的曲边，没有直边，也没有顶点！',
+        isCircle: true
+      }
+    };
+
+    let currentShape2D = 'square';
+    let selected2DEdges = [];
+    let selected2DVertices = [];
+    let selected2DCurve = false;
+
+    function render2DButtons() {
+      const container = document.getElementById('shape2d-buttons');
+      container.innerHTML = Object.values(SHAPES_2D).map(s => {
+        const active = s.id === currentShape2D;
+        return `
+          <button onclick="select2DShape('${s.id}')"
+            class="btn-pop px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-center justify-center gap-2 ${
+              active
+                ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+            <span class="text-xl">${s.icon}</span>
+            <span>${s.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function select2DShape(id) {
+      playPop();
+      currentShape2D = id;
+      selected2DEdges = [];
+      selected2DVertices = [];
+      selected2DCurve = false;
+      render2DButtons();
+      render2DWorkspace();
+    }
+
+    function toggle2DEdge(idx) {
+      playPop();
+      const pos = selected2DEdges.indexOf(idx);
+      if (pos >= 0) selected2DEdges.splice(pos, 1);
+      else selected2DEdges.push(idx);
+      render2DWorkspace();
+      document.getElementById('lab2d-feedback').textContent =
+        `太棒了！你已经点亮了 ${selected2DEdges.length} 条直边！`;
+    }
+
+    function toggle2DVertex(idx) {
+      playPop();
+      const pos = selected2DVertices.indexOf(idx);
+      if (pos >= 0) selected2DVertices.splice(pos, 1);
+      else selected2DVertices.push(idx);
+      render2DWorkspace();
+      document.getElementById('lab2d-feedback').textContent =
+        `很好！你已经数出了 ${selected2DVertices.length} 个顶点！`;
+    }
+
+    function toggle2DCurve() {
+      playPop();
+      selected2DCurve = !selected2DCurve;
+      render2DWorkspace();
+      document.getElementById('lab2d-feedback').textContent = selected2DCurve
+        ? '你点亮了圆的 1 条弯弯的曲边！'
+        : '点击紫色的圆边来点亮曲边！';
+    }
+
+    function highlight2DAll(type) {
+      playPop();
+      const s = SHAPES_2D[currentShape2D];
+      selected2DEdges = [];
+      selected2DVertices = [];
+      selected2DCurve = false;
+
+      if (type === 'straightEdge') {
+        if (s.straight === 0) {
+          document.getElementById('lab2d-feedback').textContent = `提示：${s.name}没有直边哦！(0 条)`;
+        } else {
+          selected2DEdges = s.edges.map((_, i) => i);
+          document.getElementById('lab2d-feedback').textContent = `${s.name}一共有 ${s.straight} 条直边！`;
+        }
+      } else if (type === 'curvedEdge') {
+        if (s.curved === 0) {
+          document.getElementById('lab2d-feedback').textContent = `提示：${s.name}没有曲边哦！(0 条)`;
+        } else {
+          selected2DCurve = true;
+          document.getElementById('lab2d-feedback').textContent = `${s.name}有 1 条弯弯的曲边！`;
+        }
+      } else if (type === 'vertex') {
+        if (s.vertex === 0) {
+          document.getElementById('lab2d-feedback').textContent = `提示：${s.name}没有尖尖的顶点哦！(0 个)`;
+        } else {
+          selected2DVertices = s.vertices.map((_, i) => i);
+          document.getElementById('lab2d-feedback').textContent = `${s.name}一共有 ${s.vertex} 个顶点！`;
+        }
+      }
+      render2DWorkspace();
+    }
+
+    function reset2DCounts() {
+      playPop();
+      selected2DEdges = [];
+      selected2DVertices = [];
+      selected2DCurve = false;
+      document.getElementById('lab2d-feedback').textContent = '已重置！点击图形上的边或角来数数吧！';
+      render2DWorkspace();
+    }
+
+    function render2DWorkspace() {
+      const s = SHAPES_2D[currentShape2D];
+      document.getElementById('active-2d-name').textContent = s.name;
+      document.getElementById('active-2d-en').textContent = s.en;
+      document.getElementById('count-2d-straight').textContent = s.straight;
+      document.getElementById('count-2d-curved').textContent = s.curved;
+      document.getElementById('count-2d-vertex').textContent = s.vertex;
+      document.getElementById('shape2d-desc').textContent = s.desc;
+
+      let svgContent = '';
+      if (s.isCircle) {
+        svgContent = `
+          <svg viewBox="0 0 360 250" class="w-full h-full select-none">
+            <circle cx="180" cy="125" r="82" fill="#EFF6FF" />
+            <!-- Invisible wide hit ring for easy touch -->
+            <circle cx="180" cy="125" r="82" fill="none" stroke="transparent" stroke-width="26" class="cursor-pointer" onclick="toggle2DCurve()"/>
+            <!-- Visible Curved Edge -->
+            <circle cx="180" cy="125" r="82" fill="none"
+              stroke="${selected2DCurve ? '#A855F7' : '#94A3B8'}"
+              stroke-width="${selected2DCurve ? 10 : 5}"
+              class="svg-hit-edge" onclick="toggle2DCurve()" />
+            <text x="180" y="130" text-anchor="middle" font-size="18" font-weight="900" fill="#3B82F6">1 个平面</text>
+            ${selected2DCurve ? `
+              <g>
+                <circle cx="180" cy="43" r="15" fill="#A855F7" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="180" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">1</text>
+              </g>
+            ` : ''}
+          </svg>
+        `;
+      } else {
+        const edgesSVG = s.edges.map((e, i) => {
+          const order = selected2DEdges.indexOf(i);
+          const isSel = order >= 0;
+          return `
+            <!-- Wide touch target -->
+            <line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="transparent" stroke-width="26" class="cursor-pointer" onclick="toggle2DEdge(${i})"/>
+            <!-- Visible Edge -->
+            <line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"
+              stroke="${isSel ? '#10B981' : '#94A3B8'}"
+              stroke-width="${isSel ? 9 : 5}" stroke-linecap="round"
+              class="svg-hit-edge" onclick="toggle2DEdge(${i})"/>
+            ${isSel ? `
+              <g class="pointer-events-none">
+                <circle cx="${e.lx}" cy="${e.ly}" r="13" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="${e.lx}" y="${e.ly + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">${order + 1}</text>
+              </g>
+            ` : ''}
+          `;
+        }).join('');
+
+        const vertsSVG = s.vertices.map((v, i) => {
+          const order = selected2DVertices.indexOf(i);
+          const isSel = order >= 0;
+          return `
+            <g class="svg-hit-vertex" onclick="toggle2DVertex(${i})">
+              <circle cx="${v.cx}" cy="${v.cy}" r="18" fill="transparent"/>
+              <circle cx="${v.cx}" cy="${v.cy}" r="${isSel ? 11 : 7}"
+                fill="${isSel ? '#EF4444' : '#FCA5A5'}"
+                stroke="#FFFFFF" stroke-width="2.5"/>
+            </g>
+            ${isSel ? `
+              <g class="pointer-events-none">
+                <circle cx="${v.lx}" cy="${v.ly}" r="13" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="${v.lx}" y="${v.ly + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">${order + 1}</text>
+              </g>
+            ` : ''}
+          `;
+        }).join('');
+
+        svgContent = `
+          <svg viewBox="0 0 360 250" class="w-full h-full select-none">
+            <polygon points="${s.fillPoints}" fill="#EFF6FF"/>
+            <text x="180" y="135" text-anchor="middle" font-size="17" font-weight="900" fill="#3B82F6" class="pointer-events-none">平平的面</text>
+            ${edgesSVG}
+            ${vertsSVG}
+          </svg>
+        `;
+      }
+
+      document.getElementById('svg2d-wrapper').innerHTML = svgContent;
+    }
+
+    /* =====================================================================
+     * 6. TAB 4: 互动小闯关 (10-QUESTION RANDOMIZED QUIZ)
+     * ===================================================================== */
+    const QUIZ_BANK = [
+      {
+        q: '看图猜一猜：图中红色圆点指着的尖尖的地方叫什么？',
+        svg: `
+          <svg viewBox="0 0 220 140" class="w-48 h-32">
+            <polygon points="110,20 45,120 175,120" fill="#EFF6FF" stroke="#64748B" stroke-width="3"/>
+            <circle cx="110" cy="20" r="10" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="148" y="30" font-size="14" font-weight="900" fill="#EF4444">⬅️ 这里</text>
+          </svg>
+        `,
+        options: ['顶点', '曲边', '曲面', '平面'],
+        ans: 0,
+        explain: '两条或多条边相交形成的尖尖的角，叫做“顶点”！'
+      },
+      {
+        q: '看图猜一猜：图中紫色发光、弯弯绕一圈的线叫什么？',
+        svg: `
+          <svg viewBox="0 0 220 140" class="w-48 h-32">
+            <circle cx="110" cy="70" r="46" fill="#FAF5FF" stroke="#A855F7" stroke-width="8"/>
+            <text x="110" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#7E22CE">弯弯的边</text>
+          </svg>
+        `,
+        options: ['直边', '曲边', '顶点', '平面'],
+        ans: 1,
+        explain: '圆的外圈是一条弯弯的线，叫做“曲边”！'
+      },
+      {
+        q: '看图猜一猜：图中绿色加粗的直直的线叫什么？',
+        svg: `
+          <svg viewBox="0 0 220 140" class="w-48 h-32">
+            <rect x="55" y="25" width="110" height="90" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="3"/>
+            <line x1="55" y1="25" x2="165" y2="25" stroke="#10B981" stroke-width="9" stroke-linecap="round"/>
+            <text x="110" y="16" text-anchor="middle" font-size="13" font-weight="900" fill="#059669">⬇️ 这条直直的线</text>
+          </svg>
+        `,
+        options: ['曲面', '曲边', '边 (直边)', '顶点'],
+        ans: 2,
+        explain: '直直的、不弯曲的线叫做“边”或“直边”！'
+      },
+      {
+        q: '看图猜一猜：圆柱体顶部和底部蓝色的圆面是什么面？',
+        svg: `
+          <svg viewBox="0 0 220 140" class="w-48 h-32">
+            <path d="M 65 35 L 65 105 A 45 14 0 0 0 155 105 L 155 35 Z" fill="#FED7AA" stroke="#EA580C" stroke-width="2.5"/>
+            <ellipse cx="110" cy="35" rx="45" ry="14" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/>
+            <text x="110" y="39" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">平平的面</text>
+          </svg>
+        `,
+        options: ['曲面', '平面', '曲边', '顶点'],
+        ans: 1,
+        explain: '圆柱体顶部和底部是平平的，可以稳稳站立在桌上，它们是 2 个“平面”！'
+      },
+      {
+        q: '看图猜一猜：足球表面橙色弯弯的、会滚动的面叫什么？',
+        svg: `
+          <svg viewBox="0 0 220 140" class="w-48 h-32">
+            <circle cx="110" cy="70" r="48" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+            <path d="M 68 55 Q 110 85 152 55" fill="none" stroke="#FFF7ED" stroke-width="3" stroke-dasharray="5 4"/>
+            <text x="110" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">会滚动的面</text>
+          </svg>
+        `,
+        options: ['平面', '直边', '曲面', '顶点'],
+        ans: 2,
+        explain: '弯弯的、圆滚滚会滚动的面叫做“曲面”！'
+      },
+      {
+        q: '圆柱体 (汽水罐) 一共有几个平面？',
+        options: ['1 个', '2 个', '3 个', '0 个'],
+        ans: 1,
+        explain: '圆柱体顶部 1 个、底部 1 个，一共有 2 个圆形平面！'
+      },
+      {
+        q: '圆锥体 (生日帽) 有几个顶点？',
+        options: ['0 个', '1 个', '2 个', '4 个'],
+        ans: 1,
+        explain: '圆锥体最上面只有 1 个尖尖的顶点！'
+      },
+      {
+        q: '正方体一共有几条直边？',
+        options: ['6 条', '8 条', '12 条', '4 条'],
+        ans: 2,
+        explain: '正方体上面 4 条、下面 4 条、侧面立着 4 条，一共有 12 条直边！'
+      },
+      {
+        q: '下面哪一个 3D 立体图形“只有 1 个曲面”，没有任何平面、边和顶点？',
+        options: ['正方体', '圆锥体', '圆柱体', '球体'],
+        ans: 3,
+        explain: '球体全身只有 1 个曲面，没有平面、直边、曲边和顶点！'
+      },
+      {
+        q: '下面哪一个立体图形有“曲边”？',
+        options: ['正方体', '长方体', '圆柱体', '正方棱锥体'],
+        ans: 2,
+        explain: '圆柱体顶部和底部有 2 条弯弯的曲边！'
+      },
+      {
+        q: '正方棱锥体一共有几个平面？',
+        options: ['4 个', '5 个', '6 个', '3 个'],
+        ans: 1,
+        explain: '正方棱锥体底面有 1 个正方形，侧面有 4 个三角形，加起来共 5 个平面！'
+      },
+      {
+        q: '长方体一共有几个顶点？',
+        options: ['4 个', '6 个', '8 个', '12 个'],
+        ans: 2,
+        explain: '长方体上面有 4 个角，下面有 4 个角，一共 8 个顶点！'
+      },
+      {
+        q: '2D 平面图形中的“三角形”有几条直边和几个顶点？',
+        options: ['3 条直边，3 个顶点', '4 条直边，4 个顶点', '3 条曲边，3 个顶点', '2 条直边，3 个顶点'],
+        ans: 0,
+        explain: '三角形有 3 条直直的边和 3 个尖尖的顶点！'
+      },
+      {
+        q: '圆柱体有几个顶点？',
+        options: ['2 个', '1 个', '0 个', '4 个'],
+        ans: 2,
+        explain: '圆柱体上下都是圆圆的，没有尖尖的角，所以是 0 个顶点！'
+      },
+      {
+        q: '圆锥体有几条曲边？',
+        options: ['0 条', '1 条', '2 条', '3 条'],
+        ans: 1,
+        explain: '圆锥体底部的圆圈边缘就是它的 1 条曲边！'
+      }
+    ];
+
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizCorrectCount = 0;
+    let quizResultsLog = [];
+    let quizAnswered = false;
+
+    function startQuiz() {
+      playPop();
+      // Shuffle and pick 10 questions
+      const shuffled = [...QUIZ_BANK].sort(() => Math.random() - 0.5);
+      quizQuestions = shuffled.slice(0, 10);
+      quizIndex = 0;
+      quizScore = 0;
+      quizCorrectCount = 0;
+      quizResultsLog = Array(10).fill(null);
+      quizAnswered = false;
+
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizStarsBar() {
+      const bar = document.getElementById('quiz-stars-bar');
+      bar.innerHTML = quizResultsLog.map((res, i) => {
+        if (res === true) return `<div class="h-3 rounded-full bg-amber-300 shadow-sm transition-all"></div>`;
+        if (res === false) return `<div class="h-3 rounded-full bg-rose-400 transition-all"></div>`;
+        if (i === quizIndex) return `<div class="h-3 rounded-full bg-white animate-pulse"></div>`;
+        return `<div class="h-3 rounded-full bg-white/25"></div>`;
+      }).join('');
+    }
+
+    function renderQuizQuestion() {
+      const qObj = quizQuestions[quizIndex];
+      quizAnswered = false;
+
+      document.getElementById('quiz-q-num').textContent = quizIndex + 1;
+      document.getElementById('quiz-score').textContent = quizScore;
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+
+      const visBox = document.getElementById('quiz-visual-box');
+      if (qObj.svg) {
+        visBox.innerHTML = qObj.svg;
+        visBox.classList.remove('hidden');
+      } else {
+        visBox.innerHTML = '';
+        visBox.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options').innerHTML = qObj.options.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx})" id="q-opt-${idx}"
+          class="btn-pop text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-bold text-base sm:text-lg text-slate-800 flex items-center gap-3 transition-all">
+          <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-blue-600 font-black flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      renderQuizStarsBar();
+    }
+
+    function answerQuiz(choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const qObj = quizQuestions[quizIndex];
+      const isRight = choiceIdx === qObj.ans;
+
+      // Disable all option buttons and color-code right/wrong
+      qObj.options.forEach((_, idx) => {
+        const btn = document.getElementById('q-opt-' + idx);
+        btn.disabled = true;
+        if (idx === qObj.ans) {
+          btn.className = 'text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-base sm:text-lg text-emerald-900 flex items-center gap-3 shadow-sm';
+        } else if (idx === choiceIdx && !isRight) {
+          btn.className = 'text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-base sm:text-lg text-rose-900 flex items-center gap-3';
+        } else {
+          btn.className = 'text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 opacity-50 font-bold text-base sm:text-lg text-slate-500 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-fb-title');
+      const fbExplain = document.getElementById('quiz-fb-explain');
+
+      if (isRight) {
+        playCorrect();
+        quizScore += 10;
+        quizCorrectCount++;
+        quizResultsLog[quizIndex] = true;
+        fb.className = 'rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50';
+        fbTitle.textContent = '🎉 答对啦！真棒！(+10分)';
+        fbTitle.className = 'text-lg font-black mb-1 text-emerald-700';
+      } else {
+        playWrong();
+        quizResultsLog[quizIndex] = false;
+        fb.className = 'rounded-2xl p-4 sm:p-5 border-2 border-amber-300 bg-amber-50';
+        fbTitle.textContent = '💪 没关系，我们一起来看看答案！';
+        fbTitle.className = 'text-lg font-black mb-1 text-amber-800';
+      }
+
+      fbExplain.textContent = qObj.explain;
+      document.getElementById('quiz-score').textContent = quizScore;
+      document.getElementById('quiz-next-btn').textContent = quizIndex === 9 ? '查看成绩 🏆' : '下一题 ➜';
+      fb.classList.remove('hidden');
+      renderQuizStarsBar();
+    }
+
+    function nextQuizQuestion() {
+      playPop();
+      if (quizIndex < 9) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      playCelebrate();
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      document.getElementById('result-score').textContent = quizScore;
+      document.getElementById('result-correct').textContent = quizCorrectCount;
+
+      let stars = '⭐';
+      let title = '继续加油，你进步很快！';
+      let msg = '可以回到“3D 立体实验室”再转一转、数一数各个图形的特征哦！';
+      if (quizScore >= 90) {
+        stars = '⭐⭐⭐';
+        title = '太厉害了！你是空间小博士！';
+        msg = '平面、曲面、直边、曲边和顶点你全都会啦，给你大大的赞！';
+      } else if (quizScore >= 60) {
+        stars = '⭐⭐';
+        title = '做得很好！继续加油！';
+        msg = '你已经认识大部分空间概念了，再挑战一次拿满分吧！';
+      }
+
+      document.getElementById('result-stars').textContent = stars;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-msg').textContent = msg;
+    }
+
+    /* =====================================================================
+     * 7. APP INITIALIZATION (Start animations on window.onload)
+     * ===================================================================== */
+    window.onload = function () {
+      // Tab 1: Concepts
+      renderConceptCards();
+      renderConceptSpotlight();
+
+      // Tab 2: 3D Lab
+      initThreeJS();
+      animate3D();
+
+      // Tab 3: 2D Lab
+      render2DButtons();
+      render2DWorkspace();
+
+      // Tab 4: Quiz
+      startQuiz();
+    };
+  </script>
+</body>
+</html>
