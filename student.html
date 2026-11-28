@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CWTC 小学互动练习大厅 · 学生专区</title>
+  <meta name="description" content="CW Tuition Centre 小学互动练习学生专区（S1–S6 互动概念实验室与逐页练习）。" />
+  <link rel="stylesheet" href="assets/hub.css" />
+</head>
+<body>
+  <header class="hub-header">
+    <div class="hub-header-inner">
+      <div class="hub-brand">
+        <div class="brand-mark">CW</div>
+        <div class="brand-text">
+          <h1>CWTC 小学互动练习大厅 · 学生专区</h1>
+          <p>选择你的年级与单元，先玩概念实验室，再完成逐页互动练习！</p>
+        </div>
+      </div>
+      <div class="hub-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-lang" onclick="toggleLang()">EN + 中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h2 id="hero-title">欢迎来到 CWTC 互动练习大厅！</h2>
+        <p id="hero-desc">
+          点开任意单元即可开始练习：先在<b>概念实验室</b>动手探索，再完成每一页的互动题目。每答对一题就会解锁完整算式解析，完成后还能把成绩摘要复制发给老师或家长！
+        </p>
+      </div>
+      <div class="hero-stats" id="hero-stats"></div>
+    </section>
+
+    <section aria-labelledby="live-heading">
+      <div class="sec-head">
+        <h3 id="live-heading">🎓 互动练习册</h3>
+        <div class="pill-group" id="grade-filter"></div>
+      </div>
+      <div class="live-grid" id="live-grid"></div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <span>CW Tuition Centre · 小学互动学习平台（学生练习版）</span>
+    <span>提示：你的答题进度会自动保存在当前设备浏览器中。</span>
+  </footer>
+
+  <script src="assets/student-catalog.js"></script>
+  <script>
+    const CAT = window.CWTC_STUDENT_CATALOG;
+    const SUBJ_MAP = Object.fromEntries(CAT.subjects.map(s => [s.id, s]));
+    const GRADE_MAP = Object.fromEntries(CAT.grades.map(g => [g.id, g]));
+    let bilingual = false;
+    let selGrade = 'ALL';
+
+    function toggleLang() {
+      bilingual = !bilingual;
+      document.getElementById('btn-lang').textContent = bilingual ? '中文 Only' : 'EN + 中文';
+      document.getElementById('hero-title').textContent = bilingual
+        ? 'Welcome to CWTC Interactive Practice Hall!'
+        : '欢迎来到 CWTC 互动练习大厅！';
+      renderAll();
+    }
+
+    function renderAll() {
+      const totalPages = CAT.interactive.reduce((s, x) => s + x.pages, 0);
+      const totalQs = CAT.interactive.reduce((s, x) => s + x.questions, 0);
+      document.getElementById('hero-stats').innerHTML = `
+        <div class="h-stat"><div class="h-stat-num">${CAT.interactive.length}</div><div class="h-stat-lbl">${bilingual ? 'Interactive Units' : '个互动单元'}</div></div>
+        <div class="h-stat"><div class="h-stat-num">${totalPages} 页 · ${totalQs} 题</div><div class="h-stat-lbl">${bilingual ? 'Pages & Questions' : '页数与互动题'}</div></div>
+      `;
+
+      const gradesPresent = ['ALL', ...new Set(CAT.interactive.map(x => x.grade))];
+      document.getElementById('grade-filter').innerHTML = gradesPresent.map(g =>
+        `<button class="f-pill ${selGrade === g ? 'active' : ''}" onclick="selGrade='${g}';renderAll()">${g === 'ALL' ? (bilingual ? 'All Grades' : '全部年级') : g + ' ' + (GRADE_MAP[g]?.zh || '')}</button>`
+      ).join('');
+
+      const list = CAT.interactive.filter(x => selGrade === 'ALL' || x.grade === selGrade);
+      document.getElementById('live-grid').innerHTML = list.map(item => {
+        const subj = SUBJ_MAP[item.subject] || { zh: item.subject, color: '#334155' };
+        const gr = GRADE_MAP[item.grade] || { zh: item.grade };
+        const qjHtml = item.quickJumps.length ? `
+          <div class="quick-jumps">
+            ${item.quickJumps.map(q => `<a class="qj-link" href="${item.href}${q.hash}">${q.label}</a>`).join('')}
+          </div>` : '';
+        return `
+          <article class="live-card ${item.featured ? 'featured' : ''}">
+            <div class="card-meta-row">
+              <div class="tag-group">
+                <span class="tag">${item.grade} ${gr.zh} · ${item.volume}</span>
+                <span class="tag tag-subj" style="background:${subj.color}">${subj.zh} ${subj.id}</span>
+              </div>
+              <span style="font-size:0.75rem;font-weight:800;color:var(--muted);">${item.format}</span>
+            </div>
+            <div>
+              <h4>${item.title}</h4>
+              <p class="card-desc">${item.subtitle}</p>
+            </div>
+            <div class="card-metrics">
+              <span>📖 ${item.pages} ${bilingual ? 'pages' : '页'}</span>
+              <span>✍️ ${item.questions} ${bilingual ? 'questions' : '道互动题'}</span>
+            </div>
+            ${qjHtml}
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="${item.href}">🚀 ${bilingual ? 'Start Practice' : '开始互动练习'}</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

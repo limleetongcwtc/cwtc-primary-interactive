@@ -13,14 +13,16 @@
       <div class="hub-brand">
         <div class="brand-mark">CW</div>
         <div class="brand-text">
-          <h1>CWTC 小学互动练习中心</h1>
-          <p id="hdr-sub">SJKC S1–S6 教师共享与学生互动练习平台 · 支持在线与离线使用</p>
+          <h1>CWTC 小学互动练习中心 · 教师总控台</h1>
+          <p id="hdr-sub">教师版与学生版完全分离 · 发给学生请使用「纯净学生版链接」，学生绝无法打开教师模式</p>
         </div>
       </div>
       <div class="hub-actions">
         <button class="btn btn-ghost btn-sm" id="btn-lang" onclick="toggleLang()">EN + 中文</button>
+        <a class="btn btn-ghost btn-sm" href="student.html" target="_blank" rel="noopener">🎓 预览学生总大厅</a>
+        <button class="btn btn-primary btn-sm" onclick="copyText(absUrl('student.html'), '纯净学生总大厅链接')">🔗 复制学生大厅链接</button>
         <a class="btn btn-ghost btn-sm" id="btn-drive-root" target="_blank" rel="noopener">📂 Google Drive 总目录</a>
-        <button class="btn btn-primary btn-sm" onclick="copyHubLink()">🔗 复制平台链接给老师</button>
+        <button class="btn btn-teacher btn-sm" onclick="copyHubLink()">👨‍🏫 复制教师中心链接</button>
       </div>
     </div>
   </header>
@@ -30,7 +32,7 @@
       <div class="hero-copy">
         <h2 id="hero-title">把每一页小学教材，变成随手可分享的互动课堂。</h2>
         <p id="hero-desc">
-          专为 CW Tuition Centre 老师打造：涵盖 <b>S1–S6 核心 V1–V4 教材</b>。每本已转化练习册皆包含<b>概念互动实验室</b>、<b>逐页全题自动批改</b>、<b>教师授课模式（含白板画笔与完整解析）</b>及<b>单页直达分享链接</b>，在浏览器或 Google Drive 同步文件夹皆可直接打开。
+          <b>学生版与教师版已做成两个完全独立的文件：</b>发给学生的链接里<b>没有任何教师模式、没有任何一键看答案按钮</b>，只有答对后才解锁单题解析；老师在教师版里则享有完整算式解析、一键填答案、投影隐藏答案与课堂白板。
         </p>
       </div>
       <div class="hero-stats" id="hero-stats"></div>
@@ -39,8 +41,8 @@
     <!-- Live Interactive Workbooks -->
     <section aria-labelledby="live-heading">
       <div class="sec-head">
-        <h3 id="live-heading">✨ 已上线互动练习册 · Ready to Teach</h3>
-        <p id="live-sub">Phase 1 标杆验证：完整转化 S4 数学 V1（单元 1 &amp; 单元 2 共 33 页 242 题）+ 整合既有互动教材</p>
+        <h3 id="live-heading">✨ 已上线互动练习册 · 双版本已就绪</h3>
+        <p id="live-sub">Phase 1 标杆验证：S4 数学 V1（单元 1 &amp; 单元 2 共 33 页 242 题）已全面生成「学生纯净版」与「教师授课版」</p>
       </div>
       <div class="live-grid" id="live-grid"></div>
     </section>
@@ -72,8 +74,8 @@
   </main>
 
   <footer class="hub-footer">
-    <span>CW Tuition Centre · Primary Interactive Learning Platform (Offline-Ready &amp; GitHub Pages Ready)</span>
-    <span>提示：点击任何单元的「复制学生链接」即可贴到 WhatsApp / Google Classroom 直接派发作业。</span>
+    <span>CW Tuition Centre · Primary Interactive Learning Platform (Student &amp; Teacher Editions Separated)</span>
+    <span>提示：点击任何单元的「复制学生版链接」即可安全贴到 WhatsApp / Google Classroom 派发作业（不含教师模式）。</span>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -113,14 +115,14 @@
     }
 
     function copyHubLink() {
-      copyText(window.location.href.split('#')[0], '教师中心链接');
+      copyText(window.location.href.split('#')[0], '教师总控台链接（仅供老师内部使用）');
     }
 
     function toggleLang() {
       bilingual = !bilingual;
       document.getElementById('btn-lang').textContent = bilingual ? '中文 Only' : 'EN + 中文';
       document.getElementById('hero-title').textContent = bilingual
-        ? 'Transform Every Primary Workbook Page into Shareable Interactive Practice.'
+        ? 'Separate Student & Teacher Editions — Safe to Share with Any Class.'
         : '把每一页小学教材，变成随手可分享的互动课堂。';
       renderHeroStats();
       renderLiveCards();
@@ -144,13 +146,13 @@
         const gr = GRADE_MAP[item.grade] || { zh: item.grade, en: item.grade };
         const qjHtml = item.quickJumps.length ? `
           <div class="quick-jumps">
-            ${item.quickJumps.map(q => `<a class="qj-link" href="${item.href}${q.hash}">${q.label}</a>`).join('')}
+            ${item.quickJumps.map(q => `<a class="qj-link" href="${item.teacherHref}${q.hash}" title="在教师版中直达">${q.label}</a>`).join('')}
           </div>` : '';
         return `
           <article class="live-card ${item.featured ? 'featured' : ''}">
             <div class="card-meta-row">
               <div class="tag-group">
-                <span class="tag tag-live">● ${bilingual ? 'Interactive Ready' : '已上线互动'}</span>
+                <span class="tag tag-live">● ${bilingual ? 'Student + Teacher Editions' : '已分离学生/教师双版本'}</span>
                 <span class="tag">${item.grade} ${gr.zh} · ${item.volume}</span>
                 <span class="tag tag-subj" style="background:${subj.color}">${subj.zh} ${subj.id}</span>
               </div>
@@ -166,9 +168,9 @@
             </div>
             ${qjHtml}
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm" href="${item.href}">🎓 ${bilingual ? 'Student Practice' : '学生练习模式'}</a>
-              <a class="btn btn-teacher btn-sm" href="${item.teacherHref}">👨‍🏫 ${bilingual ? 'Teacher Mode' : '教师授课模式'}</a>
-              <button class="btn btn-ghost btn-sm" onclick="copyText(absUrl('${item.href}'), '「${item.title}」学生链接')">🔗 ${bilingual ? 'Copy Link' : '复制学生链接'}</button>
+              <a class="btn btn-teacher btn-sm" href="${item.teacherHref}">👨‍🏫 ${bilingual ? 'Teacher Edition' : '打开教师版（含解析）'}</a>
+              <a class="btn btn-primary btn-sm" href="${item.href}" target="_blank" rel="noopener">🎓 ${bilingual ? 'Student Edition' : '预览学生版（无答案）'}</a>
+              <button class="btn btn-ghost btn-sm" onclick="copyText(absUrl('${item.href}'), '「${item.title}」纯净学生版链接')">🔗 ${bilingual ? 'Copy Student Link' : '复制学生版链接'}</button>
               <a class="btn btn-ghost btn-sm" href="${item.driveUrl}" target="_blank" rel="noopener">📂 Drive</a>
             </div>
           </article>

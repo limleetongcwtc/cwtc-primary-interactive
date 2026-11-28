@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>四年级华文：形似字与别字互动教材（第5页）</title>
+  <title>四年级华文：形似字与别字互动教材（第5页 · 学生练习版）</title>
   <style>
     /* =====================================================================
      * 1. DESIGN TOKENS & BASE STYLES (100% Self-Contained & Offline-Ready)
@@ -743,9 +743,7 @@
             <span>⭐ 已掌握：</span>
             <span id="hdr-done">0</span> / <span id="hdr-total">24</span> 题
           </div>
-          <button class="btn btn-teacher" id="btn-teacher" onclick="toggleTeacherMode()">
-            👨‍🏫 教师模式：关
-          </button>
+          
           <button class="btn btn-soft" id="btn-sound" onclick="toggleSound()" style="padding:6px 11px; font-size:0.84rem;">
             🔊 音效开
           </button>
@@ -887,7 +885,7 @@
             <button class="char-choice-btn" onclick="checkJ1('醉', this)">醉</button>
           </div>
           <div class="fb-box" id="fb-j1"></div>
-          <div class="teacher-ans">✅ 参考答案：碎（支离破碎：形容事物零散破碎，不完整。石字旁「碎」与破裂有关）。</div>
+          
         </div>
 
         <!-- J2 -->
@@ -916,7 +914,7 @@
             <button class="btn btn-primary" onclick="checkJ2()">✓ 检查构词</button>
           </div>
           <div class="fb-box" id="fb-j2"></div>
-          <div class="teacher-ans">✅ 参考答案：燥（燥热、枯燥、干燥）；绕（围绕、环绕、绕路、绕道、缠绕）。</div>
+          
         </div>
 
         <!-- J3 -->
@@ -931,7 +929,7 @@
             <button class="char-choice-btn" onclick="checkJ3('C', this)">C 缕</button>
           </div>
           <div class="fb-box" id="fb-j3"></div>
-          <div class="teacher-ans">✅ 参考答案：B 屡（屡败屡战：多次失败，但依然坚持战斗，不屈不挠）。</div>
+          
         </div>
 
         <!-- J4 -->
@@ -954,7 +952,7 @@
             </div>
           </div>
           <div class="fb-box" id="fb-j4"></div>
-          <div class="teacher-ans">✅ 参考答案：竖 ➜ 坚（坚强：下面为「土」字底；「竖」下面是「立」字底，如横竖、竖起）。</div>
+          
         </div>
 
         <!-- J5 -->
@@ -968,11 +966,7 @@
             <button class="btn btn-primary" onclick="checkJ5()">✓ 提交我的想法</button>
           </div>
           <div class="fb-box" id="fb-j5"></div>
-          <div class="teacher-ans">
-            ✅ 参考答案（任一合理角度皆可得分）：<br />
-            • 角度一（坚持）：文中的蜘蛛让我明白面对困难和失败时，要有屡败屡战、永不放弃的精神，才能走向成功。<br />
-            • 角度二（变通）：文中的蜘蛛提醒我，遇到阻碍时不仅要坚持，也要懂得动脑筋换个方法，才能更聪明地解决问题。
-          </div>
+          
         </div>
       </div>
     </section>
@@ -1093,11 +1087,7 @@
       if (soundOn) sfxClick();
     }
 
-    function toggleTeacherMode() {
-      sfxClick();
-      const on = document.body.classList.toggle('teacher-mode');
-      document.getElementById('btn-teacher').textContent = on ? '👨‍🏫 教师模式：开' : '👨‍🏫 教师模式：关';
-    }
+    
 
     function switchTab(tab) {
       sfxClick();
@@ -1187,7 +1177,7 @@
             `).join('')}
           </div>
           <div class="fb-box" id="fb-${q.id}"></div>
-          <div class="teacher-ans">✅ 参考答案：<strong>${q.ans}</strong>（${q.tip}）</div>
+          
         </div>
       `).join('');
     }
@@ -1244,7 +1234,7 @@
             </div>
 
             <div class="fb-box" id="fb-${q.id}"></div>
-            <div class="teacher-ans">✅ 参考答案：别字「<strong>${q.wrongChar}</strong>」➜ 改为「<strong>${q.ans}</strong>」（${q.word} · ${q.tip}）</div>
+            
           </div>
         `;
       }).join('');

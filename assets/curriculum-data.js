@@ -83,7 +83,7 @@ window.CWTC_CATALOG = {
       "questions": 129,
       "format": "Hybrid（概念实验室 + 逐页全题）",
       "href": "lessons/s4/s4-mm-v1-t1-whole-numbers.html",
-      "teacherHref": "lessons/s4/s4-mm-v1-t1-whole-numbers.html#page=1&teacher=1",
+      "teacherHref": "lessons/teacher/s4/s4-mm-v1-t1-whole-numbers-teacher.html",
       "driveUrl": "https://drive.google.com/file/d/13Kr6AVQ_xUM1PEjiEuu5fXarfggjg-g3/view",
       "quickJumps": [
         {
@@ -120,7 +120,7 @@ window.CWTC_CATALOG = {
       "questions": 113,
       "format": "Hybrid（概念实验室 + 逐页全题）",
       "href": "lessons/s4/s4-mm-v1-t2-fractions-decimals.html",
-      "teacherHref": "lessons/s4/s4-mm-v1-t2-fractions-decimals.html#page=16&teacher=1",
+      "teacherHref": "lessons/teacher/s4/s4-mm-v1-t2-fractions-decimals-teacher.html",
       "driveUrl": "https://drive.google.com/file/d/1yO7ITsxLypJeg8U8Idovi5t-6sX2_y6t/view",
       "quickJumps": [
         {
@@ -148,12 +148,12 @@ window.CWTC_CATALOG = {
       "volume": "V1",
       "subject": "BC",
       "title": "单元 1（第 5 页）：形似字与别字互动教材",
-      "subtitle": "H 题形似字填空 · I 题火眼金睛找别字 · J 题蜘蛛阅读理解（原有标杆范例）",
+      "subtitle": "H 题形似字填空 · I 题火眼金睛找别字 · J 题蜘蛛阅读理解（已分离学生版与教师版）",
       "pages": 1,
       "questions": 24,
       "format": "逐页互动练习",
       "href": "lessons/s4/s4-bc-v1-t1-p5-xing-si-zi.html",
-      "teacherHref": "lessons/s4/s4-bc-v1-t1-p5-xing-si-zi.html",
+      "teacherHref": "lessons/teacher/s4/s4-bc-v1-t1-p5-xing-si-zi-teacher.html",
       "driveUrl": "https://drive.google.com/file/d/18jbnS5HJWvdFagf4k0Xkho0_DkNV-zLV/view",
       "quickJumps": [],
       "featured": false
@@ -164,7 +164,7 @@ window.CWTC_CATALOG = {
       "volume": "V3",
       "subject": "MM",
       "title": "单元 7：空间互动探索乐园（3D 立体 + 2D 平面）",
-      "subtitle": "3D 立体旋转实验室 · X-Ray 透视模式 · 2D 平面实验室 · 互动闯关（原有标杆范例）",
+      "subtitle": "3D 立体旋转实验室 · X-Ray 透视模式 · 2D 平面实验室 · 互动闯关",
       "pages": 1,
       "questions": 12,
       "format": "3D 概念探索 + 闯关",

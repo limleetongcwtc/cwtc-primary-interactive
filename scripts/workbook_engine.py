@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
 """
 CWTC Primary Interactive Workbook Compiler
-Generates 100% self-contained, offline-ready HTML interactive workbooks
-with Concept Labs, exact page-by-page exercises, Teacher Mode, Whiteboard,
-Deep-Link Sharing, Sound FX, and Mastery Reports.
+Generates TWO strictly separated standalone, offline-ready HTML editions:
+  1. Student Edition (edition="student"): zero Teacher Mode, zero answer-fill buttons,
+     zero #teacher=1 unlock, zero Teacher Hub/Drive links. Worked explanations unlock
+     only after the student solves each question.
+  2. Teacher Edition (edition="teacher"): Teacher Mode toggle, full worked solutions,
+     one-click Fill Page Answers, Classroom Whiteboard, Drive PPTX link, and a Share
+     modal that generates the clean Student Edition deep-link for sending to students.
 """
 import json
 import os
 
 LAB_HTML_WHOLE_NUMBERS = """
 <div class="lab-grid">
-  <!-- Lab 1: Place Value Builder -->
   <section class="lab-card">
     <div class="lab-card-head">
       <span class="lab-tag">实验 1</span>
@@ -34,7 +37,6 @@ LAB_HTML_WHOLE_NUMBERS = """
     <div class="lab-readout" id="pv-readout"></div>
   </section>
 
-  <!-- Lab 2: Rounding Mountain -->
   <section class="lab-card">
     <div class="lab-card-head">
       <span class="lab-tag">实验 2</span>
@@ -53,7 +55,6 @@ LAB_HTML_WHOLE_NUMBERS = """
     <div class="round-visual" id="rl-visual"></div>
   </section>
 
-  <!-- Lab 3: Unknown & Mixed Operations Visualizer -->
   <section class="lab-card lab-card-wide">
     <div class="lab-card-head">
       <span class="lab-tag">实验 3</span>
@@ -73,7 +74,6 @@ LAB_HTML_WHOLE_NUMBERS = """
 
 LAB_HTML_FRACTIONS = """
 <div class="lab-grid">
-  <!-- Lab 1: Improper <-> Mixed Fraction Visualizer -->
   <section class="lab-card">
     <div class="lab-card-head">
       <span class="lab-tag">实验 1</span>
@@ -98,7 +98,6 @@ LAB_HTML_FRACTIONS = """
     <div class="lab-readout" id="fl-readout"></div>
   </section>
 
-  <!-- Lab 2: Fraction-Decimal-Percentage 10x10 Grid -->
   <section class="lab-card">
     <div class="lab-card-head">
       <span class="lab-tag">实验 2</span>
@@ -124,7 +123,6 @@ LAB_HTML_FRACTIONS = """
     </div>
   </section>
 
-  <!-- Lab 3: Common Denominator Visual Simulator -->
   <section class="lab-card lab-card-wide">
     <div class="lab-card-head">
       <span class="lab-tag">实验 3</span>
@@ -154,20 +152,12 @@ function numToZh(n) {
   for (let i = 0; i < s.length; i++) {
     const d = Number(s[i]);
     const u = units[s.length - 1 - i];
-    if (d === 0) {
-      zeroFlag = true;
-    } else {
-      if (zeroFlag) { out += '零'; zeroFlag = false; }
-      out += cn[d] + u;
-    }
+    if (d === 0) { zeroFlag = true; }
+    else { if (zeroFlag) { out += '零'; zeroFlag = false; } out += cn[d] + u; }
   }
   return out || '零';
 }
-
-function fmtNum(n) {
-  return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ');
-}
-
+function fmtNum(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' '); }
 function renderPvLab() {
   const mults = [10000, 1000, 100, 10, 1];
   const places = ['个万', '个千', '个百', '个十', '个一'];
@@ -188,7 +178,6 @@ function renderPvLab() {
     <div class="ro-row"><span class="ro-k">数值分析</span><span class="ro-v">${valStr}</span></div>
   `;
 }
-
 function pvStep(idx, delta) {
   let v = (pvDigits[idx] + delta + 10) % 10;
   if (idx === 0 && v === 0) v = delta > 0 ? 1 : 9;
@@ -196,14 +185,12 @@ function pvStep(idx, delta) {
   playTone(520 + idx * 40, 0.06);
   renderPvLab();
 }
-
 function pvSet(arr) { pvDigits = [...arr]; playTone(600, 0.06); renderPvLab(); }
 function pvRandom() {
   pvDigits = [Math.floor(Math.random()*9)+1, Math.floor(Math.random()*10), Math.floor(Math.random()*10), Math.floor(Math.random()*10), Math.floor(Math.random()*10)];
   playTone(660, 0.07);
   renderPvLab();
 }
-
 function setRoundPlace(p, btn) {
   rlPlace = p;
   document.querySelectorAll('#rl-btns button').forEach(b => b.classList.remove('active'));
@@ -211,7 +198,6 @@ function setRoundPlace(p, btn) {
   playTone(540, 0.06);
   updateRoundLab();
 }
-
 function updateRoundLab() {
   const raw = Math.max(0, Math.min(99999, parseInt(document.getElementById('rl-num').value || '0', 10)));
   const s = String(raw).padStart(5, '0');
@@ -224,16 +210,13 @@ function updateRoundLab() {
   const low = Math.floor(raw / rlPlace) * rlPlace;
   const high = low + rlPlace;
   const ans = roundUp ? high : low;
-
   const digitBoxes = s.split('').map((ch, idx) => {
-    let cls = 'rd-box';
-    let tip = '';
+    let cls = 'rd-box', tip = '';
     if (idx === targetIdx) { cls += ' rd-target'; tip = '目标位'; }
     else if (idx === checkIdx) { cls += roundUp ? ' rd-up' : ' rd-down'; tip = '看这位'; }
     else if (idx > checkIdx) { cls += ' rd-zero'; tip = '变 0'; }
     return `<div class="${cls}"><div class="rd-ch">${ch}</div><div class="rd-tip">${tip}</div></div>`;
   }).join('');
-
   document.getElementById('rl-visual').innerHTML = `
     <div class="rd-row">${digitBoxes}</div>
     <div class="rd-explain ${roundUp ? 'is-up' : 'is-down'}">
@@ -244,42 +227,28 @@ function updateRoundLab() {
     </div>
   `;
 }
-
 const EQ_DEMOS = [
-  {
-    title: '空格在最前面：□ − 8 072 + 13 098 = 41 362',
-    steps: [
-      '步骤 1：把左边的 “+ 13 098” 移到右边，加变减 → □ − 8 072 = 41 362 − 13 098 = 28 264',
-      '步骤 2：把左边的 “− 8 072” 移到右边，减变加 → □ = 28 264 + 8 072 = 36 336',
-      '验算：36 336 − 8 072 + 13 098 = 28 264 + 13 098 = 41 362 ✓'
-    ]
-  },
-  {
-    title: '减号后面是空格（最易错！）：47 001 − □ + 5 498 = 32 958',
-    steps: [
-      '技巧：先把能相加的两个已知数合并 → 47 001 + 5 498 = 52 499',
-      '原式变成：52 499 − □ = 32 958',
-      '求减数（大减小）：□ = 52 499 − 32 958 = 19 541 ✓'
-    ]
-  },
-  {
-    title: '应用题列算式求未知数（UPSR 2019）：原有 90 本，卖了 x 本，剩 54 本',
-    steps: [
-      '按故事顺序写算式：原有 − 卖了 = 剩下 → 90 − x = 54',
-      '未知数 x 在减号后面，用大数减小数：x = 90 − 54 = 36',
-      '验算：90 − 36 = 54 本 ✓'
-    ]
-  },
-  {
-    title: '倍数陷阱（试卷二 6a）：箱子 P 比箱子 Q「多了 4 倍」',
-    steps: [
-      '画模型条：箱子 Q = [ 1 份 ]；比 Q 多 4 倍 → 箱子 P = [ 1 份 ] + [ 4 份 ] = 共 5 份！',
-      '1 份（箱子 Q）= 25 205 ÷ 5 = 5 041 把',
-      '3 个箱子 Q = 5 041 × 3 = 15 123 把 ✓'
-    ]
-  }
+  { title: '空格在最前面：□ − 8 072 + 13 098 = 41 362', steps: [
+    '步骤 1：把左边的 “+ 13 098” 移到右边，加变减 → □ − 8 072 = 41 362 − 13 098 = 28 264',
+    '步骤 2：把左边的 “− 8 072” 移到右边，减变加 → □ = 28 264 + 8 072 = 36 336',
+    '验算：36 336 − 8 072 + 13 098 = 28 264 + 13 098 = 41 362 ✓'
+  ]},
+  { title: '减号后面是空格（最易错！）：47 001 − □ + 5 498 = 32 958', steps: [
+    '技巧：先把能相加的两个已知数合并 → 47 001 + 5 498 = 52 499',
+    '原式变成：52 499 − □ = 32 958',
+    '求减数（大减小）：□ = 52 499 − 32 958 = 19 541 ✓'
+  ]},
+  { title: '应用题列算式求未知数（UPSR 2019）：原有 90 本，卖了 x 本，剩 54 本', steps: [
+    '按故事顺序写算式：原有 − 卖了 = 剩下 → 90 − x = 54',
+    '未知数 x 在减号后面，用大数减小数：x = 90 − 54 = 36',
+    '验算：90 − 36 = 54 本 ✓'
+  ]},
+  { title: '倍数陷阱（试卷二 6a）：箱子 P 比箱子 Q「多了 4 倍」', steps: [
+    '画模型条：箱子 Q = [ 1 份 ]；比 Q 多 4 倍 → 箱子 P = [ 1 份 ] + [ 4 份 ] = 共 5 份！',
+    '1 份（箱子 Q）= 25 205 ÷ 5 = 5 041 把',
+    '3 个箱子 Q = 5 041 × 3 = 15 123 把 ✓'
+  ]}
 ];
-
 function showEqDemo(idx, btn) {
   if (btn) {
     btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
@@ -292,24 +261,17 @@ function showEqDemo(idx, btn) {
     <ol class="demo-steps">${d.steps.map(s => `<li>${s}</li>`).join('')}</ol>
   `;
 }
-
-function initConceptLab() {
-  renderPvLab();
-  updateRoundLab();
-  showEqDemo(0);
-}
+function initConceptLab() { renderPvLab(); updateRoundLab(); showEqDemo(0); }
 """
 
 LAB_JS_FRACTIONS = """
 function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
-
 function setFracLab(n, d) {
   document.getElementById('fl-n').value = n;
   document.getElementById('fl-d').value = d;
   playTone(580, 0.06);
   updateFracLab();
 }
-
 function drawPieSvg(d, filled) {
   const cx = 36, cy = 36, r = 30;
   let paths = '';
@@ -324,7 +286,6 @@ function drawPieSvg(d, filled) {
   }
   return `<svg viewBox="0 0 72 72" width="68" height="68">${paths}</svg>`;
 }
-
 function updateFracLab() {
   const n = Number(document.getElementById('fl-n').value);
   const d = Number(document.getElementById('fl-d').value);
@@ -342,7 +303,6 @@ function updateFracLab() {
   }
   if (totalPies > 6) piesHtml += `<span class="pie-more">…共 ${totalPies} 个圆</span>`;
   document.getElementById('fl-pies').innerHTML = piesHtml;
-
   let mixedText = rem === 0 ? `${whole}（整数）` : (whole > 0 ? `${whole} 又 ${sn}/${sd}` : `${sn}/${sd}（真分数）`);
   let simpNote = (g > 1 && rem > 0) ? `<span class="simp-note">✨ 已从 ${whole ? whole + ' ' : ''}${rem}/${d} 约简为最简分数！</span>` : '';
   document.getElementById('fl-readout').innerHTML = `
@@ -352,7 +312,6 @@ function updateFracLab() {
     <div class="ro-row"><span class="ro-k">小数近似值</span><span class="ro-v">${(n / d).toFixed(3)}</span></div>
   `;
 }
-
 function updateFdpLab(val) {
   const p = Number(val);
   document.getElementById('fdp-range').value = p;
@@ -360,9 +319,7 @@ function updateFdpLab(val) {
   const grid = document.getElementById('fdp-grid');
   if (!grid.children.length) {
     let cells = '';
-    for (let i = 0; i < 100; i++) {
-      cells += `<div class="fdp-cell" onclick="updateFdpLab(${i+1})"></div>`;
-    }
+    for (let i = 0; i < 100; i++) cells += `<div class="fdp-cell" onclick="updateFdpLab(${i+1})"></div>`;
     grid.innerHTML = cells;
   }
   Array.from(grid.children).forEach((el, idx) => el.classList.toggle('on', idx < p));
@@ -375,41 +332,27 @@ function updateFdpLab(val) {
     <div class="fdp-card highlight"><div class="fdp-lbl">最简分数</div><div class="fdp-num">${p === 0 ? '0' : (p === 100 ? '1' : sn + '/' + sd)}</div></div>
   `;
 }
-
 const FRAC_DEMOS = [
-  {
-    title: '异分母加法：1/6 + 2 3/8 + 4',
-    steps: [
-      '步骤 1：找出分母 6 和 8 的最小公倍数 → LCM(6, 8) = 24',
-      '步骤 2：通分 → 1/6 = 4/24，3/8 = 9/24',
-      '步骤 3：整数加整数（2 + 4 = 6），分数加分数（4/24 + 9/24 = 13/24）→ 6 13/24 ✓'
-    ]
-  },
-  {
-    title: '分数不够减要借 1：7 1/3 − 2 1/2',
-    steps: [
-      '步骤 1：通分至 6 → 7 2/6 − 2 3/6',
-      '步骤 2：2/6 不够减 3/6，向整数 7 借 1（1 = 6/6）→ 变成 6 8/6',
-      '步骤 3：6 8/6 − 2 3/6 = 4 5/6 ✓'
-    ]
-  },
-  {
-    title: '整数减带分数：16 − 5 3/8',
-    steps: [
-      '步骤 1：从 16 借出 1 化成分数 8/8 → 16 = 15 8/8',
-      '步骤 2：15 8/8 − 5 3/8 = 10 5/8 ✓'
-    ]
-  },
-  {
-    title: '带分数乘整数：2 3/8 × 48',
-    steps: [
-      '步骤 1：先把带分数化为假分数 → 2 3/8 = (2×8+3)/8 = 19/8',
-      '步骤 2：交叉约分 → 48 ÷ 8 = 6',
-      '步骤 3：19 × 6 = 114 ✓'
-    ]
-  }
+  { title: '异分母加法：1/6 + 2 3/8 + 4', steps: [
+    '步骤 1：找出分母 6 和 8 的最小公倍数 → LCM(6, 8) = 24',
+    '步骤 2：通分 → 1/6 = 4/24，3/8 = 9/24',
+    '步骤 3：整数加整数（2 + 4 = 6），分数加分数（4/24 + 9/24 = 13/24）→ 6 13/24 ✓'
+  ]},
+  { title: '分数不够减要借 1：7 1/3 − 2 1/2', steps: [
+    '步骤 1：通分至 6 → 7 2/6 − 2 3/6',
+    '步骤 2：2/6 不够减 3/6，向整数 7 借 1（1 = 6/6）→ 变成 6 8/6',
+    '步骤 3：6 8/6 − 2 3/6 = 4 5/6 ✓'
+  ]},
+  { title: '整数减带分数：16 − 5 3/8', steps: [
+    '步骤 1：从 16 借出 1 化成分数 8/8 → 16 = 15 8/8',
+    '步骤 2：15 8/8 − 5 3/8 = 10 5/8 ✓'
+  ]},
+  { title: '带分数乘整数：2 3/8 × 48', steps: [
+    '步骤 1：先把带分数化为假分数 → 2 3/8 = (2×8+3)/8 = 19/8',
+    '步骤 2：交叉约分 → 48 ÷ 8 = 6',
+    '步骤 3：19 × 6 = 114 ✓'
+  ]}
 ];
-
 function showFracDemo(idx, btn) {
   if (btn) {
     btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
@@ -422,27 +365,199 @@ function showFracDemo(idx, btn) {
     <ol class="demo-steps">${d.steps.map(s => `<li>${s}</li>`).join('')}</ol>
   `;
 }
-
-function initConceptLab() {
-  updateFracLab();
-  updateFdpLab(40);
-  showFracDemo(0);
-}
+function initConceptLab() { updateFracLab(); updateFdpLab(40); showFracDemo(0); }
 """
 
 
-def build_workbook_html(meta, pages, output_path):
+def build_workbook_html(meta, pages, output_path, edition="student", student_rel_from_teacher=None):
+    is_teacher = (edition == "teacher")
     lab_html = LAB_HTML_WHOLE_NUMBERS if meta["lab_type"] == "whole_numbers" else LAB_HTML_FRACTIONS
     lab_js = LAB_JS_WHOLE_NUMBERS if meta["lab_type"] == "whole_numbers" else LAB_JS_FRACTIONS
-    payload = json.dumps({"meta": meta, "pages": pages}, ensure_ascii=False)
+
+    # Clean meta for student edition (don't even embed drive_source_url or hub_path in student payload)
+    clean_meta = dict(meta)
+    clean_meta["edition"] = edition
+    if not is_teacher:
+        clean_meta.pop("drive_source_url", None)
+        clean_meta["hub_path"] = "../../student.html"
+    else:
+        clean_meta["hub_path"] = "../../../index.html"
+        clean_meta["student_rel_path"] = student_rel_from_teacher or ""
+
+    payload = json.dumps({"meta": clean_meta, "pages": pages}, ensure_ascii=False)
+
+    edition_tag_zh = "教师授课版" if is_teacher else "学生练习版"
+    back_link_html = (
+        '<a class="hub-back" href="../../../index.html">← 返回教师中心</a>'
+        if is_teacher
+        else '<a class="hub-back" href="../../student.html">← 学生练习大厅</a>'
+    )
+    edition_pill_html = (
+        '<span class="edition-pill ed-teacher">👨‍🏫 教师授课版 · 内部使用</span>'
+        if is_teacher
+        else '<span class="edition-pill ed-student">🎓 学生练习版</span>'
+    )
+    teacher_btn_html = (
+        '<button class="btn btn-teacher" id="btn-teacher" onclick="toggleTeacher()">👨‍🏫 答案解析：开</button>'
+        if is_teacher
+        else ""
+    )
+    wb_btn_label = "🖍️ 课堂白板" if is_teacher else "📝 草稿纸"
+
+    teacher_bar_html = f"""
+    <div class="teacher-bar">
+      <div class="teacher-bar-txt">👨‍🏫 教师授课版 · 可随时切换隐藏/显示答案、使用课堂白板批注，或一键复制「纯净学生版」链接发给学生</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-xs btn-primary" onclick="fillCurrentPageAnswers()">✨ 一键填入本页答案</button>
+        <button class="btn btn-xs btn-soft" onclick="resetCurrentPage()">↺ 清空本页</button>
+        <a class="btn btn-xs btn-soft" href="{meta['drive_source_url']}" target="_blank" rel="noopener">📂 打开原版 PPTX</a>
+      </div>
+    </div>
+    """ if is_teacher else ""
+
+    share_modal_html = """
+    <div class="modal-backdrop" id="share-modal" onclick="if(event.target===this)closeShareModal()">
+      <div class="modal-card">
+        <h3>🔗 分享此页（自动区隔学生版与教师版）</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+          发给学生请务必复制下方<b>纯净学生版链接</b>（不含教师模式与答案按钮）：
+        </p>
+        <div style="font-size:0.8rem;font-weight:800;color:#065f46;">🎓 发给学生的链接（纯净学生版 · 无法偷看答案）：</div>
+        <input class="share-url-box" id="share-student-url" readonly />
+        <div style="font-size:0.8rem;font-weight:800;color:var(--teacher);">👨‍🏫 发给同事老师的链接（教师授课版 · 内部使用）：</div>
+        <input class="share-url-box" id="share-teacher-url" readonly />
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button class="btn btn-soft" onclick="copyShareUrl('share-teacher-url', this)">复制教师版链接</button>
+          <button class="btn btn-primary" onclick="copyShareUrl('share-student-url', this)">复制纯净学生版链接</button>
+          <button class="btn btn-soft" onclick="closeShareModal()">关闭</button>
+        </div>
+      </div>
+    </div>
+    """ if is_teacher else """
+    <div class="modal-backdrop" id="share-modal" onclick="if(event.target===this)closeShareModal()">
+      <div class="modal-card">
+        <h3>🔗 分享本页练习链接</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+          复制下方链接即可直接回到当前练习页：
+        </p>
+        <input class="share-url-box" id="share-student-url" readonly />
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="copyShareUrl('share-student-url', this)">复制链接</button>
+          <button class="btn btn-soft" onclick="closeShareModal()">关闭</button>
+        </div>
+      </div>
+    </div>
+    """
+
+    teacher_only_js = """
+    let teacherMode = true;
+    function toggleTeacher(force) {
+      teacherMode = typeof force === 'boolean' ? force : !teacherMode;
+      document.body.classList.toggle('teacher-mode', teacherMode);
+      const btn = document.getElementById('btn-teacher');
+      if (btn) btn.textContent = teacherMode ? '👨‍🏫 答案解析：开' : '🙈 答案解析：关（投影提问）';
+      playTone(teacherMode ? 620 : 420, 0.07);
+    }
+
+    function fillCurrentPageAnswers() {
+      const pObj = DATA.pages.find(p => p.page === currentPageNum);
+      if (!pObj) return;
+      pObj.sections.forEach(s => s.questions.forEach(q => {
+        const qid = q.id;
+        if (q.type === 'text') document.getElementById('inp-' + qid).value = q.display || q.answers[0];
+        else if (q.type === 'number' || q.type === 'decimal') document.getElementById('inp-' + qid).value = q.answer;
+        else if (q.type === 'range_number') document.getElementById('inp-' + qid).value = q.exact;
+        else if (q.type === 'divrem') {
+          document.getElementById(`inp-${qid}-q`).value = q.q;
+          document.getElementById(`inp-${qid}-r`).value = q.r;
+        }
+        else if (q.type === 'fraction') {
+          const wEl = document.getElementById(`inp-${qid}-w`);
+          if (wEl) wEl.value = q.w || '';
+          document.getElementById(`inp-${qid}-n`).value = q.n;
+          document.getElementById(`inp-${qid}-d`).value = q.d;
+        }
+        else if (q.type === 'place_analysis' || q.type === 'value_analysis') {
+          q.answers.forEach((a, i) => document.getElementById(`inp-${qid}-${i}`).value = a);
+        }
+        else if (q.type === 'sequence') {
+          q.nodes.filter(n => n.blank).forEach((b, i) => document.getElementById(`inp-${qid}-${i}`).value = b.answer);
+        }
+        else if (q.type === 'rounding_table') {
+          q.rows.forEach((r, ri) => r.answers.forEach((a, ci) => document.getElementById(`inp-${qid}-${ri}-${ci}`).value = a));
+        }
+        else if (q.type === 'range_set' || q.type === 'custom_digits_order') {
+          q.sample.forEach((v, i) => document.getElementById(`inp-${qid}-${i}`).value = v);
+        }
+        else if (q.type === 'multi_number') {
+          q.fields.forEach((f, i) => document.getElementById(`inp-${qid}-${i}`).value = f.answer);
+        }
+        else if (q.type === 'equation_unknown') {
+          selectedChoices[qid] = q.eq_answer;
+          document.querySelectorAll(`#eqch-${qid} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.eq_answer));
+          document.getElementById(`inp-${qid}-val`).value = q.val_answer;
+        }
+        else if (q.type === 'choice_and_proof') {
+          q.fields.forEach((f, i) => document.getElementById(`inp-${qid}-${i}`).value = f.answer);
+          selectedChoices[qid] = q.choice_answer;
+          document.querySelectorAll(`#cpch-${qid} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.choice_answer));
+        }
+        else if (q.type === 'choice') {
+          selectedChoices[qid] = q.answer;
+          document.querySelectorAll(`#ch-${qid} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.answer));
+        }
+        else if (q.type === 'order') {
+          orderState[qid] = q.answer.map((lbl, idx) => ({ idx, label: lbl }));
+          renderOrderSlots(qid);
+        }
+        else if (q.type === 'classify') {
+          classifyState[qid].placed = {};
+          q.groups.forEach(g => g.answers.forEach(a => classifyState[qid].placed[a] = g.id));
+          document.querySelectorAll(`#cb-${qid} .order-chip`).forEach(b => b.classList.add('used'));
+          renderClassifyGroups(qid);
+        }
+        document.getElementById('fb-' + qid).textContent = '👨‍🏫 教师参考答案已显示';
+      }));
+      playTone(660, 0.08);
+    }
+
+    function resetCurrentPage() {
+      const pObj = DATA.pages.find(p => p.page === currentPageNum);
+      if (!pObj) return;
+      pObj.sections.forEach(s => s.questions.forEach(q => delete solvedMap[q.id]));
+      saveProgress();
+      renderPageContent(pObj);
+    }
+
+    function openShareModal() {
+      const hash = currentView === 'lab' ? '#lab' : (currentView === 'report' ? '#report' : `#page=${currentPageNum}`);
+      const teacherUrl = location.href.split('#')[0] + hash;
+      let studentUrl = teacherUrl;
+      try {
+        studentUrl = new URL(DATA.meta.student_rel_path, location.href).href.split('#')[0] + hash;
+      } catch (e) {}
+      document.getElementById('share-student-url').value = studentUrl;
+      document.getElementById('share-teacher-url').value = teacherUrl;
+      document.getElementById('share-modal').classList.add('open');
+    }
+    """ if is_teacher else """
+    function openShareModal() {
+      const hash = currentView === 'lab' ? '#lab' : (currentView === 'report' ? '#report' : `#page=${currentPageNum}`);
+      document.getElementById('share-student-url').value = location.href.split('#')[0] + hash;
+      document.getElementById('share-modal').classList.add('open');
+    }
+    """
+
+    body_class = ' class="teacher-mode"' if is_teacher else ""
+    storage_suffix = "_teacher_v1" if is_teacher else "_student_v1"
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{meta['grade_zh']}{meta['subject_zh']} · {meta['title_zh']}（完整互动练习册）</title>
-  <meta name="description" content="{meta['subtitle']}" />
+  <title>{meta['grade_zh']}{meta['subject_zh']} · {meta['title_zh']}（{edition_tag_zh}）</title>
+  <meta name="description" content="{meta['subtitle']}（{edition_tag_zh}）" />
   <style>
     :root {{
       --accent: {meta['accent']};
@@ -474,7 +589,6 @@ def build_workbook_html(meta, pages, output_path):
       overflow-x: hidden;
     }}
 
-    /* Sticky Topbar */
     .topbar {{
       position: sticky; top: 0; z-index: 40;
       background: rgba(255, 255, 255, 0.94);
@@ -484,15 +598,20 @@ def build_workbook_html(meta, pages, output_path):
     }}
     .topbar-inner {{ max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; }}
     .topbar-row {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }}
-    .brand-wrap {{ display: flex; align-items: center; gap: 12px; }}
+    .brand-wrap {{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }}
     .hub-back {{
       text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.84rem;
       background: #f1f5f9; border: 1px solid var(--line); padding: 6px 11px; border-radius: 10px;
       transition: all .15s;
     }}
     .hub-back:hover {{ background: #e2e8f0; color: var(--ink); }}
-    .brand-title h1 {{ font-size: 1.08rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; }}
+    .brand-title h1 {{ font-size: 1.08rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
     .brand-title p {{ font-size: 0.78rem; color: var(--muted); font-weight: 600; }}
+    .edition-pill {{
+      font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; vertical-align: middle;
+    }}
+    .ed-student {{ background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }}
+    .ed-teacher {{ background: #4338ca; color: #fff; }}
 
     .controls {{ display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }}
     .stat-chip {{
@@ -503,7 +622,7 @@ def build_workbook_html(meta, pages, output_path):
       border: 1.5px solid transparent; border-radius: 11px; padding: 7px 13px;
       font-weight: 800; font-size: 0.84rem; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; transition: all .14s ease;
-      font-family: inherit;
+      font-family: inherit; text-decoration: none;
     }}
     .btn:active {{ transform: scale(0.97); }}
     .btn-primary {{ background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(13,148,136,0.2); }}
@@ -516,7 +635,6 @@ def build_workbook_html(meta, pages, output_path):
     body.teacher-mode .btn-teacher {{ background: var(--teacher); color: #fff; border-color: var(--teacher); }}
     .btn-wb.active {{ background: #e11d48; color: #fff; border-color: #e11d48; }}
 
-    /* Page Navigator */
     .nav-strip {{ display: flex; flex-direction: column; gap: 7px; }}
     .mode-pills {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
     .page-pills {{ display: flex; flex-wrap: wrap; gap: 5px; }}
@@ -530,28 +648,19 @@ def build_workbook_html(meta, pages, output_path):
     .pg-pill.done {{ background: var(--ok-soft); border-color: #6ee7b7; color: #065f46; }}
     .pg-pill.done.active {{ background: var(--ok); color: #fff; border-color: var(--ok); }}
 
-    /* Main Container */
     .container {{ max-width: 1120px; margin: 0 auto; padding: 20px 16px 0; }}
     .teacher-bar {{
-      display: none; background: var(--teacher-soft); border: 1.5px solid #c7d2fe;
+      display: flex; background: var(--teacher-soft); border: 1.5px solid #c7d2fe;
       border-radius: 14px; padding: 10px 14px; margin-bottom: 16px;
       align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }}
-    body.teacher-mode .teacher-bar {{ display: flex; }}
-    .teacher-bar-txt {{ font-size: 0.86rem; font-weight: 800; color: #312e81; }}
+    .teacher-bar-txt {{ font-size: 0.85rem; font-weight: 800; color: #312e81; }}
 
-    /* Concept Lab Styles */
     .lab-grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }}
     @media (max-width: 820px) {{ .lab-grid {{ grid-template-columns: 1fr; }} }}
-    .lab-card {{
-      background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--shadow);
-    }}
+    .lab-card {{ background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }}
     .lab-card-wide {{ grid-column: 1 / -1; }}
-    .lab-tag {{
-      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: .04em;
-      background: var(--accent-soft); color: var(--accent-dark); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
-    }}
+    .lab-tag {{ display: inline-block; font-size: 0.72rem; font-weight: 800; background: var(--accent-soft); color: var(--accent-dark); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }}
     .lab-card-head h3 {{ font-size: 1.05rem; font-weight: 900; margin-bottom: 4px; }}
     .lab-card-head p {{ font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }}
 
@@ -596,7 +705,6 @@ def build_workbook_html(meta, pages, output_path):
     .demo-title {{ font-weight: 900; font-size: 1rem; color: var(--ink); margin-bottom: 8px; }}
     .demo-steps {{ padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; color: #334155; }}
 
-    /* Fraction Lab */
     .frac-sliders {{ display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; font-size: 0.88rem; font-weight: 700; }}
     .frac-sliders input[type=range] {{ width: 100%; accent-color: var(--accent); }}
     .frac-pies {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 12px; min-height: 70px; }}
@@ -612,75 +720,41 @@ def build_workbook_html(meta, pages, output_path):
     .fdp-lbl {{ font-size: 0.74rem; font-weight: 700; color: var(--muted); }}
     .fdp-num {{ font-size: 1.25rem; font-weight: 900; color: var(--ink); }}
 
-    /* Workbook Page Card */
-    .page-header-bar {{
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line);
-    }}
+    .page-header-bar {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }}
     .page-header-bar h2 {{ font-size: 1.22rem; font-weight: 900; }}
-    .sec-block {{
-      background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
-    }}
-    .sec-head {{
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--line);
-    }}
+    .sec-block {{ background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow); }}
+    .sec-head {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--line); }}
     .sec-title-wrap {{ display: flex; align-items: center; gap: 10px; }}
-    .sec-badge {{
-      background: var(--accent); color: #fff; font-weight: 900; font-size: 0.92rem;
-      min-width: 34px; height: 34px; padding: 0 10px; border-radius: 10px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }}
+    .sec-badge {{ background: var(--accent); color: #fff; font-weight: 900; font-size: 0.92rem; min-width: 34px; height: 34px; padding: 0 10px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }}
     .sec-head h3 {{ font-size: 1.02rem; font-weight: 800; }}
-    .skill-tag {{
-      font-size: 0.76rem; font-weight: 800; color: var(--accent-dark);
-      background: var(--accent-soft); border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px;
-    }}
+    .skill-tag {{ font-size: 0.76rem; font-weight: 800; color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; }}
 
     .q-grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }}
     @media (max-width: 780px) {{ .q-grid {{ grid-template-columns: 1fr; }} }}
-    .q-card {{
-      background: #fdfdfb; border: 1.5px solid var(--line); border-radius: 14px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, background .15s;
-    }}
+    .q-card {{ background: #fdfdfb; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, background .15s; }}
     .q-card.wide {{ grid-column: 1 / -1; }}
     .q-card.state-ok {{ border-color: #34d399; background: #f0fdf4; }}
     .q-card.state-err {{ border-color: #fca5a5; background: #fef2f2; }}
 
     .q-top {{ display: flex; align-items: flex-start; gap: 8px; }}
-    .q-num {{
-      background: #e2e8f0; color: #1e293b; font-weight: 900; font-size: 0.78rem;
-      padding: 2px 8px; border-radius: 7px; flex-shrink: 0; margin-top: 2px;
-    }}
-    .q-badge {{
-      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
-      font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; margin-top: 2px;
-    }}
+    .q-num {{ background: #e2e8f0; color: #1e293b; font-weight: 900; font-size: 0.78rem; padding: 2px 8px; border-radius: 7px; flex-shrink: 0; margin-top: 2px; }}
+    .q-badge {{ background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; margin-top: 2px; }}
     .q-prompt {{ font-size: 0.98rem; font-weight: 600; color: var(--ink); flex: 1; }}
     .sub-note {{ font-size: 0.82rem; color: var(--muted); font-weight: 600; }}
     .ul-digit {{ text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 3px; color: #b91c1c; font-weight: 900; }}
-    .eq-box {{
-      display: inline-block; min-width: 44px; padding: 0 8px; text-align: center;
-      border: 2px dashed var(--accent); border-radius: 7px; color: var(--accent-dark); font-weight: 900; background: #fff;
-    }}
+    .eq-box {{ display: inline-block; min-width: 44px; padding: 0 8px; text-align: center; border: 2px dashed var(--accent); border-radius: 7px; color: var(--accent-dark); font-weight: 900; background: #fff; }}
     .clue-list {{ display: inline-block; margin-top: 6px; font-size: 0.9rem; color: #334155; }}
     .clue-box {{ background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 0.9rem; }}
     .card-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }}
-    .num-card {{
-      background: #fff; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 5px 12px;
-      font-weight: 800; font-size: 0.96rem; box-shadow: 0 2px 0 #cbd5e1;
-    }}
+    .num-card {{ background: #fff; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 5px 12px; font-weight: 800; font-size: 0.96rem; box-shadow: 0 2px 0 #cbd5e1; }}
     .seq-banner {{ background: #f1f5f9; border-radius: 9px; padding: 7px 12px; font-weight: 800; margin: 6px 0; text-align: center; }}
 
-    /* Stacked Math Fractions */
     .frac {{ display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.05; font-size: 0.92em; font-weight: 800; }}
     .frac .fn {{ border-bottom: 1.8px solid currentColor; padding: 0 3px 1px; }}
     .frac .fd {{ padding: 1px 3px 0; }}
     .mfrac {{ display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }}
     .mfrac .fw {{ font-weight: 900; font-size: 1.05em; }}
 
-    /* Tables & SVGs */
     .wb-table {{ width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.88rem; background: #fff; }}
     .wb-table th, .wb-table td {{ border: 1.5px solid #cbd5e1; padding: 6px 8px; text-align: center; }}
     .wb-table th {{ background: #f1f5f9; font-weight: 800; }}
@@ -688,39 +762,26 @@ def build_workbook_html(meta, pages, output_path):
     .wb-svg-sm {{ max-width: 260px; }}
     .wb-svg-xs {{ max-width: 220px; }}
 
-    /* Inputs */
     .input-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }}
-    .q-input {{
-      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 11px;
-      font-size: 0.98rem; font-weight: 700; color: var(--ink); background: #fff;
-      min-width: 140px; flex: 1; font-family: inherit;
-    }}
+    .q-input {{ border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; font-size: 0.98rem; font-weight: 700; color: var(--ink); background: #fff; min-width: 140px; flex: 1; font-family: inherit; }}
     .q-input:focus {{ outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }}
     .q-input-sm {{ width: 78px; min-width: 68px; flex: 0 0 auto; text-align: center; padding: 6px 8px; }}
     .q-unit {{ font-weight: 800; color: var(--muted); font-size: 0.92rem; }}
 
-    /* Fraction Input Widget */
     .frac-inp-wrap {{ display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 6px 10px; }}
     .frac-whole {{ width: 54px; height: 42px; text-align: center; font-size: 1.08rem; font-weight: 800; border: 1.5px solid #cbd5e1; border-radius: 8px; }}
     .frac-stack {{ display: flex; flex-direction: column; align-items: center; gap: 3px; }}
     .frac-stack input {{ width: 52px; height: 28px; text-align: center; font-size: 0.96rem; font-weight: 800; border: 1.5px solid #cbd5e1; border-radius: 6px; }}
     .frac-bar {{ width: 54px; height: 2px; background: var(--ink); }}
 
-    /* Choices, Ordering & Classify */
     .choice-row {{ display: flex; flex-wrap: wrap; gap: 7px; }}
-    .choice-btn {{
-      border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
-      padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
-    }}
+    .choice-btn {{ border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink); padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }}
     .choice-btn:hover {{ background: var(--accent-soft); border-color: var(--accent); }}
     .choice-btn.selected {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
 
     .order-bank, .order-slots {{ display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-height: 40px; }}
     .order-slots {{ background: #fff; border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 7px; }}
-    .order-chip {{
-      border: 1.5px solid #94a3b8; background: #fff; padding: 6px 12px; border-radius: 9px;
-      font-weight: 800; cursor: pointer; font-size: 0.92rem;
-    }}
+    .order-chip {{ border: 1.5px solid #94a3b8; background: #fff; padding: 6px 12px; border-radius: 9px; font-weight: 800; cursor: pointer; font-size: 0.92rem; }}
     .order-chip.used {{ opacity: 0.35; pointer-events: none; }}
     .order-placed {{ background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }}
 
@@ -744,7 +805,6 @@ def build_workbook_html(meta, pages, output_path):
     .multi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }}
     .multi-item {{ display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 800; }}
 
-    /* Feedback & Teacher Solution */
     .q-feedback {{ font-size: 0.84rem; font-weight: 800; min-height: 20px; }}
     .q-feedback.ok {{ color: var(--ok); }}
     .q-feedback.err {{ color: var(--err); }}
@@ -755,13 +815,8 @@ def build_workbook_html(meta, pages, output_path):
     }}
     body.teacher-mode .teacher-sol, .teacher-sol.revealed {{ display: block; }}
 
-    /* Page Footer Nav */
-    .page-footer-nav {{
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px;
-      padding-top: 14px; border-top: 1.5px solid var(--line);
-    }}
+    .page-footer-nav {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1.5px solid var(--line); }}
 
-    /* Report View */
     .report-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }}
     @media (max-width: 640px) {{ .report-grid {{ grid-template-columns: 1fr; }} }}
     .kpi-card {{ background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }}
@@ -771,52 +826,35 @@ def build_workbook_html(meta, pages, output_path):
     .skill-bar-track {{ flex: 1; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
     .skill-bar-fill {{ height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }}
 
-    /* Share Modal */
-    .modal-backdrop {{
-      display: none; position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.55);
-      align-items: center; justify-content: center; padding: 16px;
-    }}
+    .modal-backdrop {{ display: none; position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px; }}
     .modal-backdrop.open {{ display: flex; }}
-    .modal-card {{
-      background: #fff; border-radius: 18px; max-width: 480px; width: 100%; padding: 22px;
-      box-shadow: 0 24px 60px rgba(15,23,42,0.28);
-    }}
+    .modal-card {{ background: #fff; border-radius: 18px; max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 24px 60px rgba(15,23,42,0.28); }}
     .modal-card h3 {{ font-size: 1.12rem; font-weight: 900; margin-bottom: 6px; }}
-    .share-url-box {{
-      width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px;
-      font-size: 0.82rem; font-family: monospace; background: #f8fafc; margin: 8px 0 12px;
-    }}
+    .share-url-box {{ width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 0.82rem; font-family: monospace; background: #f8fafc; margin: 8px 0 12px; }}
 
-    /* Whiteboard Overlay */
-    #wb-canvas {{
-      display: none; position: fixed; inset: 0; z-index: 60; cursor: crosshair; touch-action: none;
-    }}
+    #wb-canvas {{ display: none; position: fixed; inset: 0; z-index: 60; cursor: crosshair; touch-action: none; }}
     body.wb-on #wb-canvas {{ display: block; }}
-    .wb-toolbar {{
-      display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70;
-      background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(15,23,42,0.35); gap: 8px; align-items: center;
-    }}
+    .wb-toolbar {{ display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70; background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 999px; box-shadow: 0 10px 30px rgba(15,23,42,0.35); gap: 8px; align-items: center; }}
     body.wb-on .wb-toolbar {{ display: flex; }}
     .wb-dot {{ width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }}
     .wb-dot.active {{ transform: scale(1.22); box-shadow: 0 0 0 2px #38bdf8; }}
   </style>
 </head>
-<body>
+<body{body_class}>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-row">
         <div class="brand-wrap">
-          <a class="hub-back" href="{meta['hub_path']}">← 返回教师中心</a>
+          {back_link_html}
           <div class="brand-title">
-            <h1>{meta['grade_zh']}{meta['subject_zh']} · {meta['title_zh']}</h1>
+            <h1>{meta['grade_zh']}{meta['subject_zh']} · {meta['title_zh']} {edition_pill_html}</h1>
             <p>{meta['subtitle']}</p>
           </div>
         </div>
         <div class="controls">
           <span class="stat-chip" id="stat-progress">⭐ 0 / 0 题</span>
-          <button class="btn btn-teacher" id="btn-teacher" onclick="toggleTeacher()">👨‍🏫 教师模式：关</button>
-          <button class="btn btn-soft btn-wb" id="btn-wb" onclick="toggleWhiteboard()">🖍️ 白板</button>
+          {teacher_btn_html}
+          <button class="btn btn-soft btn-wb" id="btn-wb" onclick="toggleWhiteboard()">{wb_btn_label}</button>
           <button class="btn btn-soft" id="btn-sound" onclick="toggleSound()">🔊 音效开</button>
           <button class="btn btn-primary" onclick="openShareModal()">🔗 分享此页</button>
         </div>
@@ -829,43 +867,17 @@ def build_workbook_html(meta, pages, output_path):
   </header>
 
   <main class="container">
-    <div class="teacher-bar">
-      <div class="teacher-bar-txt">👨‍🏫 教师教学模式已开启 · 已显示所有题目算式与教学解析，可开启白板直接批注</div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;">
-        <button class="btn btn-xs btn-primary" onclick="fillCurrentPageAnswers()">✨ 一键填入本页答案</button>
-        <button class="btn btn-xs btn-soft" onclick="resetCurrentPage()">↺ 清空本页</button>
-        <a class="btn btn-xs btn-soft" href="{meta['drive_source_url']}" target="_blank" rel="noopener">📂 打开原版 PPTX</a>
-      </div>
-    </div>
-
+    {teacher_bar_html}
     <div id="view-lab" style="display:none;">{lab_html}</div>
     <div id="view-page" style="display:none;"></div>
     <div id="view-report" style="display:none;"></div>
   </main>
 
-  <!-- Share Modal -->
-  <div class="modal-backdrop" id="share-modal" onclick="if(event.target===this)closeShareModal()">
-    <div class="modal-card">
-      <h3>🔗 分享此练习页给老师或学生</h3>
-      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
-        复制下方直达链接，发到 WhatsApp / Google Classroom，打开后会自动跳到当前页面：
-      </p>
-      <div style="font-size:0.8rem;font-weight:800;color:var(--ink);">🎓 学生练习链接（默认关闭答案）：</div>
-      <input class="share-url-box" id="share-student-url" readonly />
-      <div style="font-size:0.8rem;font-weight:800;color:var(--teacher);">👨‍🏫 教师备课/授课链接（自动开启教师模式）：</div>
-      <input class="share-url-box" id="share-teacher-url" readonly />
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-        <button class="btn btn-soft" onclick="copyShareUrl('share-teacher-url', this)">复制教师链接</button>
-        <button class="btn btn-primary" onclick="copyShareUrl('share-student-url', this)">复制学生链接</button>
-        <button class="btn btn-soft" onclick="closeShareModal()">关闭</button>
-      </div>
-    </div>
-  </div>
+  {share_modal_html}
 
-  <!-- Classroom Whiteboard -->
   <canvas id="wb-canvas"></canvas>
   <div class="wb-toolbar">
-    <span style="font-size:0.8rem;font-weight:800;">🖍️ 白板</span>
+    <span style="font-size:0.8rem;font-weight:800;">{wb_btn_label}</span>
     <div class="wb-dot active" style="background:#ef4444" onclick="setWbColor('#ef4444',this)"></div>
     <div class="wb-dot" style="background:#2563eb" onclick="setWbColor('#2563eb',this)"></div>
     <div class="wb-dot" style="background:#10b981" onclick="setWbColor('#10b981',this)"></div>
@@ -876,16 +888,14 @@ def build_workbook_html(meta, pages, output_path):
 
   <script>
     const DATA = {payload};
-    const STORAGE_KEY = 'cwtc_wb_' + DATA.meta.id + '_v1';
+    const STORAGE_KEY = 'cwtc_wb_' + DATA.meta.id + '{storage_suffix}';
     let soundOn = true;
-    let teacherMode = false;
-    let currentView = 'lab'; // 'lab' | 'page' | 'report'
+    let currentView = 'lab';
     let currentPageNum = DATA.pages[0].page;
     let activeModule = 'all';
-    let solvedMap = {{}}; // qid -> {{ ok: bool, attempts: num }}
+    let solvedMap = {{}};
     let audioCtx = null;
 
-    // Load saved progress
     try {{
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{{}}');
       if (saved && typeof saved === 'object') solvedMap = saved;
@@ -897,7 +907,6 @@ def build_workbook_html(meta, pages, output_path):
       renderPagePills();
     }}
 
-    // Web Audio Sound FX
     function playTone(freq, dur = 0.09, type = 'sine') {{
       if (!soundOn) return;
       try {{
@@ -918,14 +927,7 @@ def build_workbook_html(meta, pages, output_path):
       soundOn = !soundOn;
       document.getElementById('btn-sound').textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
     }}
-    function toggleTeacher(force) {{
-      teacherMode = typeof force === 'boolean' ? force : !teacherMode;
-      document.body.classList.toggle('teacher-mode', teacherMode);
-      document.getElementById('btn-teacher').textContent = teacherMode ? '👨‍🏫 教师模式：开' : '👨‍🏫 教师模式：关';
-      playTone(teacherMode ? 620 : 420, 0.07);
-    }}
 
-    // Utility normalization
     function normNum(s) {{ return String(s || '').replace(/[\\s,，]/g, '').trim(); }}
     function normText(s) {{ return String(s || '').replace(/[\\s,，。、]/g, '').toUpperCase(); }}
     function gcdInt(a, b) {{ a = Math.abs(a); b = Math.abs(b); while (b) {{ [a, b] = [b, a % b]; }} return a || 1; }}
@@ -982,7 +984,7 @@ def build_workbook_html(meta, pages, output_path):
       document.getElementById('view-page').style.display = 'none';
       document.getElementById('view-report').style.display = 'none';
       renderModePills(); renderPagePills();
-      history.replaceState(null, '', '#lab' + (teacherMode ? '&teacher=1' : ''));
+      history.replaceState(null, '', '#lab');
       window.scrollTo({{ top: 0, behavior: 'smooth' }});
     }}
 
@@ -1007,11 +1009,10 @@ def build_workbook_html(meta, pages, output_path):
       document.getElementById('view-page').style.display = 'block';
       renderModePills(); renderPagePills();
       renderPageContent(pObj);
-      history.replaceState(null, '', '#page=' + pObj.page + (teacherMode ? '&teacher=1' : ''));
+      history.replaceState(null, '', '#page=' + pObj.page);
       window.scrollTo({{ top: 0, behavior: 'smooth' }});
     }}
 
-    // Interactive state holders for order & classify per page
     const orderState = {{}};
     const classifyState = {{}};
 
@@ -1211,7 +1212,7 @@ def build_workbook_html(meta, pages, output_path):
                 </div>
                 ${{renderQuestionBody(q)}}
                 <div class="q-feedback ${{solved ? 'ok' : ''}}" id="fb-${{q.id}}">${{solved ? '✅ 已答对！答案：' + (q.display || q.answer || q.val_answer || '') : ''}}</div>
-                <div class="teacher-sol" id="sol-${{q.id}}"><strong>📝 算式与解析：</strong>${{q.solution}}</div>
+                <div class="teacher-sol ${{solved ? 'revealed' : ''}}" id="sol-${{q.id}}"><strong>📝 算式与解析：</strong>${{q.solution}}</div>
               </article>`;
             }}).join('')}}
           </div>
@@ -1234,7 +1235,6 @@ def build_workbook_html(meta, pages, output_path):
       `;
     }}
 
-    // Helper interactions
     const selectedChoices = {{}};
     function pickChoice(qid, val, btn) {{
       btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
@@ -1250,8 +1250,7 @@ def build_workbook_html(meta, pages, output_path):
     }}
 
     function orderPick(qid, idx, label) {{
-      const btn = document.getElementById(`oc-${{qid}}-${{idx}}`);
-      btn.classList.add('used');
+      document.getElementById(`oc-${{qid}}-${{idx}}`).classList.add('used');
       orderState[qid].push({{ idx, label }});
       playTone(540 + orderState[qid].length * 40, 0.05);
       renderOrderSlots(qid);
@@ -1286,10 +1285,9 @@ def build_workbook_html(meta, pages, output_path):
     }}
     function classifyPlace(qid, item, btn) {{
       const st = classifyState[qid];
-      const gid = st.selectedGroup;
-      st.placed[item] = gid;
+      st.placed[item] = st.selectedGroup;
       btn.classList.add('used');
-      playTone(gid === 'odd' ? 560 : 640, 0.05);
+      playTone(st.selectedGroup === 'odd' ? 560 : 640, 0.05);
       renderClassifyGroups(qid);
     }}
     function classifyUnplace(qid, item) {{
@@ -1370,7 +1368,7 @@ def build_workbook_html(meta, pages, output_path):
         const raw = Number(normNum(document.getElementById('inp-' + qid).value));
         if (!raw) return setQResult(qid, false, '请输入估算数目！', true);
         const ok = raw >= q.min_val && raw <= q.max_val;
-        return setQResult(qid, ok, ok ? `估算很合理！（参考答案：${{q.display}}）` : `提示：对比涂黑部分（9 000 辆）的面积大小，约在 ${{q.min_val}}–${{q.max_val}} 之间。`);
+        return setQResult(qid, ok, ok ? `估算很合理！（参考答案：${{q.display}}）` : '提示：仔细对比未涂黑部分与涂黑部分（9 000 辆）的面积大小，再估算一次！');
       }}
       if (q.type === 'choice') {{
         const val = selectedChoices[qid];
@@ -1391,11 +1389,9 @@ def build_workbook_html(meta, pages, output_path):
         if (isNaN(n) || isNaN(d) || d <= 0) return setQResult(qid, false, '请填写完整的分子和分母！', true);
         const userNum = w * d + n;
         const targetNum = q.w * q.d + q.n;
-        const numericallyEq = userNum * q.d === targetNum * d;
-        if (!numericallyEq) return setQResult(qid, false, '分数数值不对哦，请检查通分、借位或约分！');
+        if (userNum * q.d !== targetNum * d) return setQResult(qid, false, '分数数值不对哦，请检查通分、借位或约分！');
         if (q.mode === 'improper') {{
-          const exact = (n === q.n && d === q.d);
-          if (!exact) return setQResult(qid, false, '数值相等，但请写成最简假分数（分子比分母大且已约简）！', true);
+          if (!(n === q.n && d === q.d)) return setQResult(qid, false, '数值相等，但请写成最简假分数（分子比分母大且已约简）！', true);
           return setQResult(qid, true, `完全正确！答案是 ${{q.display}}`);
         }} else {{
           if (n >= d) return setQResult(qid, false, '数值相等，但请把假分数化为带分数！', true);
@@ -1457,7 +1453,7 @@ def build_workbook_html(meta, pages, output_path):
         if (vals.some(v => isNaN(v) || v === 0)) return setQResult(qid, false, `请填满全部 ${{q.count}} 个数目！`, true);
         if (new Set(vals).size < q.count) return setQResult(qid, false, '请写出 5 个不同的数目（不能重复）！', true);
         const ok = vals.every(v => v >= q.min_val && v <= q.max_val);
-        return setQResult(qid, ok, ok ? '全部 5 个数目都符合要求！' : `有数目超出范围了（须介于 ${{q.min_val}} 至 ${{q.max_val}} 之间）！`);
+        return setQResult(qid, ok, ok ? '全部 5 个数目都符合要求！' : '有数目超出近似值范围了，想想最小和最大各是多少？');
       }}
       if (q.type === 'equation_unknown') {{
         const eqPicked = selectedChoices[qid];
@@ -1478,78 +1474,8 @@ def build_workbook_html(meta, pages, output_path):
       }}
     }}
 
-    // Teacher Mode: One-click Fill Answers on Current Page
-    function fillCurrentPageAnswers() {{
-      const pObj = DATA.pages.find(p => p.page === currentPageNum);
-      if (!pObj) return;
-      pObj.sections.forEach(s => s.questions.forEach(q => {{
-        const qid = q.id;
-        if (q.type === 'text') document.getElementById('inp-' + qid).value = q.display || q.answers[0];
-        else if (q.type === 'number' || q.type === 'decimal') document.getElementById('inp-' + qid).value = q.answer;
-        else if (q.type === 'range_number') document.getElementById('inp-' + qid).value = q.exact;
-        else if (q.type === 'divrem') {{
-          document.getElementById(`inp-${{qid}}-q`).value = q.q;
-          document.getElementById(`inp-${{qid}}-r`).value = q.r;
-        }}
-        else if (q.type === 'fraction') {{
-          const wEl = document.getElementById(`inp-${{qid}}-w`);
-          if (wEl) wEl.value = q.w || '';
-          document.getElementById(`inp-${{qid}}-n`).value = q.n;
-          document.getElementById(`inp-${{qid}}-d`).value = q.d;
-        }}
-        else if (q.type === 'place_analysis' || q.type === 'value_analysis') {{
-          q.answers.forEach((a, i) => document.getElementById(`inp-${{qid}}-${{i}}`).value = a);
-        }}
-        else if (q.type === 'sequence') {{
-          q.nodes.filter(n => n.blank).forEach((b, i) => document.getElementById(`inp-${{qid}}-${{i}}`).value = b.answer);
-        }}
-        else if (q.type === 'rounding_table') {{
-          q.rows.forEach((r, ri) => r.answers.forEach((a, ci) => document.getElementById(`inp-${{qid}}-${{ri}}-${{ci}}`).value = a));
-        }}
-        else if (q.type === 'range_set' || q.type === 'custom_digits_order') {{
-          q.sample.forEach((v, i) => document.getElementById(`inp-${{qid}}-${{i}}`).value = v);
-        }}
-        else if (q.type === 'multi_number') {{
-          q.fields.forEach((f, i) => document.getElementById(`inp-${{qid}}-${{i}}`).value = f.answer);
-        }}
-        else if (q.type === 'equation_unknown') {{
-          selectedChoices[qid] = q.eq_answer;
-          document.querySelectorAll(`#eqch-${{qid}} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.eq_answer));
-          document.getElementById(`inp-${{qid}}-val`).value = q.val_answer;
-        }}
-        else if (q.type === 'choice_and_proof') {{
-          q.fields.forEach((f, i) => document.getElementById(`inp-${{qid}}-${{i}}`).value = f.answer);
-          selectedChoices[qid] = q.choice_answer;
-          document.querySelectorAll(`#cpch-${{qid}} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.choice_answer));
-        }}
-        else if (q.type === 'choice') {{
-          selectedChoices[qid] = q.answer;
-          document.querySelectorAll(`#ch-${{qid}} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.answer));
-        }}
-        else if (q.type === 'order') {{
-          orderState[qid] = q.answer.map((lbl, idx) => ({{ idx, label: lbl }}));
-          renderOrderSlots(qid);
-        }}
-        else if (q.type === 'classify') {{
-          classifyState[qid].placed = {{}};
-          q.groups.forEach(g => g.answers.forEach(a => classifyState[qid].placed[a] = g.id));
-          document.querySelectorAll(`#cb-${{qid}} .order-chip`).forEach(b => b.classList.add('used'));
-          renderClassifyGroups(qid);
-        }}
-        document.getElementById('fb-' + qid).textContent = '👨‍🏫 教师参考答案已显示';
-      }}));
-      playTone(660, 0.08);
-    }}
+    {teacher_only_js}
 
-    function resetCurrentPage() {{
-      const pObj = DATA.pages.find(p => p.page === currentPageNum);
-      if (!pObj) return;
-      pObj.sections.forEach(s => s.questions.forEach(q => delete solvedMap[q.id]));
-      saveProgress();
-      renderPageContent(pObj);
-    }}
-
-    // Learning Report
     function renderReport() {{
       const all = getAllQuestions();
       const done = all.filter(q => solvedMap[q.id]?.ok).length;
@@ -1568,13 +1494,12 @@ def build_workbook_html(meta, pages, output_path):
           <span style="min-width:72px;text-align:right;">${{st.ok}}/${{st.total}} (${{p}}%)</span>
         </div>`;
       }}).join('');
-
       document.getElementById('view-report').innerHTML = `
         <div class="sec-block">
           <div class="sec-head">
             <div class="sec-title-wrap"><span class="sec-badge">📊</span><h3>${{DATA.meta.title_zh}} · 掌握度报告</h3></div>
             <div style="display:flex;gap:8px;">
-              <button class="btn btn-xs btn-primary" onclick="copyReportSummary(this)">📋 复制成绩摘要（发给家长/老师）</button>
+              <button class="btn btn-xs btn-primary" onclick="copyReportSummary(this)">📋 复制成绩摘要（发给老师/家长）</button>
               <button class="btn btn-xs btn-soft" onclick="if(confirm('确定重置本单元全部进度吗？')){{solvedMap={{}};saveProgress();renderReport();}}">↺ 重置全部进度</button>
             </div>
           </div>
@@ -1596,17 +1521,9 @@ def build_workbook_html(meta, pages, output_path):
       const txt = `【CWTC 互动练习学习报告】\\n科目：${{DATA.meta.grade_zh}}${{DATA.meta.subject_zh}} ${{DATA.meta.title_zh}}\\n已完成：${{done}} / ${{all.length}} 题（${{pct}}%）\\n继续加油！`;
       navigator.clipboard?.writeText(txt);
       btn.textContent = '✓ 已复制！';
-      setTimeout(() => btn.textContent = '📋 复制成绩摘要（发给家长/老师）', 1800);
+      setTimeout(() => btn.textContent = '📋 复制成绩摘要（发给老师/家长）', 1800);
     }}
 
-    // Share Modal
-    function openShareModal() {{
-      const base = location.href.split('#')[0];
-      const hash = currentView === 'lab' ? '#lab' : (currentView === 'report' ? '#report' : `#page=${{currentPageNum}}`);
-      document.getElementById('share-student-url').value = base + hash;
-      document.getElementById('share-teacher-url').value = base + hash + '&teacher=1';
-      document.getElementById('share-modal').classList.add('open');
-    }}
     function closeShareModal() {{ document.getElementById('share-modal').classList.remove('open'); }}
     function copyShareUrl(id, btn) {{
       const el = document.getElementById(id);
@@ -1617,7 +1534,6 @@ def build_workbook_html(meta, pages, output_path):
       setTimeout(() => btn.textContent = old, 1600);
     }}
 
-    // Classroom Whiteboard
     let wbOn = false, wbColor = '#ef4444', wbDrawing = false;
     const wbCanvas = document.getElementById('wb-canvas');
     const wbCtx = wbCanvas.getContext('2d');
@@ -1646,13 +1562,10 @@ def build_workbook_html(meta, pages, output_path):
     }}, {{ passive: false }}));
     ['mouseup','touchend','mouseleave'].forEach(ev => wbCanvas.addEventListener(ev, () => wbDrawing = false));
 
-    // Concept Lab JS
     {lab_js}
 
-    // Init & Hash Routing
     function bootFromHash() {{
       const h = location.hash || '';
-      if (h.includes('teacher=1')) toggleTeacher(true);
       const pm = h.match(/page=(\\d+)/);
       if (pm) openPage(Number(pm[1]));
       else if (h.includes('report')) openReport();
@@ -1669,7 +1582,7 @@ def build_workbook_html(meta, pages, output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as fp:
         fp.write(html)
-    print(f"[BUILT] {output_path} ({os.path.getsize(output_path)/1024:.1f} KB)")
+    print(f"[BUILT {edition.upper():7s}] {output_path} ({os.path.getsize(output_path)/1024:.1f} KB)")
 
 
 if __name__ == "__main__":
@@ -1677,6 +1590,20 @@ if __name__ == "__main__":
     from data_s4_mm_v1_t2 import TOPIC_2_META, PAGES_T2, verify_t2
     verify_t1()
     verify_t2()
-    base = "/home/antigravity/cwtc-primary-interactive/lessons/s4"
-    build_workbook_html(TOPIC_1_META, PAGES_T1, f"{base}/s4-mm-v1-t1-whole-numbers.html")
-    build_workbook_html(TOPIC_2_META, PAGES_T2, f"{base}/s4-mm-v1-t2-fractions-decimals.html")
+    root = "/home/antigravity/cwtc-primary-interactive/lessons"
+    # Student Editions (clean, zero teacher mode)
+    build_workbook_html(TOPIC_1_META, PAGES_T1, f"{root}/s4/s4-mm-v1-t1-whole-numbers.html", edition="student")
+    build_workbook_html(TOPIC_2_META, PAGES_T2, f"{root}/s4/s4-mm-v1-t2-fractions-decimals.html", edition="student")
+    # Teacher Editions (separate files with Teacher Mode, answers, whiteboard, Drive link)
+    build_workbook_html(
+        TOPIC_1_META, PAGES_T1,
+        f"{root}/teacher/s4/s4-mm-v1-t1-whole-numbers-teacher.html",
+        edition="teacher",
+        student_rel_from_teacher="../../s4/s4-mm-v1-t1-whole-numbers.html",
+    )
+    build_workbook_html(
+        TOPIC_2_META, PAGES_T2,
+        f"{root}/teacher/s4/s4-mm-v1-t2-fractions-decimals-teacher.html",
+        edition="teacher",
+        student_rel_from_teacher="../../s4/s4-mm-v1-t2-fractions-decimals.html",
+    )
