@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二年级数学 · 单元 2.2：1000 以内的减法（教师授课版）</title>
+  <meta name="description" content="CW Tuition Centre · S2 MM V1 完整互动练习册（含借位竖式实验室 · 全部页面与题目）（教师授课版）" />
+  <style>
+    :root {
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --paper: #faf9f5;
+      --surface: #ffffff;
+      --ink: #14212b;
+      --muted: #556575;
+      --line: #e2e8f0;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --err: #dc2626;
+      --err-soft: #fef2f2;
+      --teacher: #4338ca;
+      --teacher-soft: #eef2ff;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--line);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hub-back {
+      text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.84rem;
+      background: #f1f5f9; border: 1px solid var(--line); padding: 6px 11px; border-radius: 10px;
+      transition: all .15s;
+    }
+    .hub-back:hover { background: #e2e8f0; color: var(--ink); }
+    .brand-title h1 { font-size: 1.08rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title p { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .edition-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; vertical-align: middle;
+    }
+    .ed-student { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .ed-teacher { background: #4338ca; color: #fff; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .stat-chip {
+      background: var(--gold-soft); border: 1.5px solid #fcd34d; color: #92400e;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
+    }
+    .btn {
+      border: 1.5px solid transparent; border-radius: 11px; padding: 7px 13px;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all .14s ease;
+      font-family: inherit; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(13,148,136,0.2); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-soft { background: #f1f5f9; color: #334155; border-color: var(--line); }
+    .btn-soft:hover { background: #e2e8f0; }
+    .btn-soft.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-xs { padding: 5px 10px; font-size: 0.78rem; border-radius: 9px; }
+    .btn-teacher { background: var(--teacher-soft); color: var(--teacher); border-color: #c7d2fe; }
+    body.teacher-mode .btn-teacher { background: var(--teacher); color: #fff; border-color: var(--teacher); }
+    .btn-wb.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+
+    .nav-strip { display: flex; flex-direction: column; gap: 7px; }
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .page-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pg-pill {
+      border: 1.5px solid var(--line); background: #fff; color: #334155;
+      padding: 4px 10px; border-radius: 9px; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; transition: all .14s; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pg-pill:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .pg-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pg-pill.done { background: var(--ok-soft); border-color: #6ee7b7; color: #065f46; }
+    .pg-pill.done.active { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 0; }
+    .teacher-bar {
+      display: flex; background: var(--teacher-soft); border: 1.5px solid #c7d2fe;
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 16px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .teacher-bar-txt { font-size: 0.85rem; font-weight: 800; color: #312e81; }
+
+    .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .lab-card-wide { grid-column: 1 / -1; }
+    .lab-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; background: var(--accent-soft); color: var(--accent-dark); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .lab-card-head h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 4px; }
+    .lab-card-head p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+
+    .pv-builder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pv-col { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 4px; text-align: center; }
+    .pv-place { font-size: 0.76rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 4px; }
+    .pv-step { border: none; background: #e2e8f0; width: 32px; height: 22px; border-radius: 6px; cursor: pointer; font-size: 0.7rem; font-weight: 900; }
+    .pv-step:hover { background: var(--accent); color: #fff; }
+    .pv-digit { font-size: 1.85rem; font-weight: 900; color: var(--ink); line-height: 1.3; }
+    .pv-val { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
+
+    .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .lab-readout { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .ro-row { display: flex; align-items: baseline; gap: 10px; font-size: 0.88rem; flex-wrap: wrap; }
+    .ro-k { min-width: 72px; font-weight: 800; color: var(--muted); font-size: 0.8rem; }
+    .ro-v { font-weight: 700; color: var(--ink); }
+    .ro-v.big { font-size: 1.1rem; font-weight: 900; color: var(--accent-dark); }
+    .badge-odd, .badge-even { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; font-weight: 800; margin-left: 6px; }
+    .badge-odd { background: #fef3c7; color: #92400e; }
+    .badge-even { background: #dbeafe; color: #1e40af; }
+
+    .round-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .round-controls input { font-size: 1.1rem; font-weight: 800; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 9px; width: 130px; }
+    .round-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rd-row { display: flex; justify-content: center; gap: 8px; margin: 12px 0; }
+    .rd-box { width: 54px; padding: 8px 4px; border-radius: 12px; border: 2px solid var(--line); text-align: center; background: #fff; }
+    .rd-ch { font-size: 1.6rem; font-weight: 900; }
+    .rd-tip { font-size: 0.68rem; font-weight: 800; color: var(--muted); min-height: 15px; }
+    .rd-target { border-color: var(--accent); background: var(--accent-soft); }
+    .rd-up { border-color: #059669; background: #ecfdf5; }
+    .rd-down { border-color: #d97706; background: #fffbeb; }
+    .rd-zero { opacity: 0.55; }
+    .rd-explain { padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); font-size: 0.88rem; }
+    .rd-explain.is-up { background: #ecfdf5; border-color: #6ee7b7; }
+    .rd-explain.is-down { background: #fffbeb; border-color: #fcd34d; }
+    .rd-result { font-size: 1.2rem; font-weight: 900; margin: 6px 0 2px; }
+    .rd-result span { color: var(--accent-dark); font-size: 1.4rem; }
+    .rd-range { font-size: 0.8rem; color: var(--muted); }
+
+    .eq-demo-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .eq-demo-stage { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .demo-title { font-weight: 900; font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
+    .demo-steps { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; color: #334155; }
+
+    .frac-sliders { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; font-size: 0.88rem; font-weight: 700; }
+    .frac-sliders input[type=range] { width: 100%; accent-color: var(--accent); }
+    .frac-pies { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 12px; min-height: 70px; }
+    .pie-more { font-size: 0.84rem; font-weight: 800; color: var(--muted); }
+    .simp-note { display: inline-block; font-size: 0.76rem; background: #ecfdf5; color: #065f46; padding: 2px 8px; border-radius: 6px; margin-left: 6px; }
+    .fdp-stage { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .fdp-grid { display: grid; grid-template-columns: repeat(10, 18px); gap: 2px; background: #e2e8f0; padding: 4px; border-radius: 8px; }
+    .fdp-cell { width: 18px; height: 18px; background: #fff; border-radius: 3px; cursor: pointer; transition: background .1s; }
+    .fdp-cell.on { background: var(--accent); }
+    .fdp-cards { flex: 1; min-width: 180px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .fdp-card { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+    .fdp-card.highlight { background: var(--accent-soft); border-color: var(--accent); }
+    .fdp-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .fdp-num { font-size: 1.25rem; font-weight: 900; color: var(--ink); }
+
+    .page-header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+    .page-header-bar h2 { font-size: 1.22rem; font-weight: 900; }
+    .sec-block { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--line); }
+    .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .sec-badge { background: var(--accent); color: #fff; font-weight: 900; font-size: 0.92rem; min-width: 34px; height: 34px; padding: 0 10px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+    .sec-head h3 { font-size: 1.02rem; font-weight: 800; }
+    .skill-tag { font-size: 0.76rem; font-weight: 800; color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; }
+
+    .q-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .q-grid { grid-template-columns: 1fr; } }
+    .q-card { background: #fdfdfb; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, background .15s; }
+    .q-card.wide { grid-column: 1 / -1; }
+    .q-card.state-ok { border-color: #34d399; background: #f0fdf4; }
+    .q-card.state-err { border-color: #fca5a5; background: #fef2f2; }
+
+    .q-top { display: flex; align-items: flex-start; gap: 8px; }
+    .q-num { background: #e2e8f0; color: #1e293b; font-weight: 900; font-size: 0.78rem; padding: 2px 8px; border-radius: 7px; flex-shrink: 0; margin-top: 2px; }
+    .q-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; margin-top: 2px; }
+    .q-prompt { font-size: 0.98rem; font-weight: 600; color: var(--ink); flex: 1; }
+    .sub-note { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .ul-digit { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 3px; color: #b91c1c; font-weight: 900; }
+    .eq-box { display: inline-block; min-width: 44px; padding: 0 8px; text-align: center; border: 2px dashed var(--accent); border-radius: 7px; color: var(--accent-dark); font-weight: 900; background: #fff; }
+    .clue-list { display: inline-block; margin-top: 6px; font-size: 0.9rem; color: #334155; }
+    .clue-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 0.9rem; }
+    .card-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .num-card { background: #fff; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 5px 12px; font-weight: 800; font-size: 0.96rem; box-shadow: 0 2px 0 #cbd5e1; }
+    .seq-banner { background: #f1f5f9; border-radius: 9px; padding: 7px 12px; font-weight: 800; margin: 6px 0; text-align: center; }
+
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.05; font-size: 0.92em; font-weight: 800; }
+    .frac .fn { border-bottom: 1.8px solid currentColor; padding: 0 3px 1px; }
+    .frac .fd { padding: 1px 3px 0; }
+    .mfrac { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }
+    .mfrac .fw { font-weight: 900; font-size: 1.05em; }
+
+    .wb-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.88rem; background: #fff; }
+    .wb-table th, .wb-table td { border: 1.5px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+    .wb-table th { background: #f1f5f9; font-weight: 800; }
+    .wb-svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 8px 0; }
+    .wb-svg-sm { max-width: 260px; }
+    .wb-svg-xs { max-width: 220px; }
+
+    .input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .q-input { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; font-size: 0.98rem; font-weight: 700; color: var(--ink); background: #fff; min-width: 140px; flex: 1; font-family: inherit; }
+    .q-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .q-input-sm { width: 78px; min-width: 68px; flex: 0 0 auto; text-align: center; padding: 6px 8px; }
+    .q-unit { font-weight: 800; color: var(--muted); font-size: 0.92rem; }
+
+    .frac-inp-wrap { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 6px 10px; }
+    .frac-whole { width: 54px; height: 42px; text-align: center; font-size: 1.08rem; font-weight: 800; border: 1.5px solid #cbd5e1; border-radius: 8px; }
+    .frac-stack { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .frac-stack input { width: 52px; height: 28px; text-align: center; font-size: 0.96rem; font-weight: 800; border: 1.5px solid #cbd5e1; border-radius: 6px; }
+    .frac-bar { width: 54px; height: 2px; background: var(--ink); }
+
+    .choice-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .choice-btn { border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink); padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .choice-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .choice-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .order-bank, .order-slots { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-height: 40px; }
+    .order-slots { background: #fff; border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 7px; }
+    .order-chip { border: 1.5px solid #94a3b8; background: #fff; padding: 6px 12px; border-radius: 9px; font-weight: 800; cursor: pointer; font-size: 0.92rem; }
+    .order-chip.used { opacity: 0.35; pointer-events: none; }
+    .order-placed { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+    .classify-bank { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 12px; }
+    .classify-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    @media (max-width: 640px) { .classify-cols { grid-template-columns: 1fr; } }
+    .classify-box { background: #fff; border: 2px dashed #94a3b8; border-radius: 14px; padding: 12px; min-height: 110px; }
+    .classify-box.active-target { border-color: var(--accent); background: var(--accent-soft); }
+    .classify-head { font-weight: 900; font-size: 0.92rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .classify-items { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .seq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .seq-fixed { background: #e2e8f0; padding: 6px 11px; border-radius: 9px; font-weight: 800; font-size: 0.92rem; }
+    .seq-arrow { color: var(--muted); font-weight: 900; }
+
+    .slot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9rem; }
+    .rt-table input { width: 84px; padding: 5px 6px; text-align: center; border: 1.5px solid #cbd5e1; border-radius: 7px; font-weight: 700; }
+    .rt-table input.cell-ok { border-color: #059669; background: #ecfdf5; }
+    .rt-table input.cell-err { border-color: #dc2626; background: #fef2f2; }
+
+    .multi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+    .multi-item { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 800; }
+
+    .q-feedback { font-size: 0.84rem; font-weight: 800; min-height: 20px; }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.err { color: var(--err); }
+    .q-feedback.warn { color: var(--gold); }
+    .teacher-sol {
+      display: none; background: var(--teacher-soft); border-left: 4px solid var(--teacher);
+      padding: 8px 11px; border-radius: 8px; font-size: 0.84rem; color: #312e81; font-weight: 600;
+    }
+    body.teacher-mode .teacher-sol, .teacher-sol.revealed { display: block; }
+
+    .page-footer-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1.5px solid var(--line); }
+
+    .report-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 640px) { .report-grid { grid-template-columns: 1fr; } }
+    .kpi-card { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+    .kpi-val { font-size: 1.9rem; font-weight: 900; color: var(--accent-dark); }
+    .kpi-lbl { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .skill-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.86rem; font-weight: 700; }
+    .skill-bar-track { flex: 1; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 18px; max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 24px 60px rgba(15,23,42,0.28); }
+    .modal-card h3 { font-size: 1.12rem; font-weight: 900; margin-bottom: 6px; }
+    .share-url-box { width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 0.82rem; font-family: monospace; background: #f8fafc; margin: 8px 0 12px; }
+
+    #wb-canvas { display: none; position: fixed; inset: 0; z-index: 60; cursor: crosshair; touch-action: none; }
+    body.wb-on #wb-canvas { display: block; }
+    .wb-toolbar { display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70; background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 999px; box-shadow: 0 10px 30px rgba(15,23,42,0.35); gap: 8px; align-items: center; }
+    body.wb-on .wb-toolbar { display: flex; }
+    .wb-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+    .wb-dot.active { transform: scale(1.22); box-shadow: 0 0 0 2px #38bdf8; }
+  </style>
+</head>
+<body class="teacher-mode">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand-wrap">
+          <a class="hub-back" href="../../../index.html">← 返回教师中心</a>
+          <div class="brand-title">
+            <h1>二年级数学 · 单元 2.2：1000 以内的减法 <span class="edition-pill ed-teacher">👨‍🏫 教师授课版 · 内部使用</span></h1>
+            <p>CW Tuition Centre · S2 MM V1 完整互动练习册（含借位竖式实验室 · 全部页面与题目）</p>
+          </div>
+        </div>
+        <div class="controls">
+          <span class="stat-chip" id="stat-progress">⭐ 0 / 0 题</span>
+          <button class="btn btn-teacher" id="btn-teacher" onclick="toggleTeacher()">👨‍🏫 答案解析：开</button>
+          <button class="btn btn-soft btn-wb" id="btn-wb" onclick="toggleWhiteboard()">🖍️ 课堂白板</button>
+          <button class="btn btn-soft" id="btn-sound" onclick="toggleSound()">🔊 音效开</button>
+          <button class="btn btn-primary" onclick="openShareModal()">🔗 分享此页</button>
+        </div>
+      </div>
+      <div class="nav-strip">
+        <div class="mode-pills" id="mode-pills"></div>
+        <div class="page-pills" id="page-pills"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <div class="teacher-bar">
+      <div class="teacher-bar-txt">👨‍🏫 教师授课版 · 可随时切换隐藏/显示答案、使用课堂白板批注，或一键复制「纯净学生版」链接发给学生</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-xs btn-primary" onclick="fillCurrentPageAnswers()">✨ 一键填入本页答案</button>
+        <button class="btn btn-xs btn-soft" onclick="resetCurrentPage()">↺ 清空本页</button>
+        <a class="btn btn-xs btn-soft" href="https://drive.google.com/file/d/16LZJ7GgYpgxlyED4-r4lA1x95quFOYs8/view" target="_blank" rel="noopener">📂 打开原版 PPTX</a>
+      </div>
+    </div>
+    
+    <div id="view-lab" style="display:none;">
+<div class="lab-grid">
+  <section class="lab-card lab-card-wide">
+    <div class="lab-card-head">
+      <span class="lab-tag">实验 1</span>
+      <h3>三位数竖式进位 / 借位步进模拟器</h3>
+      <p>输入任意两个 1000 以内的数目，切换<b>加法（进位）</b>或<b>减法（借位）</b>，一步一步看懂个位 → 十位 → 百位如何计算！</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+      <label style="font-weight:800;font-size:0.88rem;">第一个数：<input type="number" id="as-a" value="425" min="0" max="999" class="q-input q-input-sm" style="width:90px;" oninput="updateAsLab()"></label>
+      <div class="choice-row" id="as-op-row">
+        <button class="choice-btn selected" onclick="setAsOp('+',this)">➕ 加法（进位）</button>
+        <button class="choice-btn" onclick="setAsOp('-',this)">➖ 减法（借位）</button>
+      </div>
+      <label style="font-weight:800;font-size:0.88rem;">第二个数：<input type="number" id="as-b" value="178" min="0" max="999" class="q-input q-input-sm" style="width:90px;" oninput="updateAsLab()"></label>
+    </div>
+    <div class="lab-presets">
+      <button class="btn btn-soft btn-xs" onclick="setAsPreset(425,178,'+')">425 + 178（两次进位）</button>
+      <button class="btn btn-soft btn-xs" onclick="setAsPreset(264,9,'+')">264 + 9（对齐个位）</button>
+      <button class="btn btn-soft btn-xs" onclick="setAsPreset(708,126,'-')">708 − 126（十位是 0 借位）</button>
+      <button class="btn btn-soft btn-xs" onclick="setAsPreset(500,247,'-')">500 − 247（连续借位）</button>
+    </div>
+    <div id="as-stage" style="display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start;"></div>
+  </section>
+</div>
+</div>
+    <div id="view-page" style="display:none;"></div>
+    <div id="view-report" style="display:none;"></div>
+  </main>
+
+  
+    <div class="modal-backdrop" id="share-modal" onclick="if(event.target===this)closeShareModal()">
+      <div class="modal-card">
+        <h3>🔗 分享此页（自动区隔学生版与教师版）</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+          发给学生请务必复制下方<b>纯净学生版链接</b>（不含教师模式与答案按钮）：
+        </p>
+        <div style="font-size:0.8rem;font-weight:800;color:#065f46;">🎓 发给学生的链接（纯净学生版 · 无法偷看答案）：</div>
+        <input class="share-url-box" id="share-student-url" readonly />
+        <div style="font-size:0.8rem;font-weight:800;color:var(--teacher);">👨‍🏫 发给同事老师的链接（教师授课版 · 内部使用）：</div>
+        <input class="share-url-box" id="share-teacher-url" readonly />
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button class="btn btn-soft" onclick="copyShareUrl('share-teacher-url', this)">复制教师版链接</button>
+          <button class="btn btn-primary" onclick="copyShareUrl('share-student-url', this)">复制纯净学生版链接</button>
+          <button class="btn btn-soft" onclick="closeShareModal()">关闭</button>
+        </div>
+      </div>
+    </div>
+    
+
+  <canvas id="wb-canvas"></canvas>
+  <div class="wb-toolbar">
+    <span style="font-size:0.8rem;font-weight:800;">🖍️ 课堂白板</span>
+    <div class="wb-dot active" style="background:#ef4444" onclick="setWbColor('#ef4444',this)"></div>
+    <div class="wb-dot" style="background:#2563eb" onclick="setWbColor('#2563eb',this)"></div>
+    <div class="wb-dot" style="background:#10b981" onclick="setWbColor('#10b981',this)"></div>
+    <div class="wb-dot" style="background:#0f172a" onclick="setWbColor('#0f172a',this)"></div>
+    <button class="btn btn-xs btn-soft" onclick="clearWb()">清空画布</button>
+    <button class="btn btn-xs btn-primary" onclick="toggleWhiteboard()">完成</button>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"id": "s2-mm-v1-t2-2", "grade": "S2", "grade_zh": "二年级", "subject": "MM", "subject_zh": "数学", "volume": "V1", "topic_num": "2.2", "title_zh": "单元 2.2：1000 以内的减法", "title_en": "Topic 2.2: Subtraction within 1000", "subtitle": "CW Tuition Centre · S2 MM V1 完整互动练习册（含借位竖式实验室 · 全部页面与题目）", "accent": "#d97706", "accent_dark": "#b45309", "accent_soft": "#fffbeb", "drive_source_url": "https://drive.google.com/file/d/16LZJ7GgYpgxlyED4-r4lA1x95quFOYs8/view", "lab_type": "s2_add_sub", "modules": [{"id": "m1", "label": "Module 1 · 测验 3（第 1–5 页）", "pages": [1, 2, 3, 4, 5]}, {"id": "m2", "label": "Module 2 · 练习 3（第 6–9 页）", "pages": [6, 7, 8, 9]}, {"id": "m3", "label": "Module 3 · 第 3 课强化（第 10–13 页）", "pages": [10, 11, 12, 13]}], "edition": "teacher", "hub_path": "../../../index.html", "student_rel_path": "../../s2/s2-mm-v1-t2-2-subtraction.html"}, "pages": [{"page": 1, "module": "m1", "title": "第 1 页 · 测验 3（A 不借位减法 · B 借位减法 · C 算珠盘）", "sections": [{"code": "A", "title": "减一减。（不借位）[6 × 1 分]", "skill": "不借位减法", "questions": [{"id": "s2t22-p1-A1", "num": "1", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   698</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−    6</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "692", "display": "692", "solution": "个位 8 − 6 = 2，十位 9、百位 6 不变 → 698 − 6 = 692。"}, {"id": "s2t22-p1-A2", "num": "2", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   473</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   42</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "431", "display": "431", "solution": "个位 3 − 2 = 1，十位 7 − 4 = 3，百位 4 → 473 − 42 = 431。"}, {"id": "s2t22-p1-A3", "num": "3", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   386</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  123</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "263", "display": "263", "solution": "个位 6 − 3 = 3，十位 8 − 2 = 6，百位 3 − 1 = 2 → 386 − 123 = 263。"}, {"id": "s2t22-p1-A4", "num": "4", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   708</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  203</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "505", "display": "505", "solution": "个位 8 − 3 = 5，十位 0 − 0 = 0，百位 7 − 2 = 5 → 708 − 203 = 505。"}, {"id": "s2t22-p1-A5", "num": "5", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   547</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  404</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "143", "display": "143", "solution": "个位 7 − 4 = 3，十位 4 − 0 = 4，百位 5 − 4 = 1 → 547 − 404 = 143。"}, {"id": "s2t22-p1-A6", "num": "6", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   895</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  294</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "601", "display": "601", "solution": "个位 5 − 4 = 1，十位 9 − 9 = 0，百位 8 − 2 = 6 → 895 − 294 = 601。"}]}, {"code": "B", "title": "减减看。（借位）[6 × 1 分]", "skill": "借位减法", "questions": [{"id": "s2t22-p1-B1", "num": "1", "type": "number", "prompt": "计算以下借位减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   423</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−    8</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "415", "display": "415", "solution": "个位 3 不够减 8，向十位借 1：13 − 8 = 5，十位剩 1，百位 4 → 423 − 8 = 415。"}, {"id": "s2t22-p1-B2", "num": "2", "type": "number", "prompt": "计算以下借位减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   749</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   89</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "660", "display": "660", "solution": "个位 9 − 9 = 0；十位 4 不够减 8，向百位借 1：14 − 8 = 6，百位剩 6 → 749 − 89 = 660。"}, {"id": "s2t22-p1-B3", "num": "3", "type": "number", "prompt": "计算以下借位减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   524</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  292</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "232", "display": "232", "solution": "个位 4 − 2 = 2；十位 12 − 9 = 3（向百位借 1）；百位 4 − 2 = 2 → 524 − 292 = 232。"}, {"id": "s2t22-p1-B4", "num": "4", "type": "number", "prompt": "计算以下借位减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   805</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  248</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "557", "display": "557", "solution": "连续借位：805 拆作 7 个百 + 9 个十 + 15 个一；15 − 8 = 7，9 − 4 = 5，7 − 2 = 5 → 557。"}, {"id": "s2t22-p1-B5", "num": "5", "type": "number", "prompt": "计算以下借位减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   376</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  169</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "207", "display": "207", "solution": "个位 16 − 9 = 7（向十位借 1）；十位 6 − 6 = 0；百位 3 − 1 = 2 → 376 − 169 = 207。"}, {"id": "s2t22-p1-B6", "num": "6", "type": "number", "prompt": "计算以下借位减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   641</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  593</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "48", "display": "48", "solution": "个位 11 − 3 = 8；十位 13 − 9 = 4；百位 5 − 5 = 0 → 641 − 593 = 48。"}]}, {"code": "C", "title": "用算珠盘上涂色，以显示差数。[2 × 2 分]", "skill": "算珠盘表示差数", "questions": [{"id": "s2t22-p1-C1", "num": "1", "type": "number", "prompt": "先算出差数，再核对算珠盘表示：<b>435 − 124 = <span class='eq-box'>?</span></b><svg viewBox=\"0 0 222 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:262px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"210\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"206\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"128\" y1=\"16\" x2=\"128\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"128\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"162\" y1=\"16\" x2=\"162\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"162\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"196\" y1=\"16\" x2=\"196\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"196\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"111.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">被减数 435（请减去 124）</text></svg>", "answer": "311", "display": "311", "solution": "435 − 124 = 311（百位下 3 颗、十位下 1 颗、个位下 1 颗）。<br><svg viewBox=\"0 0 222 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:262px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"210\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"206\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"128\" y1=\"16\" x2=\"128\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"128\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"162\" y1=\"16\" x2=\"162\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"162\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"196\" y1=\"16\" x2=\"196\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"196\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"111.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">差数 311 的算珠盘答案</text></svg>"}, {"id": "s2t22-p1-C2", "num": "2", "type": "number", "prompt": "先算出差数，再核对算珠盘表示：<b>509 − 217 = <span class='eq-box'>?</span></b><svg viewBox=\"0 0 222 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:262px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"210\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"206\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"128\" y1=\"16\" x2=\"128\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"128\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"162\" y1=\"16\" x2=\"162\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"162\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"196\" y1=\"16\" x2=\"196\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"196\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"111.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">被减数 509（请减去 217）</text></svg>", "answer": "292", "display": "292", "solution": "509 − 217 = 292（百位下 2 颗、十位上 1 下 4 颗 = 9、个位下 2 颗）。<br><svg viewBox=\"0 0 222 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:262px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"210\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"206\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"128\" y1=\"16\" x2=\"128\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"128\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"162\" y1=\"16\" x2=\"162\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"162\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"196\" y1=\"16\" x2=\"196\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"196\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"111.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">差数 292 的算珠盘答案</text></svg>"}]}]}, {"page": 2, "module": "m1", "title": "第 2 页 · 测验 3（D 竖式减法 · E 填空格）", "sections": [{"code": "D", "title": "以竖式做减法。[6 × 2 分]", "skill": "竖式减法", "questions": [{"id": "s2t22-p2-D1", "num": "1", "type": "number", "prompt": "<b>498 − 32 = <span class='eq-box'>?</span></b><div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   498</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   32</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "466", "display": "466", "solution": "498 − 32 = 466（不借位）。"}, {"id": "s2t22-p2-D2", "num": "2", "type": "number", "prompt": "<b>657 − 125 = <span class='eq-box'>?</span></b>", "answer": "532", "display": "532", "solution": "个位 7 − 5 = 2，十位 5 − 2 = 3，百位 6 − 1 = 5 → 657 − 125 = 532。"}, {"id": "s2t22-p2-D3", "num": "3", "type": "number", "prompt": "<b>597 − 69 = <span class='eq-box'>?</span></b>", "answer": "528", "display": "528", "solution": "个位 17 − 9 = 8（向十位借 1），十位 8 − 6 = 2，百位 5 → 597 − 69 = 528。"}, {"id": "s2t22-p2-D4", "num": "4", "type": "number", "prompt": "<b>324 − 18 = <span class='eq-box'>?</span></b>", "answer": "306", "display": "306", "solution": "个位 14 − 8 = 6（向十位借 1），十位 1 − 1 = 0，百位 3 → 324 − 18 = 306。"}, {"id": "s2t22-p2-D5", "num": "5", "type": "number", "prompt": "<b>706 − 294 = <span class='eq-box'>?</span></b>", "answer": "412", "display": "412", "solution": "个位 6 − 4 = 2；十位 10 − 9 = 1（向百位借 1）；百位 6 − 2 = 4 → 706 − 294 = 412。"}, {"id": "s2t22-p2-D6", "num": "6", "type": "number", "prompt": "<b>825 − 378 = <span class='eq-box'>?</span></b>", "answer": "447", "display": "447", "solution": "个位 15 − 8 = 7；十位 11 − 7 = 4；百位 7 − 3 = 4 → 825 − 378 = 447。"}]}, {"code": "E", "title": "把正确的数目填入空格里。[4 × 2 分]", "skill": "减法未知数", "questions": [{"id": "s2t22-p2-E1", "num": "1", "type": "number", "prompt": "<b>648 − <span class='eq-box'>?</span> = 312</b>", "answer": "336", "display": "336", "solution": "求减数：减数 = 被减数 − 差 = 648 − 312 = 336。"}, {"id": "s2t22-p2-E2", "num": "2", "type": "number", "prompt": "<b>164 − <span class='eq-box'>?</span> = 90</b>", "answer": "74", "display": "74", "solution": "求减数：164 − 90 = 74。"}, {"id": "s2t22-p2-E3", "num": "3", "type": "number", "prompt": "<b><span class='eq-box'>?</span> − 107 = 843</b>", "answer": "950", "display": "950", "solution": "求被减数：被减数 = 差 + 减数 = 843 + 107 = 950。"}, {"id": "s2t22-p2-E4", "num": "4", "type": "number", "prompt": "<b><span class='eq-box'>?</span> − 342 = 492</b>", "answer": "834", "display": "834", "solution": "求被减数：492 + 342 = 834。"}]}]}, {"page": 3, "module": "m1", "title": "第 3 页 · 测验 3（F 不借位连减 · G 借位连减）", "sections": [{"code": "F", "title": "连减法。（不借位）[6 × 2 分]", "skill": "不借位连减法", "questions": [{"id": "s2t22-p3-F1", "num": "1", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   343</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   21</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   12</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 343 − 21 =", "answer": "322"}, {"label": "② 再 − 12 =", "answer": "310"}], "solution": "第一步：343 − 21 = 322；第二步：322 − 12 = 310。"}, {"id": "s2t22-p3-F2", "num": "2", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   478</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   32</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   43</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 478 − 32 =", "answer": "446"}, {"label": "② 再 − 43 =", "answer": "403"}], "solution": "第一步：478 − 32 = 446；第二步：446 − 43 = 403。"}, {"id": "s2t22-p3-F3", "num": "3", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   956</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   31</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  113</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 956 − 31 =", "answer": "925"}, {"label": "② 再 − 113 =", "answer": "812"}], "solution": "第一步：956 − 31 = 925；第二步：925 − 113 = 812。"}, {"id": "s2t22-p3-F4", "num": "4", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   789</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  132</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  213</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 789 − 132 =", "answer": "657"}, {"label": "② 再 − 213 =", "answer": "444"}], "solution": "第一步：789 − 132 = 657；第二步：657 − 213 = 444。"}, {"id": "s2t22-p3-F5", "num": "5", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   875</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  212</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  132</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 875 − 212 =", "answer": "663"}, {"label": "② 再 − 132 =", "answer": "531"}], "solution": "第一步：875 − 212 = 663；第二步：663 − 132 = 531。"}, {"id": "s2t22-p3-F6", "num": "6", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   696</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  203</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  342</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 696 − 203 =", "answer": "493"}, {"label": "② 再 − 342 =", "answer": "151"}], "solution": "第一步：696 − 203 = 493；第二步：493 − 342 = 151。"}]}, {"code": "G", "title": "三个数目连减法。（借位）[6 × 2 分]", "skill": "借位连减法", "questions": [{"id": "s2t22-p3-G1", "num": "1", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   453</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   29</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   32</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 453 − 29 =", "answer": "424"}, {"label": "② 再 − 32 =", "answer": "392"}], "solution": "第一步：453 − 29 = 424；第二步：424 − 32 = 392。"}, {"id": "s2t22-p3-G2", "num": "2", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   607</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   93</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   78</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 607 − 93 =", "answer": "514"}, {"label": "② 再 − 78 =", "answer": "436"}], "solution": "第一步：607 − 93 = 514；第二步：514 − 78 = 436。"}, {"id": "s2t22-p3-G3", "num": "3", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   343</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  129</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   48</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 343 − 129 =", "answer": "214"}, {"label": "② 再 − 48 =", "answer": "166"}], "solution": "第一步：343 − 129 = 214；第二步：214 − 48 = 166。"}, {"id": "s2t22-p3-G4", "num": "4", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   546</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  298</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  123</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 546 − 298 =", "answer": "248"}, {"label": "② 再 − 123 =", "answer": "125"}], "solution": "第一步：546 − 298 = 248；第二步：248 − 123 = 125。"}, {"id": "s2t22-p3-G5", "num": "5", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   893</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  109</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  378</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 893 − 109 =", "answer": "784"}, {"label": "② 再 − 378 =", "answer": "406"}], "solution": "第一步：893 − 109 = 784；第二步：784 − 378 = 406。"}, {"id": "s2t22-p3-G6", "num": "6", "type": "multi_number", "prompt": "依次填入括号 ① 和最终差数 ②：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   709</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  399</div><div style='text-align:right;color:#d97706;padding:2px 0;'>(  ①  )</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  297</div><div style='text-align:right;color:#b45309;padding-top:2px;'>②</div></div>", "fields": [{"label": "① 709 − 399 =", "answer": "310"}, {"label": "② 再 − 297 =", "answer": "13"}], "solution": "第一步：709 − 399 = 310；第二步：310 − 297 = 13。"}]}]}, {"page": 4, "module": "m1", "title": "第 4 页 · 测验 3（H 连减未知数 · I 解答应用题）", "sections": [{"code": "H", "title": "把正确的数目填入空格里。[4 × 2 分]", "skill": "连减未知数", "questions": [{"id": "s2t22-p4-H1", "num": "1", "type": "number", "prompt": "<b>428 − <span class='eq-box'>?</span> − 109 = 89</b>", "answer": "230", "display": "230", "solution": "先算 428 − 109 = 319，再算 319 − 89 = 230。验算：428 − 230 − 109 = 89。"}, {"id": "s2t22-p4-H2", "num": "2", "type": "number", "prompt": "<b>804 − 21 − <span class='eq-box'>?</span> = 413</b>", "answer": "370", "display": "370", "solution": "先算 804 − 21 = 783，再算 783 − 413 = 370。"}, {"id": "s2t22-p4-H3", "num": "3", "type": "number", "prompt": "<b><span class='eq-box'>?</span> − 245 − 39 = 708</b>", "answer": "992", "display": "992", "solution": "逆向加法：708 + 39 + 245 = 747 + 245 = 992。"}, {"id": "s2t22-p4-H4", "num": "4", "type": "number", "prompt": "<b><span class='eq-box'>?</span> − 175 − 234 = 343</b>", "answer": "752", "display": "752", "solution": "逆向加法：343 + 234 + 175 = 577 + 175 = 752。"}]}, {"code": "I", "title": "解答应用题。[4 × 3 分]", "skill": "减法应用题", "questions": [{"id": "s2t22-p4-I1", "num": "1", "type": "number", "prompt": "两个数目的和是 <b>492</b>。其中一个数目是 <b>210</b>，另外一个数目是什么？", "answer": "282", "display": "282", "solution": "492 − 210 = 282。答：是 282。"}, {"id": "s2t22-p4-I2", "num": "2", "type": "number", "unit": "个", "prompt": "篮子里原有 <b>708</b> 个红毛丹，其中 <b>126</b> 个坏了。篮子里还有多少个好的红毛丹？", "answer": "582", "display": "582 个", "solution": "708 − 126 = 582。答：还有 582 个好的红毛丹。"}, {"id": "s2t22-p4-I3", "num": "3", "type": "number", "unit": "个", "prompt": "下表显示一所学校的女生与总学生人数：<table class='wb-table'><tr><th>女生人数</th><th>男生人数</th><th>总学生人数</th></tr><tr><td>244</td><td><b>?</b></td><td>968</td></tr></table>计算这所学校里男生的人数。", "answer": "724", "display": "724 个", "solution": "968 − 244 = 724。答：有 724 个男生。"}, {"id": "s2t22-p4-I4", "num": "4", "type": "number", "unit": "本", "prompt": "图书馆里有 <b>850</b> 本图书，其中 <b>245</b> 本是马来文图书，<b>169</b> 本是英文图书，其余的是华文图书。这所图书馆里有多少本华文图书？", "answer": "436", "display": "436 本", "solution": "850 − 245 − 169 = 605 − 169 = 436。答：有 436 本华文图书。"}]}]}, {"page": 5, "module": "m1", "title": "第 5 页 · 测验 3（J 圈出正确的答案 · 选择题 1–10）", "sections": [{"code": "J", "title": "圈出正确的答案。[10 × 2 分]", "skill": "减法综合选择题", "questions": [{"id": "s2t22-p5-J1", "num": "1", "type": "choice", "prompt": "<b>689 − 73 =</b>", "options": ["A. 606", "B. 616", "C. 752", "D. 762"], "answer": "B. 616", "solution": "689 − 73 = 616 → B。"}, {"id": "s2t22-p5-J2", "num": "2", "type": "choice", "prompt": "<b>345</b> 与 <b>763</b> 相差多少？", "options": ["A. 408", "B. 418", "C. 422", "D. 432"], "answer": "B. 418", "solution": "求相差用大数减小数：763 − 345 = 418 → B。"}, {"id": "s2t22-p5-J3", "num": "3", "type": "choice", "prompt": "<b>569</b> 比 <b>327</b> 多了多少？", "options": ["A. 242", "B. 252", "C. 886", "D. 896"], "answer": "A. 242", "solution": "569 − 327 = 242 → A。"}, {"id": "s2t22-p5-J4", "num": "4", "type": "choice", "prompt": "图 1 显示一条数目线：<svg viewBox=\"0 0 420 64\" class=\"wb-svg\" aria-label=\"数目线\"><line x1=\"12\" y1=\"32\" x2=\"408\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"10,32 18,27 18,37\" fill=\"#1e293b\"/><polygon points=\"410,32 402,27 402,37\" fill=\"#1e293b\"/><line x1=\"30.0\" y1=\"23\" x2=\"30.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"30.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">438</text><line x1=\"102.0\" y1=\"23\" x2=\"102.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"102.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">448</text><line x1=\"174.0\" y1=\"23\" x2=\"174.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"174.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">P</text><line x1=\"246.0\" y1=\"27\" x2=\"246.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"318.0\" y1=\"23\" x2=\"318.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"318.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">478</text><line x1=\"390.0\" y1=\"23\" x2=\"390.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"390.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">488</text></svg><b>1 000 − P =</b>", "options": ["A. 458", "B. 468", "C. 532", "D. 542"], "answer": "D. 542", "solution": "每格 +10：438, 448, P = 458, 468, 478, 488。1 000 − 458 = 542 → D。"}, {"id": "s2t22-p5-J5", "num": "5", "type": "choice", "prompt": "图 2 显示一个算盘所代表的数目：<svg viewBox=\"0 0 256 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:290px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"244\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"240\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"128\" y1=\"16\" x2=\"128\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"128\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"128\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"162\" y1=\"16\" x2=\"162\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"162\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"162\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"196\" y1=\"16\" x2=\"196\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"196\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"196\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"230\" y1=\"16\" x2=\"230\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"230\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"230\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"230\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"230\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"230\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"128.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">图 2</text></svg>下列哪项的差与图 2 所代表的数目等值？", "options": ["A. 293 − 124", "B. 678 − 413", "C. 834 − 322", "D. 962 − 413"], "answer": "C. 834 − 322", "solution": "图 2 算盘显示 512（百位上 1 颗 = 5，十位下 1 颗 = 1，个位下 2 颗 = 2）。核对选项：A=169, B=265, C=834 − 322 = 512, D=549 → C。"}, {"id": "s2t22-p5-J6", "num": "6", "type": "choice", "prompt": "<b>763 − 412 − 210 =</b>", "options": ["A. 141", "B. 151", "C. 351", "D. 553"], "answer": "A. 141", "solution": "763 − 412 = 351；351 − 210 = 141 → A。"}, {"id": "s2t22-p5-J7", "num": "7", "type": "choice", "prompt": "<b><span class='eq-box'>?</span> − 492 = 178</b><br>空格内应填入什么数目？", "options": ["A. 304", "B. 314", "C. 660", "D. 670"], "answer": "D. 670", "solution": "被减数 = 178 + 492 = 670 → D。"}, {"id": "s2t22-p5-J8", "num": "8", "type": "choice", "prompt": "洁惠有 <b>159</b> 支铅笔，她给朋友们 <b>68</b> 支铅笔后，还剩多少支铅笔？", "options": ["A. 91", "B. 111", "C. 217", "D. 227"], "answer": "A. 91", "solution": "159 − 68 = 91 支 → A。"}, {"id": "s2t22-p5-J9", "num": "9", "type": "choice", "prompt": "篮子里有 <b>725</b> 个红皮球，<b>319</b> 个青皮球。青皮球和红皮球的数量相差多少？", "options": ["A. 406", "B. 414", "C. 425", "D. 434"], "answer": "A. 406", "solution": "725 − 319 = 406 → A。"}, {"id": "s2t22-p5-J10", "num": "10", "type": "choice", "prompt": "表 1 显示两种水果的数量和全部水果的总数量：<table class='wb-table'><tr><th>水果</th><th>红毛丹</th><th>香蕉</th><th>芒果</th><th>总数</th></tr><tr><td><b>数量</b></td><td>215</td><td>348</td><td><b>?</b></td><td>800</td></tr></table>计算芒果的数量。", "options": ["A. 237", "B. 452", "C. 563", "D. 585"], "answer": "A. 237", "solution": "800 − 215 − 348 = 585 − 348 = 237 → A。"}]}]}, {"page": 6, "module": "m2", "title": "第 6 页 · 练习 3（A 竖式减法 1–11）", "sections": [{"code": "A", "title": "减一减。[BAND 3 · 例：475 − 224 = 251]", "skill": "竖式减法", "questions": [{"id": "s2t22-p6-A1", "num": "1", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   590</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  300</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "290", "display": "290", "solution": "590 − 300 = 290。"}, {"id": "s2t22-p6-A2", "num": "2", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   652</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−   30</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "622", "display": "622", "solution": "652 − 30 = 622。"}, {"id": "s2t22-p6-A3", "num": "3", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   776</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  523</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "253", "display": "253", "solution": "776 − 523 = 253。"}, {"id": "s2t22-p6-A4", "num": "4", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   619</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  505</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "114", "display": "114", "solution": "619 − 505 = 114。"}, {"id": "s2t22-p6-A5", "num": "5", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   673</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  365</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "308", "display": "308", "solution": "个位 13 − 5 = 8（借 1），十位 6 − 6 = 0，百位 6 − 3 = 3 → 308。"}, {"id": "s2t22-p6-A6", "num": "6", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   893</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  659</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "234", "display": "234", "solution": "个位 13 − 9 = 4（借 1），十位 8 − 5 = 3，百位 8 − 6 = 2 → 234。"}, {"id": "s2t22-p6-A7", "num": "7", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   325</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  176</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "149", "display": "149", "solution": "个位 15 − 6 = 9，十位 11 − 7 = 4，百位 2 − 1 = 1 → 149。"}, {"id": "s2t22-p6-A8", "num": "8", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   520</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  209</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "311", "display": "311", "solution": "个位 10 − 9 = 1，十位 1 − 0 = 1，百位 5 − 2 = 3 → 311。"}, {"id": "s2t22-p6-A9", "num": "9", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   627</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  558</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "69", "display": "69", "solution": "个位 17 − 8 = 9，十位 11 − 5 = 6，百位 5 − 5 = 0 → 69。"}, {"id": "s2t22-p6-A10", "num": "10", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   820</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  369</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "451", "display": "451", "solution": "个位 10 − 9 = 1，十位 11 − 6 = 5，百位 7 − 3 = 4 → 451。"}, {"id": "s2t22-p6-A11", "num": "11", "type": "number", "prompt": "计算以下减法：<div style='display:inline-block;margin:6px 0 2px;padding:8px 16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0f172a;letter-spacing:0.12em;'><div style='text-align:right;white-space:pre;'>   603</div><div style='text-align:right;white-space:pre;border-bottom:2px solid #0f172a;padding-bottom:2px;'>−  566</div><div style='text-align:right;color:#d97706;padding-top:2px;'>?</div></div>", "answer": "37", "display": "37", "solution": "连续借位：13 − 6 = 7，9 − 6 = 3，5 − 5 = 0 → 37。"}]}]}, {"page": 7, "module": "m2", "title": "第 7 页 · 练习 3（B 差数配对 · C 根据算盘写算式）", "sections": [{"code": "B", "title": "把差数相等的算式连起来。[BAND 3 · 例：225 − 47 = 325 − 147 = 178]", "skill": "等值减法配对", "questions": [{"id": "s2t22-p7-B1", "num": "1", "type": "choice", "prompt": "哪道算式的差数与 <b>900 − 300</b> 相等？", "options": ["725 − 125", "998 − 345", "617 − 88", "700 − 344", "619 − 84"], "answer": "725 − 125", "solution": "900 − 300 = 600，而 725 − 125 = 600。"}, {"id": "s2t22-p7-B2", "num": "2", "type": "choice", "prompt": "哪道算式的差数与 <b>698 − 45</b> 相等？", "options": ["725 − 125", "998 − 345", "617 − 88", "700 − 344", "619 − 84"], "answer": "998 − 345", "solution": "698 − 45 = 653，而 998 − 345 = 653（同加 300 差不变）。"}, {"id": "s2t22-p7-B3", "num": "3", "type": "choice", "prompt": "哪道算式的差数与 <b>960 − 425</b> 相等？", "options": ["725 − 125", "998 − 345", "617 − 88", "700 − 344", "619 − 84"], "answer": "619 − 84", "solution": "960 − 425 = 535，而 619 − 84 = 535。"}, {"id": "s2t22-p7-B4", "num": "4", "type": "choice", "prompt": "哪道算式的差数与 <b>612 − 256</b> 相等？", "options": ["725 − 125", "998 − 345", "617 − 88", "700 − 344", "619 − 84"], "answer": "700 − 344", "solution": "612 − 256 = 356，而 700 − 344 = 356。"}, {"id": "s2t22-p7-B5", "num": "5", "type": "choice", "prompt": "哪道算式的差数与 <b>722 − 193</b> 相等？", "options": ["725 − 125", "998 − 345", "617 − 88", "700 − 344", "619 − 84"], "answer": "617 − 88", "solution": "722 − 193 = 529，而 617 − 88 = 529。"}]}, {"code": "C", "title": "根据算盘写算式。[BAND 3 · 例：530 − 25 = 505]", "skill": "算盘与减法算式", "questions": [{"id": "s2t22-p7-C1", "num": "1", "type": "multi_number", "prompt": "读出左右两个算盘，完成减法算式：<b><span class='eq-box'>①</span> − 690 = <span class='eq-box'>②</span></b><div style='display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;'><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">原来（被减数）</text></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>→</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">结果（差数）</text></svg></div></div>", "fields": [{"label": "① 被减数（左算盘）", "answer": "752"}, {"label": "② 差数（右算盘）", "answer": "62"}], "solution": "左算盘 = 752（百位 7、十位 5、个位 2）；右算盘 = 62（百位 0、十位 6、个位 2）。算式：752 − 690 = 62。"}, {"id": "s2t22-p7-C2", "num": "2", "type": "multi_number", "prompt": "读出左右两个算盘，完成减法算式：<b><span class='eq-box'>①</span> − 49 = <span class='eq-box'>②</span></b><div style='display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;'><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">原来（被减数）</text></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>→</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">结果（差数）</text></svg></div></div>", "fields": [{"label": "① 被减数（左算盘）", "answer": "362"}, {"label": "② 差数（右算盘）", "answer": "313"}], "solution": "左算盘 = 362（百位 3、十位 6、个位 2）；右算盘 = 313（百位 3、十位 1、个位 3）。算式：362 − 49 = 313。"}, {"id": "s2t22-p7-C3", "num": "3", "type": "multi_number", "prompt": "读出算盘并完成减法算式：<b>923 − <span class='eq-box'>①</span> = <span class='eq-box'>②</span></b><div style='display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;'><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">原来（923）</text></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>→</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">结果（差数）</text></svg></div></div>", "fields": [{"label": "① 减数（减少了多少）", "answer": "648"}, {"label": "② 差数（右算盘）", "answer": "275"}], "solution": "左算盘 = 923，右算盘 = 275（百位 2、十位 7、个位 5）。减数 = 923 − 275 = 648。算式：923 − 648 = 275。"}]}]}, {"page": 8, "module": "m2", "title": "第 8 页 · 练习 3（D 直式演算 · E 应用题 1）", "sections": [{"code": "D", "title": "以直式演算。[BAND 3 · 例：350 − 86 = 264]", "skill": "直式减法与连减", "questions": [{"id": "s2t22-p8-D1", "num": "1", "type": "number", "prompt": "<b>467 − 22 − 125 = <span class='eq-box'>?</span></b>", "answer": "320", "display": "320", "solution": "467 − 22 = 445；445 − 125 = 320。"}, {"id": "s2t22-p8-D2", "num": "2", "type": "number", "prompt": "<b>683 − 50 = <span class='eq-box'>?</span></b>", "answer": "633", "display": "633", "solution": "十位 8 − 5 = 3，个位与百位不变 → 683 − 50 = 633。"}, {"id": "s2t22-p8-D3", "num": "3", "type": "number", "prompt": "<b>606 − 192 − 82 = <span class='eq-box'>?</span></b>", "answer": "332", "display": "332", "solution": "606 − 192 = 414；414 − 82 = 332。"}, {"id": "s2t22-p8-D4", "num": "4", "type": "number", "prompt": "<b>703 − 411 = <span class='eq-box'>?</span></b>", "answer": "292", "display": "292", "solution": "个位 3 − 1 = 2；十位 10 − 1 = 9（借 1）；百位 6 − 4 = 2 → 292。"}, {"id": "s2t22-p8-D5", "num": "5", "type": "number", "prompt": "<b>810 − 427 − 287 = <span class='eq-box'>?</span></b>", "answer": "96", "display": "96", "solution": "810 − 427 = 383；383 − 287 = 96。"}]}, {"code": "E", "title": "解答应用题。[BAND 4]", "skill": "减法应用题", "questions": [{"id": "s2t22-p8-E1", "num": "1", "type": "number", "unit": "个", "prompt": "一个盒子里有 <b>500</b> 个人心果，卖出 <b>393</b> 个，还剩几个？", "answer": "107", "display": "107 个", "solution": "500 − 393 = 107 个。"}]}]}, {"page": 9, "module": "m2", "title": "第 9 页 · 练习 3（E 应用题 2 · F 选择题）", "sections": [{"code": "E", "title": "解答应用题（续）。[BAND 4]", "skill": "减法应用题", "questions": [{"id": "s2t22-p9-E2", "num": "2", "type": "number", "unit": "封", "prompt": "一名邮递员在某天要派送 <b>650</b> 封信。如果其中 <b>493</b> 封已送出，没送出的信还有多少封？", "answer": "157", "display": "157 封", "solution": "650 − 493 = 157 封。"}]}, {"code": "F", "title": "圈出正确的答案。[BAND 4]", "skill": "应用题选择题", "questions": [{"id": "s2t22-p9-F1", "num": "1", "type": "choice", "prompt": "国雄有 <b>850</b> 包薯片。第一天卖出 <b>327</b> 包，第二天再卖出 <b>293</b> 包，没卖出的薯片还有多少包？", "options": ["A. 206", "B. 216", "C. 225", "D. 230"], "answer": "D. 230", "solution": "850 − 327 − 293 = 523 − 293 = 230 包 → D。"}, {"id": "s2t22-p9-F2", "num": "2", "type": "choice", "prompt": "某农场饲养的鸡一星期可下 <b>967</b> 个蛋。如果其中的 <b>423</b> 个已孵化，<b>214</b> 个打破了，还剩多少个完好的蛋？", "options": ["A. 753", "B. 544", "C. 330", "D. 209"], "answer": "C. 330", "solution": "967 − 423 − 214 = 544 − 214 = 330 个 → C。"}, {"id": "s2t22-p9-F3", "num": "3", "badge": "干扰条件", "type": "choice", "prompt": "<b>864</b> 盒牛奶捐赠给 400 名水灾灾民。如果前两天喝去 <b>240</b> 盒，还剩下多少盒牛奶？", "options": ["A. 624", "B. 480", "C. 464", "D. 384"], "answer": "A. 624", "solution": "注意“400 名灾民”是多余信息！864 − 240 = 624 盒 → A。"}, {"id": "s2t22-p9-F4", "num": "4", "type": "choice", "prompt": "一家制衣厂生产了 <b>689</b> 件时装以提供给三家服装店。A 店获得 <b>216</b> 件，B 店获得 <b>148</b> 件，问 C 店获得多少件？", "options": ["A. 364", "B. 325", "C. 316", "D. 309"], "answer": "B. 325", "solution": "689 − 216 − 148 = 473 − 148 = 325 件 → B。"}]}]}, {"page": 10, "module": "m3", "title": "第 10 页 · 第 3 课强化（第 1–5 题）", "sections": [{"code": "第3课", "title": "1 000 以内的减法（第 1–5 题）", "skill": "基础与图文减法", "questions": [{"id": "s2t22-p10-Q1", "num": "1", "type": "number", "prompt": "<b>468</b> 与 <b>7</b> 相差多少？", "answer": "461", "display": "461", "solution": "468 − 7 = 461。"}, {"id": "s2t22-p10-Q2", "num": "2", "type": "number", "prompt": "<b>703</b> 减去 <b>685</b> 后，还剩多少？", "answer": "18", "display": "18", "solution": "703 − 685 = 18（连续借位：13 − 5 = 8，9 − 8 = 1，6 − 6 = 0）。"}, {"id": "s2t22-p10-Q3", "num": "3", "type": "number", "unit": "块", "prompt": "这两组积木相差多少块？<div style='display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;'><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 220 80\" class=\"wb-svg\" style=\"max-width:280px;\" aria-label=\"百格块图\"><rect x=\"10\" y=\"10\" width=\"56\" height=\"56\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"1.6\"/><line x1=\"15.6\" y1=\"10\" x2=\"15.6\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"15.6\" x2=\"66\" y2=\"15.6\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"21.2\" y1=\"10\" x2=\"21.2\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"21.2\" x2=\"66\" y2=\"21.2\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"26.8\" y1=\"10\" x2=\"26.8\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"26.8\" x2=\"66\" y2=\"26.8\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"32.4\" y1=\"10\" x2=\"32.4\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"32.4\" x2=\"66\" y2=\"32.4\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"38.0\" y1=\"10\" x2=\"38.0\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"38.0\" x2=\"66\" y2=\"38.0\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"43.6\" y1=\"10\" x2=\"43.6\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"43.6\" x2=\"66\" y2=\"43.6\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"49.2\" y1=\"10\" x2=\"49.2\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"49.2\" x2=\"66\" y2=\"49.2\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"54.8\" y1=\"10\" x2=\"54.8\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"54.8\" x2=\"66\" y2=\"54.8\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"60.4\" y1=\"10\" x2=\"60.4\" y2=\"66\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><line x1=\"10\" y1=\"60.4\" x2=\"66\" y2=\"60.4\" stroke=\"#7dd3fc\" stroke-width=\"0.7\"/><text x=\"38.0\" y=\"43.0\" font-size=\"13\" font-weight=\"900\" fill=\"#0c4a6e\" text-anchor=\"middle\">100</text><rect x=\"76\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"76\" y1=\"15.6\" x2=\"86\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"21.2\" x2=\"86\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"26.8\" x2=\"86\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"32.4\" x2=\"86\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"38.0\" x2=\"86\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"43.6\" x2=\"86\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"49.2\" x2=\"86\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"54.8\" x2=\"86\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"76\" y1=\"60.4\" x2=\"86\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"90\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"90\" y1=\"15.6\" x2=\"100\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"21.2\" x2=\"100\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"26.8\" x2=\"100\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"32.4\" x2=\"100\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"38.0\" x2=\"100\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"43.6\" x2=\"100\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"49.2\" x2=\"100\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"54.8\" x2=\"100\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"90\" y1=\"60.4\" x2=\"100\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"104\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"104\" y1=\"15.6\" x2=\"114\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"21.2\" x2=\"114\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"26.8\" x2=\"114\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"32.4\" x2=\"114\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"38.0\" x2=\"114\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"43.6\" x2=\"114\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"49.2\" x2=\"114\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"54.8\" x2=\"114\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"104\" y1=\"60.4\" x2=\"114\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"118\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"118\" y1=\"15.6\" x2=\"128\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"21.2\" x2=\"128\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"26.8\" x2=\"128\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"32.4\" x2=\"128\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"38.0\" x2=\"128\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"43.6\" x2=\"128\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"49.2\" x2=\"128\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"54.8\" x2=\"128\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"118\" y1=\"60.4\" x2=\"128\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>vs</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 220 80\" class=\"wb-svg\" style=\"max-width:280px;\" aria-label=\"百格块图\"><rect x=\"10\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"15.6\" x2=\"20\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"21.2\" x2=\"20\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"26.8\" x2=\"20\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"32.4\" x2=\"20\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"38.0\" x2=\"20\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"43.6\" x2=\"20\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"49.2\" x2=\"20\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"54.8\" x2=\"20\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"10\" y1=\"60.4\" x2=\"20\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"24\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"15.6\" x2=\"34\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"21.2\" x2=\"34\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"26.8\" x2=\"34\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"32.4\" x2=\"34\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"38.0\" x2=\"34\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"43.6\" x2=\"34\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"49.2\" x2=\"34\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"54.8\" x2=\"34\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"24\" y1=\"60.4\" x2=\"34\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"38\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"38\" y1=\"15.6\" x2=\"48\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"21.2\" x2=\"48\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"26.8\" x2=\"48\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"32.4\" x2=\"48\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"38.0\" x2=\"48\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"43.6\" x2=\"48\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"49.2\" x2=\"48\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"54.8\" x2=\"48\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"38\" y1=\"60.4\" x2=\"48\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"52\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"52\" y1=\"15.6\" x2=\"62\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"21.2\" x2=\"62\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"26.8\" x2=\"62\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"32.4\" x2=\"62\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"38.0\" x2=\"62\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"43.6\" x2=\"62\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"49.2\" x2=\"62\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"54.8\" x2=\"62\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"52\" y1=\"60.4\" x2=\"62\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"66\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"66\" y1=\"15.6\" x2=\"76\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"21.2\" x2=\"76\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"26.8\" x2=\"76\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"32.4\" x2=\"76\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"38.0\" x2=\"76\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"43.6\" x2=\"76\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"49.2\" x2=\"76\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"54.8\" x2=\"76\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"66\" y1=\"60.4\" x2=\"76\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"80\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"80\" y1=\"15.6\" x2=\"90\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"21.2\" x2=\"90\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"26.8\" x2=\"90\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"32.4\" x2=\"90\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"38.0\" x2=\"90\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"43.6\" x2=\"90\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"49.2\" x2=\"90\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"54.8\" x2=\"90\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"80\" y1=\"60.4\" x2=\"90\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"94\" y=\"10\" width=\"10\" height=\"56\" rx=\"2\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/><line x1=\"94\" y1=\"15.6\" x2=\"104\" y2=\"15.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"21.2\" x2=\"104\" y2=\"21.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"26.8\" x2=\"104\" y2=\"26.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"32.4\" x2=\"104\" y2=\"32.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"38.0\" x2=\"104\" y2=\"38.0\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"43.6\" x2=\"104\" y2=\"43.6\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"49.2\" x2=\"104\" y2=\"49.2\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"54.8\" x2=\"104\" y2=\"54.8\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><line x1=\"94\" y1=\"60.4\" x2=\"104\" y2=\"60.4\" stroke=\"#fcd34d\" stroke-width=\"0.8\"/><rect x=\"118\" y=\"10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.4\"/><rect x=\"118\" y=\"22\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.4\"/><rect x=\"118\" y=\"34\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.4\"/><rect x=\"118\" y=\"46\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.4\"/><rect x=\"118\" y=\"58\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.4\"/></svg></div></div>", "answer": "65", "display": "65 块", "solution": "第一组积木 = 100 + 40 = 140 块；第二组积木 = 70 + 5 = 75 块。相差：140 − 75 = 65 块。"}, {"id": "s2t22-p10-Q4", "num": "4", "type": "number", "prompt": "观察数目线：<svg viewBox=\"0 0 420 64\" class=\"wb-svg\" aria-label=\"数目线\"><line x1=\"12\" y1=\"32\" x2=\"408\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"10,32 18,27 18,37\" fill=\"#1e293b\"/><polygon points=\"410,32 402,27 402,37\" fill=\"#1e293b\"/><line x1=\"30.0\" y1=\"23\" x2=\"30.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"30.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">560</text><line x1=\"66.0\" y1=\"23\" x2=\"66.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"66.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">K</text><line x1=\"102.0\" y1=\"27\" x2=\"102.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"138.0\" y1=\"27\" x2=\"138.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"174.0\" y1=\"23\" x2=\"174.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"174.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">600</text><line x1=\"210.0\" y1=\"27\" x2=\"210.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"246.0\" y1=\"27\" x2=\"246.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"282.0\" y1=\"23\" x2=\"282.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"282.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">L</text><line x1=\"318.0\" y1=\"23\" x2=\"318.0\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"318.0\" y=\"57\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">640</text><line x1=\"354.0\" y1=\"27\" x2=\"354.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"390.0\" y1=\"27\" x2=\"390.0\" y2=\"37\" stroke=\"#1e293b\" stroke-width=\"1.4\"/></svg><b>K</b> 与 <b>L</b> 的值相差多少？", "answer": "60", "display": "60", "solution": "560 到 600 共 4 格，每格 +10：K = 570，L = 630。相差：630 − 570 = 60。"}, {"id": "s2t22-p10-Q5", "num": "5", "type": "number", "prompt": "观察以下两张数字卡：<div style='margin:6px 0;'><span style='display:inline-block;padding:6px 16px;margin:4px 6px 4px 0;border-radius:10px;background:#fef3c7;border:2px solid #d97706;font-weight:900;font-size:1.1rem;color:#78350f;'>98</span><span style='display:inline-block;padding:6px 16px;margin:4px 6px 4px 0;border-radius:10px;background:#fef3c7;border:2px solid #d97706;font-weight:900;font-size:1.1rem;color:#78350f;'>905</span></div>这两个数目相差多少？", "answer": "807", "display": "807", "solution": "大数减小数：905 − 98 = 807。"}]}]}, {"page": 11, "module": "m3", "title": "第 11 页 · 第 3 课强化（第 6–9 题 · 算盘减法与应用题）", "sections": [{"code": "第3课", "title": "看图完成减法算式与应用题（第 6–9 题）", "skill": "算盘减法与应用题", "questions": [{"id": "s2t22-p11-Q6", "num": "6", "type": "multi_number", "prompt": "看图完成减法算式：<b><span class='eq-box'>①</span> − <span class='eq-box'>②</span> = <span class='eq-box'>③</span></b><div style='display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;'><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">原来（被减数）</text></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>→</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">减后（差数）</text></svg></div></div>", "fields": [{"label": "① 被减数", "answer": "423"}, {"label": "② 减数", "answer": "291"}, {"label": "③ 差数", "answer": "132"}], "solution": "开始算盘 = 423，最终算盘 = 132，减去的数量 = 423 − 132 = 291 → 算式：423 − 291 = 132。"}, {"id": "s2t22-p11-Q7", "num": "7", "type": "multi_number", "prompt": "看图完成连减算式：<b><span class='eq-box'>①</span> − <span class='eq-box'>②</span> − <span class='eq-box'>③</span> = <span class='eq-box'>④</span></b><div style='display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;'><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"78\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">开始</text></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>→</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"38\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"92\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"101\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">第 1 次减后</text></svg></div><span style='font-size:1.35rem;font-weight:900;color:#b45309;align-self:center;'>→</span><div style='display:inline-flex;align-items:center;'><svg viewBox=\"0 0 120 152\" class=\"wb-svg wb-svg-sm\" style=\"max-width:160px;\" aria-label=\"算珠盘\"><rect x=\"6\" y=\"14\" width=\"108\" height=\"116\" rx=\"8\" fill=\"#fdfbf7\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"45\" width=\"104\" height=\"6\" fill=\"#334155\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"26\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">百位</text><ellipse cx=\"26\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"26\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"60\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">十位</text><ellipse cx=\"60\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"87\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"60\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"94\" y1=\"16\" x2=\"94\" y2=\"128\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"94\" y=\"10\" font-size=\"11\" font-weight=\"800\" fill=\"#475569\" text-anchor=\"middle\">个位</text><ellipse cx=\"94\" cy=\"25\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"59\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"73\" rx=\"10\" ry=\"6.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"106\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"94\" cy=\"120\" rx=\"10\" ry=\"6.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">第 2 次减后</text></svg></div></div>", "fields": [{"label": "① 被减数（开始）", "answer": "485"}, {"label": "② 第 1 次减去", "answer": "21"}, {"label": "③ 第 2 次减去", "answer": "132"}, {"label": "④ 最终差数", "answer": "332"}], "solution": "开始 = 485；第 1 次减后 = 464（减去了 485 − 464 = 21）；第 2 次减后 = 332（减去了 464 − 332 = 132）。算式：485 − 21 − 132 = 332。"}, {"id": "s2t22-p11-Q8", "num": "8", "type": "number", "unit": "块", "prompt": "西蒂原有 <b>546</b> 块积木，拿走 <b>230</b> 块后，还剩多少块？", "answer": "316", "display": "316 块", "solution": "546 − 230 = 316。答：还剩 316 块。"}, {"id": "s2t22-p11-Q9", "num": "9", "type": "number", "unit": "张", "prompt": "丽华收集了 <b>325</b> 张明信片，佳明则收集了 <b>190</b> 张。丽华的明信片比佳明的多了多少张？", "answer": "135", "display": "135 张", "solution": "325 − 190 = 135。答：多了 135 张。"}]}]}, {"page": 12, "module": "m3", "title": "第 12 页 · 第 3 课强化（第 10–14 题 · 借位应用题）", "sections": [{"code": "第3课", "title": "生活减法应用题（第 10–14 题）", "skill": "借位减法应用题", "questions": [{"id": "s2t22-p12-Q10", "num": "10", "type": "number", "unit": "个", "prompt": "哈山制作了 <b>120</b> 个蛋糕，卖了 <b>95</b> 个，还剩多少个？", "answer": "25", "display": "25 个", "solution": "120 − 95 = 25。答：还剩 25 个。"}, {"id": "s2t22-p12-Q11", "num": "11", "type": "number", "unit": "个", "prompt": "林太太烘制了 <b>124</b> 个月饼，卖了 <b>86</b> 个，还剩多少个？", "answer": "38", "display": "38 个", "solution": "124 − 86 = 38。答：还剩 38 个。"}, {"id": "s2t22-p12-Q12", "num": "12", "type": "number", "unit": "个", "prompt": "赛夫采了 <b>843</b> 个山竹。他把其中 <b>28</b> 个坏了的山竹丢掉，还剩多少个山竹？", "answer": "815", "display": "815 个", "solution": "843 − 28 = 815。答：还剩 815 个山竹。"}, {"id": "s2t22-p12-Q13", "num": "13", "type": "number", "unit": "双", "prompt": "在三月初，友友百货公司里有 <b>200</b> 双白鞋，在三月底时只剩 <b>45</b> 双。友友百货公司在三月卖了多少双白鞋？", "answer": "155", "display": "155 双", "solution": "200 − 45 = 155。答：卖了 155 双白鞋。"}, {"id": "s2t22-p12-Q14", "num": "14", "type": "number", "unit": "盘", "prompt": "李叔叔卖了 <b>163</b> 盘炒面和 <b>205</b> 盘炒饭。他所卖的这两种食物的数量相差多少盘？", "answer": "42", "display": "42 盘", "solution": "205 − 163 = 42。答：相差 42 盘。"}]}]}, {"page": 13, "module": "m3", "title": "第 13 页 · 第 3 课强化（第 15–18 题 · 连减与表格压轴）", "sections": [{"code": "第3课", "title": "文字与连减应用题（第 15–18 题）", "skill": "连减应用题", "questions": [{"id": "s2t22-p13-Q15", "num": "15", "type": "number", "unit": "个", "prompt": "妈妈有<b>二百二十</b>个鸡蛋，用了<b>一百八十三</b>个，还剩多少个？", "answer": "37", "display": "37 个", "solution": "二百二十 = 220，一百八十三 = 183；220 − 183 = 37。答：还剩 37 个。"}, {"id": "s2t22-p13-Q16", "num": "16", "type": "number", "unit": "名", "prompt": "根据下表计算：<table class='wb-table'><tr><th>学校</th><th>学生人数</th></tr><tr><td>仁爱小学</td><td>783 名</td></tr><tr><td>育新小学</td><td>比仁爱小学少 149 名</td></tr><tr><td>益民小学</td><td>比育新小学少 25 名</td></tr></table>益民小学有多少名学生？", "answer": "609", "display": "609 名", "solution": "育新小学：783 − 149 = 634 名；益民小学：634 − 25 = 609 名。答：有 609 名学生。"}, {"id": "s2t22-p13-Q17", "num": "17", "type": "number", "unit": "个", "prompt": "晓芳煮了 <b>240</b> 个茶叶蛋。她在上午卖了 <b>73</b> 个茶叶蛋，在下午又卖了 <b>148</b> 个。她还剩多少个茶叶蛋？", "answer": "19", "display": "19 个", "solution": "240 − 73 − 148 = 167 − 148 = 19。答：还剩 19 个茶叶蛋。"}, {"id": "s2t22-p13-Q18", "num": "18", "type": "number", "unit": "所", "prompt": "阳光发展商建了 <b>252</b> 所房屋。其中 <b>76</b> 所是单层排屋，<b>138</b> 所是双层排屋，其余是独立式洋房。该发展商建了多少所独立式洋房？", "answer": "38", "display": "38 所", "solution": "252 − 76 − 138 = 176 − 138 = 38。答：建了 38 所独立式洋房。"}]}]}]};
+    const STORAGE_KEY = 'cwtc_wb_' + DATA.meta.id + '_teacher_v1';
+    let soundOn = true;
+    let currentView = 'lab';
+    let currentPageNum = DATA.pages[0].page;
+    let activeModule = 'all';
+    let solvedMap = {};
+    let audioCtx = null;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved && typeof saved === 'object') solvedMap = saved;
+    } catch (e) {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solvedMap)); } catch (e) {}
+      updateHeaderStats();
+      renderPagePills();
+    }
+
+    function playTone(freq, dur = 0.09, type = 'sine') {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playSuccess() { playTone(523, 0.09); setTimeout(() => playTone(659, 0.09), 70); setTimeout(() => playTone(784, 0.14), 140); }
+    function playError() { playTone(240, 0.14, 'triangle'); }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('btn-sound').textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
+    }
+
+    function normNum(s) { return String(s || '').replace(/[\s,，]/g, '').trim(); }
+    function normText(s) { return String(s || '').replace(/[\s,，。、]/g, '').toUpperCase(); }
+    function gcdInt(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+
+    function getAllQuestions() {
+      const list = [];
+      DATA.pages.forEach(p => p.sections.forEach(s => s.questions.forEach(q => list.push({ ...q, page: p.page, skill: s.skill }))));
+      return list;
+    }
+
+    function updateHeaderStats() {
+      const all = getAllQuestions();
+      const done = all.filter(q => solvedMap[q.id]?.ok).length;
+      document.getElementById('stat-progress').textContent = `⭐ ${done} / ${all.length} 题`;
+    }
+
+    function renderModePills() {
+      const wrap = document.getElementById('mode-pills');
+      const modBtns = DATA.meta.modules.map(m => `
+        <button class="btn btn-xs btn-soft ${currentView==='page' && activeModule===m.id ? 'active' : ''}"
+          onclick="selectModule('${m.id}')">${m.label}</button>
+      `).join('');
+      wrap.innerHTML = `
+        <button class="btn btn-xs btn-soft ${currentView==='lab' ? 'active' : ''}" onclick="openLab()">🧪 概念实验室</button>
+        ${modBtns}
+        <button class="btn btn-xs btn-soft ${currentView==='report' ? 'active' : ''}" onclick="openReport()">📊 学习报告</button>
+      `;
+    }
+
+    function renderPagePills() {
+      const wrap = document.getElementById('page-pills');
+      const visiblePages = activeModule === 'all' ? DATA.pages : DATA.pages.filter(p => p.module === activeModule);
+      wrap.innerHTML = visiblePages.map(p => {
+        const qs = p.sections.flatMap(s => s.questions);
+        const okCnt = qs.filter(q => solvedMap[q.id]?.ok).length;
+        const isDone = okCnt === qs.length && qs.length > 0;
+        const isAct = currentView === 'page' && currentPageNum === p.page;
+        const label = p.title.startsWith('试卷二') ? p.title.split('·')[0].trim() : `第 ${p.page} 页`;
+        return `<button class="pg-pill ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="openPage(${p.page})">
+          ${isDone ? '✓ ' : ''}${label} <span style="opacity:.72;font-size:.72rem;">(${okCnt}/${qs.length})</span>
+        </button>`;
+      }).join('');
+    }
+
+    function selectModule(modId) {
+      activeModule = modId;
+      const first = DATA.pages.find(p => p.module === modId);
+      if (first) openPage(first.page);
+    }
+
+    function openLab() {
+      currentView = 'lab';
+      document.getElementById('view-lab').style.display = 'block';
+      document.getElementById('view-page').style.display = 'none';
+      document.getElementById('view-report').style.display = 'none';
+      renderModePills(); renderPagePills();
+      history.replaceState(null, '', '#lab');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openReport() {
+      currentView = 'report';
+      document.getElementById('view-lab').style.display = 'none';
+      document.getElementById('view-page').style.display = 'none';
+      document.getElementById('view-report').style.display = 'block';
+      renderModePills(); renderPagePills();
+      renderReport();
+      history.replaceState(null, '', '#report');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPage(pageNum) {
+      const pObj = DATA.pages.find(p => p.page === pageNum) || DATA.pages[0];
+      currentView = 'page';
+      currentPageNum = pObj.page;
+      activeModule = pObj.module;
+      document.getElementById('view-lab').style.display = 'none';
+      document.getElementById('view-report').style.display = 'none';
+      document.getElementById('view-page').style.display = 'block';
+      renderModePills(); renderPagePills();
+      renderPageContent(pObj);
+      history.replaceState(null, '', '#page=' + pObj.page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const orderState = {};
+    const classifyState = {};
+
+    function renderQuestionBody(q) {
+      const qid = q.id;
+      if (q.type === 'text' || q.type === 'number' || q.type === 'decimal' || q.type === 'range_number') {
+        const pre = q.prefix ? `<span class="q-unit">${q.prefix}</span>` : '';
+        const unit = q.unit ? `<span class="q-unit">${q.unit}</span>` : '';
+        const ph = q.placeholder || (q.type === 'decimal' ? '输入小数...' : '输入答案...');
+        return `<div class="input-row">
+          ${pre}<input class="q-input" id="inp-${qid}" placeholder="${ph}" onkeydown="if(event.key==='Enter')checkQ('${qid}')">${unit}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+        </div>`;
+      }
+      if (q.type === 'choice') {
+        return `<div class="choice-row" id="ch-${qid}">
+          ${q.options.map(opt => `<button class="choice-btn" onclick="pickChoice('${qid}', '${opt.replace(/'/g, "\\'")}', this)">${opt}</button>`).join('')}
+        </div>`;
+      }
+      if (q.type === 'divrem') {
+        return `<div class="input-row">
+          <input class="q-input q-input-sm" id="inp-${qid}-q" placeholder="商" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+          <span class="q-unit">余</span>
+          <input class="q-input q-input-sm" id="inp-${qid}-r" placeholder="余数" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+        </div>`;
+      }
+      if (q.type === 'fraction') {
+        const showWhole = q.mode !== 'improper';
+        const unit = q.unit ? `<span class="q-unit">${q.unit}</span>` : '';
+        return `<div class="input-row">
+          <div class="frac-inp-wrap">
+            ${showWhole ? `<input class="frac-whole" id="inp-${qid}-w" placeholder="整数" title="整数部分（没有可留空）" onkeydown="if(event.key==='Enter')checkQ('${qid}')">` : ''}
+            <div class="frac-stack">
+              <input id="inp-${qid}-n" placeholder="分子" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+              <div class="frac-bar"></div>
+              <input id="inp-${qid}-d" placeholder="分母" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+            </div>
+          </div>
+          ${unit}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+        </div>`;
+      }
+      if (q.type === 'place_analysis') {
+        return `<div class="slot-row">
+          ${q.slots.map((sl, i) => `
+            <input class="q-input q-input-sm" style="width:48px;min-width:46px;" id="inp-${qid}-${i}" placeholder="?" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+            <span>${sl}${i < q.slots.length - 1 ? ' +' : ''}</span>
+          `).join('')}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+        </div>`;
+      }
+      if (q.type === 'value_analysis') {
+        return `<div class="slot-row">
+          ${q.answers.map((_, i) => `
+            <input class="q-input q-input-sm" style="width:86px;" id="inp-${qid}-${i}" placeholder="数值" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+            ${i < q.answers.length - 1 ? '<span>+</span>' : ''}
+          `).join('')}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+        </div>`;
+      }
+      if (q.type === 'order') {
+        orderState[qid] = [];
+        return `
+          <div class="order-bank" id="ob-${qid}">
+            ${q.items.map((it, idx) => `<button class="order-chip" id="oc-${qid}-${idx}" onclick="orderPick('${qid}', ${idx}, '${it}')">${it}</button>`).join('')}
+          </div>
+          <div class="order-slots" id="os-${qid}"><span style="color:var(--muted);font-size:0.82rem;">按顺序点击上方卡片...</span></div>
+          <div class="input-row">
+            <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查顺序</button>
+            <button class="btn btn-soft btn-xs" onclick="orderReset('${qid}')">↺ 重排</button>
+          </div>
+        `;
+      }
+      if (q.type === 'sequence') {
+        let bIdx = 0;
+        return `<div class="seq-row">
+          ${q.nodes.map((nd, i) => {
+            const sep = i < q.nodes.length - 1 ? '<span class="seq-arrow">→</span>' : '';
+            if (nd.fixed) return `<span class="seq-fixed">${nd.fixed}</span>${sep}`;
+            const html = `<input class="q-input q-input-sm" style="width:94px;" id="inp-${qid}-${bIdx}" placeholder="填数目" onkeydown="if(event.key==='Enter')checkQ('${qid}')">${sep}`;
+            bIdx++;
+            return html;
+          }).join('')}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+        </div>`;
+      }
+      if (q.type === 'custom_digits_order') {
+        return `<div class="input-row">
+          ${[0,1,2,3].map(i => `<input class="q-input q-input-sm" style="width:96px;" id="inp-${qid}-${i}" placeholder="第 ${i+1} 个">`).join('<span class="seq-arrow">&lt;</span>')}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 验证四个五位数</button>
+        </div>`;
+      }
+      if (q.type === 'classify') {
+        classifyState[qid] = { selectedGroup: q.groups[0].id, placed: {} };
+        return `
+          <div style="font-size:0.8rem;color:var(--muted);font-weight:700;">💡 先点击下方目标圆圈（高亮），再点击数字卡片即可归类：</div>
+          <div class="classify-bank" id="cb-${qid}">
+            ${q.items.map(it => `<button class="order-chip" data-item="${it}" onclick="classifyPlace('${qid}', '${it}', this)">${it}</button>`).join('')}
+          </div>
+          <div class="classify-cols">
+            ${q.groups.map((g, gi) => `
+              <div class="classify-box ${gi===0?'active-target':''}" id="cbox-${qid}-${g.id}" onclick="classifySelectGroup('${qid}','${g.id}')">
+                <div class="classify-head"><span>${g.label}</span><span style="font-size:0.75rem;color:var(--accent-dark);">点击选中此区</span></div>
+                <div class="classify-items" id="citems-${qid}-${g.id}"></div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="input-row" style="margin-top:8px;">
+            <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查分类</button>
+            <button class="btn btn-soft btn-xs" onclick="classifyReset('${qid}')">↺ 重置</button>
+          </div>
+        `;
+      }
+      if (q.type === 'rounding_table') {
+        return `
+          <div style="overflow-x:auto;">
+            <table class="wb-table rt-table">
+              <tr>${q.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+              ${q.rows.map((r, ri) => `
+                <tr>
+                  <td><b>${r.label}</b></td>
+                  ${r.answers.map((_, ci) => `<td><input id="inp-${qid}-${ri}-${ci}" placeholder="..."></td>`).join('')}
+                </tr>
+              `).join('')}
+            </table>
+          </div>
+          <div class="input-row"><button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查整张表格</button></div>
+        `;
+      }
+      if (q.type === 'range_set') {
+        return `<div class="input-row">
+          ${Array.from({length: q.count}, (_, i) => `<input class="q-input q-input-sm" style="width:92px;" id="inp-${qid}-${i}" placeholder="数目 ${i+1}">`).join('')}
+          <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查 5 个数目</button>
+        </div>`;
+      }
+      if (q.type === 'equation_unknown') {
+        return `
+          <div style="font-size:0.82rem;font-weight:800;color:var(--muted);">① 选择正确算式：</div>
+          <div class="choice-row" id="eqch-${qid}">
+            ${q.eq_options.map(opt => `<button class="choice-btn" onclick="selectEqOpt('${qid}','${opt}',this)">${opt}</button>`).join('')}
+          </div>
+          <div class="input-row" style="margin-top:4px;">
+            <span style="font-size:0.84rem;font-weight:800;">② 未知数的值 =</span>
+            <input class="q-input q-input-sm" style="width:100px;" id="inp-${qid}-val" placeholder="输入数值" onkeydown="if(event.key==='Enter')checkQ('${qid}')">
+            <span class="q-unit">${q.unit || ''}</span>
+            <button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查</button>
+          </div>
+        `;
+      }
+      if (q.type === 'multi_number') {
+        return `<div class="multi-grid">
+          ${q.fields.map((f, i) => `<label class="multi-item">${f.label}<input class="q-input" id="inp-${qid}-${i}" placeholder="输入数目"></label>`).join('')}
+        </div>
+        <div class="input-row"><button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 检查全部</button></div>`;
+      }
+      if (q.type === 'choice_and_proof') {
+        return `
+          <div class="multi-grid">
+            ${q.fields.map((f, i) => `<label class="multi-item">${f.label}<input class="q-input" id="inp-${qid}-${i}" placeholder="输入计算结果"></label>`).join('')}
+          </div>
+          <div style="font-size:0.84rem;font-weight:800;margin-top:4px;">${q.choice_label}</div>
+          <div class="choice-row" id="cpch-${qid}">
+            ${q.options.map(opt => `<button class="choice-btn" onclick="selectEqOpt('${qid}','${opt}',this)">${opt}</button>`).join('')}
+          </div>
+          <div class="input-row"><button class="btn btn-primary btn-xs" onclick="checkQ('${qid}')">✓ 提交证明与结论</button></div>
+        `;
+      }
+      return '';
+    }
+
+    const WIDE_TYPES = new Set(['order', 'sequence', 'custom_digits_order', 'classify', 'rounding_table', 'range_set', 'multi_number', 'choice_and_proof', 'place_analysis', 'equation_unknown']);
+
+    function renderPageContent(pObj) {
+      const idx = DATA.pages.findIndex(p => p.page === pObj.page);
+      const prev = idx > 0 ? DATA.pages[idx - 1] : null;
+      const next = idx < DATA.pages.length - 1 ? DATA.pages[idx + 1] : null;
+
+      const secHtml = pObj.sections.map(sec => `
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <span class="sec-badge">${sec.code}</span>
+              <h3>${sec.title}</h3>
+            </div>
+            <span class="skill-tag">${sec.skill}</span>
+          </div>
+          <div class="q-grid">
+            ${sec.questions.map(q => {
+              const isWide = WIDE_TYPES.has(q.type) || (q.prompt && (q.prompt.includes('<svg') || q.prompt.includes('<table') || q.prompt.length > 90));
+              const solved = solvedMap[q.id]?.ok;
+              return `<article class="q-card ${isWide ? 'wide' : ''} ${solved ? 'state-ok' : ''}" id="card-${q.id}">
+                <div class="q-top">
+                  <span class="q-num">${q.num}</span>
+                  ${q.badge ? `<span class="q-badge">${q.badge}</span>` : ''}
+                  <div class="q-prompt">${q.prompt}</div>
+                </div>
+                ${renderQuestionBody(q)}
+                <div class="q-feedback ${solved ? 'ok' : ''}" id="fb-${q.id}">${solved ? '✅ 已答对！答案：' + (q.display || q.answer || q.val_answer || '') : ''}</div>
+                <div class="teacher-sol ${solved ? 'revealed' : ''}" id="sol-${q.id}"><strong>📝 算式与解析：</strong>${q.solution}</div>
+              </article>`;
+            }).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      document.getElementById('view-page').innerHTML = `
+        <div class="page-header-bar">
+          <h2>📖 ${pObj.title}</h2>
+          <div style="display:flex;gap:7px;">
+            <button class="btn btn-xs btn-soft" onclick="openLab()">🧪 回到概念实验室</button>
+            <button class="btn btn-xs btn-primary" onclick="openShareModal()">🔗 分享本页</button>
+          </div>
+        </div>
+        ${secHtml}
+        <div class="page-footer-nav">
+          ${prev ? `<button class="btn btn-soft" onclick="openPage(${prev.page})">← 上一页（${prev.title.split('·')[0].trim()}）</button>` : `<button class="btn btn-soft" onclick="openLab()">← 概念实验室</button>`}
+          ${next ? `<button class="btn btn-primary" onclick="openPage(${next.page})">下一页（${next.title.split('·')[0].trim()}） →</button>` : `<button class="btn btn-primary" onclick="openReport()">查看学习报告 📊 →</button>`}
+        </div>
+      `;
+    }
+
+    const selectedChoices = {};
+    function pickChoice(qid, val, btn) {
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedChoices[qid] = val;
+      checkQ(qid);
+    }
+    function selectEqOpt(qid, val, btn) {
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedChoices[qid] = val;
+      playTone(540, 0.05);
+    }
+
+    function orderPick(qid, idx, label) {
+      document.getElementById(`oc-${qid}-${idx}`).classList.add('used');
+      orderState[qid].push({ idx, label });
+      playTone(540 + orderState[qid].length * 40, 0.05);
+      renderOrderSlots(qid);
+    }
+    function orderRemove(qid, pos) {
+      const item = orderState[qid].splice(pos, 1)[0];
+      document.getElementById(`oc-${qid}-${item.idx}`).classList.remove('used');
+      renderOrderSlots(qid);
+    }
+    function orderReset(qid) {
+      orderState[qid] = [];
+      document.querySelectorAll(`#ob-${qid} .order-chip`).forEach(b => b.classList.remove('used'));
+      renderOrderSlots(qid);
+    }
+    function renderOrderSlots(qid) {
+      const el = document.getElementById(`os-${qid}`);
+      if (!orderState[qid].length) {
+        el.innerHTML = '<span style="color:var(--muted);font-size:0.82rem;">按顺序点击上方卡片...</span>';
+        return;
+      }
+      el.innerHTML = orderState[qid].map((it, pos) =>
+        `<button class="order-chip order-placed" onclick="orderRemove('${qid}',${pos})">${pos+1}. ${it.label} ×</button>`
+      ).join('');
+    }
+
+    function classifySelectGroup(qid, gid) {
+      classifyState[qid].selectedGroup = gid;
+      const q = findQ(qid);
+      q.groups.forEach(g => {
+        document.getElementById(`cbox-${qid}-${g.id}`).classList.toggle('active-target', g.id === gid);
+      });
+    }
+    function classifyPlace(qid, item, btn) {
+      const st = classifyState[qid];
+      st.placed[item] = st.selectedGroup;
+      btn.classList.add('used');
+      playTone(st.selectedGroup === 'odd' ? 560 : 640, 0.05);
+      renderClassifyGroups(qid);
+    }
+    function classifyUnplace(qid, item) {
+      delete classifyState[qid].placed[item];
+      const btn = document.querySelector(`#cb-${qid} [data-item="${item}"]`);
+      if (btn) btn.classList.remove('used');
+      renderClassifyGroups(qid);
+    }
+    function classifyReset(qid) {
+      classifyState[qid].placed = {};
+      document.querySelectorAll(`#cb-${qid} .order-chip`).forEach(b => b.classList.remove('used'));
+      renderClassifyGroups(qid);
+    }
+    function renderClassifyGroups(qid) {
+      const q = findQ(qid);
+      q.groups.forEach(g => {
+        const wrap = document.getElementById(`citems-${qid}-${g.id}`);
+        const items = Object.entries(classifyState[qid].placed).filter(([, v]) => v === g.id).map(([k]) => k);
+        wrap.innerHTML = items.map(it => `<button class="order-chip order-placed" onclick="event.stopPropagation();classifyUnplace('${qid}','${it}')">${it} ×</button>`).join('');
+      });
+    }
+
+    function findQ(qid) {
+      for (const p of DATA.pages) {
+        for (const s of p.sections) {
+          for (const q of s.questions) if (q.id === qid) return q;
+        }
+      }
+      return null;
+    }
+
+    function setQResult(qid, ok, msg, warn = false) {
+      const card = document.getElementById('card-' + qid);
+      const fb = document.getElementById('fb-' + qid);
+      card.classList.remove('state-ok', 'state-err');
+      fb.classList.remove('ok', 'err', 'warn');
+      if (ok) {
+        card.classList.add('state-ok');
+        fb.classList.add('ok');
+        fb.textContent = '✅ ' + msg;
+        document.getElementById('sol-' + qid).classList.add('revealed');
+        solvedMap[qid] = { ok: true, attempts: (solvedMap[qid]?.attempts || 0) + 1 };
+        playSuccess();
+        saveProgress();
+      } else {
+        card.classList.add('state-err');
+        fb.classList.add(warn ? 'warn' : 'err');
+        fb.textContent = (warn ? '💡 ' : '❌ ') + msg;
+        solvedMap[qid] = { ok: solvedMap[qid]?.ok || false, attempts: (solvedMap[qid]?.attempts || 0) + 1 };
+        playError();
+        saveProgress();
+      }
+    }
+
+    function checkQ(qid) {
+      const q = findQ(qid);
+      if (!q) return;
+
+      if (q.type === 'text') {
+        const val = normText(document.getElementById('inp-' + qid).value);
+        if (!val) return setQResult(qid, false, '请先输入答案！', true);
+        const ok = q.answers.some(a => normText(a) === val);
+        return setQResult(qid, ok, ok ? `完全正确！（${q.display || q.answers[0]}）` : '再仔细检查字词或单位（例如 RM / 令吉）。');
+      }
+      if (q.type === 'number') {
+        const raw = normNum(document.getElementById('inp-' + qid).value).replace(/^RM/i, '');
+        if (!raw) return setQResult(qid, false, '请先输入数目！', true);
+        const ok = raw === normNum(q.answer);
+        return setQResult(qid, ok, ok ? `答对了！答案是 ${q.display || q.answer}` : '再算一次，注意进位、借位或数位！');
+      }
+      if (q.type === 'decimal') {
+        const raw = normNum(document.getElementById('inp-' + qid).value).replace(/%$/, '');
+        if (!raw || isNaN(Number(raw))) return setQResult(qid, false, '请输入有效的数字！', true);
+        const ok = Math.abs(Number(raw) - Number(q.answer)) < 1e-6;
+        return setQResult(qid, ok, ok ? `答对了！答案是 ${q.display || q.answer}` : '再检查小数点位置或四舍五入！');
+      }
+      if (q.type === 'range_number') {
+        const raw = Number(normNum(document.getElementById('inp-' + qid).value));
+        if (!raw) return setQResult(qid, false, '请输入估算数目！', true);
+        const ok = raw >= q.min_val && raw <= q.max_val;
+        return setQResult(qid, ok, ok ? `估算很合理！（参考答案：${q.display}）` : '提示：仔细对比未涂黑部分与涂黑部分（9 000 辆）的面积大小，再估算一次！');
+      }
+      if (q.type === 'choice') {
+        const val = selectedChoices[qid];
+        const ok = val === q.answer;
+        return setQResult(qid, ok, ok ? `正确！${q.answer}` : '不对哦，再想想看！');
+      }
+      if (q.type === 'divrem') {
+        const qv = normNum(document.getElementById(`inp-${qid}-q`).value);
+        const rv = normNum(document.getElementById(`inp-${qid}-r`).value || '0');
+        const ok = qv === q.q && rv === q.r;
+        return setQResult(qid, ok, ok ? `正确！${q.display}` : '商或余数不对，请再验算（商 × 除数 + 余数 = 被除数）。');
+      }
+      if (q.type === 'fraction') {
+        const wEl = document.getElementById(`inp-${qid}-w`);
+        const w = wEl ? parseInt(normNum(wEl.value) || '0', 10) : 0;
+        const n = parseInt(normNum(document.getElementById(`inp-${qid}-n`).value), 10);
+        const d = parseInt(normNum(document.getElementById(`inp-${qid}-d`).value), 10);
+        if (isNaN(n) || isNaN(d) || d <= 0) return setQResult(qid, false, '请填写完整的分子和分母！', true);
+        const userNum = w * d + n;
+        const targetNum = q.w * q.d + q.n;
+        if (userNum * q.d !== targetNum * d) return setQResult(qid, false, '分数数值不对哦，请检查通分、借位或约分！');
+        if (q.mode === 'improper') {
+          if (!(n === q.n && d === q.d)) return setQResult(qid, false, '数值相等，但请写成最简假分数（分子比分母大且已约简）！', true);
+          return setQResult(qid, true, `完全正确！答案是 ${q.display}`);
+        } else {
+          if (n >= d) return setQResult(qid, false, '数值相等，但请把假分数化为带分数！', true);
+          if (gcdInt(n, d) > 1) return setQResult(qid, false, '数值相等，但请把分数约简为最简分数！', true);
+          return setQResult(qid, true, `完全正确！答案是 ${q.display}`);
+        }
+      }
+      if (q.type === 'place_analysis') {
+        const vals = q.slots.map((_, i) => normNum(document.getElementById(`inp-${qid}-${i}`).value));
+        const ok = vals.every((v, i) => v === q.answers[i]);
+        return setQResult(qid, ok, ok ? `完全正确！${q.display}` : '检查每个数位上的数字（包括 0）！');
+      }
+      if (q.type === 'value_analysis') {
+        const vals = q.answers.map((_, i) => normNum(document.getElementById(`inp-${qid}-${i}`).value)).sort();
+        const exp = [...q.answers].sort();
+        const ok = vals.length === exp.length && vals.every((v, i) => v === exp[i]);
+        return setQResult(qid, ok, ok ? `完全正确！${q.display}` : '检查每个非零数字的数值（万位、千位、百位、十位、个位）！');
+      }
+      if (q.type === 'order') {
+        const placed = orderState[qid].map(x => x.label);
+        if (placed.length < q.answer.length) return setQResult(qid, false, '请把全部卡片都排入顺序框！', true);
+        const ok = placed.every((v, i) => v === q.answer[i]);
+        return setQResult(qid, ok, ok ? '排列完全正确！' : '顺序有误，点击上方已排卡片可撤销重排。');
+      }
+      if (q.type === 'sequence') {
+        const blanks = q.nodes.filter(n => n.blank);
+        const ok = blanks.every((b, i) => normNum(document.getElementById(`inp-${qid}-${i}`).value) === b.answer);
+        return setQResult(qid, ok, ok ? '数列规律找得很准！全部答对！' : '再算一算相邻两个数相差多少？');
+      }
+      if (q.type === 'custom_digits_order') {
+        const vals = [0,1,2,3].map(i => normNum(document.getElementById(`inp-${qid}-${i}`).value));
+        if (vals.some(v => v.length !== 5 || v[0] === '0')) return setQResult(qid, false, '每个都必须是 0 不在首位的五位数！', true);
+        const sortedDigits = [...q.digits].sort().join('');
+        if (vals.some(v => v.split('').sort().join('') !== sortedDigits)) return setQResult(qid, false, `每个数必须刚好用完数字 ${q.digits.join('、')} 各一次！`, true);
+        const nums = vals.map(Number);
+        if (new Set(nums).size < 4) return setQResult(qid, false, '四个五位数不能重复哦！', true);
+        const asc = nums[0] < nums[1] && nums[1] < nums[2] && nums[2] < nums[3];
+        return setQResult(qid, asc, asc ? '太棒了！四个不同的五位数且按顺序排列正确！' : '四个五位数合法，但没有按从小到大（顺序）排列！');
+      }
+      if (q.type === 'classify') {
+        const placed = classifyState[qid].placed;
+        if (Object.keys(placed).length < q.items.length) return setQResult(qid, false, `还有 ${q.items.length - Object.keys(placed).length} 个数字未分类！`, true);
+        const ok = q.groups.every(g => g.answers.every(a => placed[a] === g.id));
+        return setQResult(qid, ok, ok ? '全部归类正确！' : '有几个数字放错圆圈啦（看个位数：1,3,5,7,9 是奇数；0,2,4,6,8 是偶数）！');
+      }
+      if (q.type === 'rounding_table') {
+        let allOk = true;
+        q.rows.forEach((r, ri) => r.answers.forEach((ans, ci) => {
+          const inp = document.getElementById(`inp-${qid}-${ri}-${ci}`);
+          const ok = normNum(inp.value) === ans;
+          inp.classList.remove('cell-ok', 'cell-err');
+          inp.classList.add(ok ? 'cell-ok' : 'cell-err');
+          if (!ok) allOk = false;
+        }));
+        return setQResult(qid, allOk, allOk ? '12 格近似值全部正确！' : '标红的格子有误，请再检查四舍五入！');
+      }
+      if (q.type === 'range_set') {
+        const vals = Array.from({length: q.count}, (_, i) => Number(normNum(document.getElementById(`inp-${qid}-${i}`).value)));
+        if (vals.some(v => isNaN(v) || v === 0)) return setQResult(qid, false, `请填满全部 ${q.count} 个数目！`, true);
+        if (new Set(vals).size < q.count) return setQResult(qid, false, '请写出 5 个不同的数目（不能重复）！', true);
+        const ok = vals.every(v => v >= q.min_val && v <= q.max_val);
+        return setQResult(qid, ok, ok ? '全部 5 个数目都符合要求！' : '有数目超出近似值范围了，想想最小和最大各是多少？');
+      }
+      if (q.type === 'equation_unknown') {
+        const eqPicked = selectedChoices[qid];
+        const vRaw = normNum(document.getElementById(`inp-${qid}-val`).value);
+        if (!eqPicked) return setQResult(qid, false, '请先点选①正确的算式！', true);
+        const ok = eqPicked === q.eq_answer && vRaw === q.val_answer;
+        return setQResult(qid, ok, ok ? `算式与未知数都正确！（${q.eq_answer}，答案 ${q.val_answer}）` : (eqPicked !== q.eq_answer ? '①算式选错了，再读一次题目顺序！' : '①算式对了，但②未知数算错了！'));
+      }
+      if (q.type === 'multi_number') {
+        const ok = q.fields.every((f, i) => normNum(document.getElementById(`inp-${qid}-${i}`).value) === normNum(f.answer));
+        return setQResult(qid, ok, ok ? '三项计算全部正确！' : '再核对一下每一项的计算步骤！');
+      }
+      if (q.type === 'choice_and_proof') {
+        const fieldsOk = q.fields.every((f, i) => Math.abs(Number(normNum(document.getElementById(`inp-${qid}-${i}`).value)) - Number(f.answer)) < 1e-6);
+        const chOk = selectedChoices[qid] === q.choice_answer;
+        const ok = fieldsOk && chOk;
+        return setQResult(qid, ok, ok ? `证明数据与结论完全正确！（${q.choice_answer}）` : (!fieldsOk ? '证明步骤的数值有误，再算一次！' : '数值算对了，但最后结论选错啦！'));
+      }
+    }
+
+    
+    let teacherMode = true;
+    function toggleTeacher(force) {
+      teacherMode = typeof force === 'boolean' ? force : !teacherMode;
+      document.body.classList.toggle('teacher-mode', teacherMode);
+      const btn = document.getElementById('btn-teacher');
+      if (btn) btn.textContent = teacherMode ? '👨‍🏫 答案解析：开' : '🙈 答案解析：关（投影提问）';
+      playTone(teacherMode ? 620 : 420, 0.07);
+    }
+
+    function fillCurrentPageAnswers() {
+      const pObj = DATA.pages.find(p => p.page === currentPageNum);
+      if (!pObj) return;
+      pObj.sections.forEach(s => s.questions.forEach(q => {
+        const qid = q.id;
+        if (q.type === 'text') document.getElementById('inp-' + qid).value = q.display || q.answers[0];
+        else if (q.type === 'number' || q.type === 'decimal') document.getElementById('inp-' + qid).value = q.answer;
+        else if (q.type === 'range_number') document.getElementById('inp-' + qid).value = q.exact;
+        else if (q.type === 'divrem') {
+          document.getElementById(`inp-${qid}-q`).value = q.q;
+          document.getElementById(`inp-${qid}-r`).value = q.r;
+        }
+        else if (q.type === 'fraction') {
+          const wEl = document.getElementById(`inp-${qid}-w`);
+          if (wEl) wEl.value = q.w || '';
+          document.getElementById(`inp-${qid}-n`).value = q.n;
+          document.getElementById(`inp-${qid}-d`).value = q.d;
+        }
+        else if (q.type === 'place_analysis' || q.type === 'value_analysis') {
+          q.answers.forEach((a, i) => document.getElementById(`inp-${qid}-${i}`).value = a);
+        }
+        else if (q.type === 'sequence') {
+          q.nodes.filter(n => n.blank).forEach((b, i) => document.getElementById(`inp-${qid}-${i}`).value = b.answer);
+        }
+        else if (q.type === 'rounding_table') {
+          q.rows.forEach((r, ri) => r.answers.forEach((a, ci) => document.getElementById(`inp-${qid}-${ri}-${ci}`).value = a));
+        }
+        else if (q.type === 'range_set' || q.type === 'custom_digits_order') {
+          q.sample.forEach((v, i) => document.getElementById(`inp-${qid}-${i}`).value = v);
+        }
+        else if (q.type === 'multi_number') {
+          q.fields.forEach((f, i) => document.getElementById(`inp-${qid}-${i}`).value = f.answer);
+        }
+        else if (q.type === 'equation_unknown') {
+          selectedChoices[qid] = q.eq_answer;
+          document.querySelectorAll(`#eqch-${qid} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.eq_answer));
+          document.getElementById(`inp-${qid}-val`).value = q.val_answer;
+        }
+        else if (q.type === 'choice_and_proof') {
+          q.fields.forEach((f, i) => document.getElementById(`inp-${qid}-${i}`).value = f.answer);
+          selectedChoices[qid] = q.choice_answer;
+          document.querySelectorAll(`#cpch-${qid} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.choice_answer));
+        }
+        else if (q.type === 'choice') {
+          selectedChoices[qid] = q.answer;
+          document.querySelectorAll(`#ch-${qid} .choice-btn`).forEach(b => b.classList.toggle('selected', b.textContent === q.answer));
+        }
+        else if (q.type === 'order') {
+          orderState[qid] = q.answer.map((lbl, idx) => ({ idx, label: lbl }));
+          renderOrderSlots(qid);
+        }
+        else if (q.type === 'classify') {
+          classifyState[qid].placed = {};
+          q.groups.forEach(g => g.answers.forEach(a => classifyState[qid].placed[a] = g.id));
+          document.querySelectorAll(`#cb-${qid} .order-chip`).forEach(b => b.classList.add('used'));
+          renderClassifyGroups(qid);
+        }
+        document.getElementById('fb-' + qid).textContent = '👨‍🏫 教师参考答案已显示';
+      }));
+      playTone(660, 0.08);
+    }
+
+    function resetCurrentPage() {
+      const pObj = DATA.pages.find(p => p.page === currentPageNum);
+      if (!pObj) return;
+      pObj.sections.forEach(s => s.questions.forEach(q => delete solvedMap[q.id]));
+      saveProgress();
+      renderPageContent(pObj);
+    }
+
+    function openShareModal() {
+      const hash = currentView === 'lab' ? '#lab' : (currentView === 'report' ? '#report' : `#page=${currentPageNum}`);
+      const teacherUrl = location.href.split('#')[0] + hash;
+      let studentUrl = teacherUrl;
+      try {
+        studentUrl = new URL(DATA.meta.student_rel_path, location.href).href.split('#')[0] + hash;
+      } catch (e) {}
+      document.getElementById('share-student-url').value = studentUrl;
+      document.getElementById('share-teacher-url').value = teacherUrl;
+      document.getElementById('share-modal').classList.add('open');
+    }
+    
+
+    function renderReport() {
+      const all = getAllQuestions();
+      const done = all.filter(q => solvedMap[q.id]?.ok).length;
+      const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+      const bySkill = {};
+      all.forEach(q => {
+        if (!bySkill[q.skill]) bySkill[q.skill] = { total: 0, ok: 0 };
+        bySkill[q.skill].total++;
+        if (solvedMap[q.id]?.ok) bySkill[q.skill].ok++;
+      });
+      const bars = Object.entries(bySkill).map(([sk, st]) => {
+        const p = Math.round((st.ok / st.total) * 100);
+        return `<div class="skill-bar-row">
+          <span style="min-width:155px;">${sk}</span>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${p}%"></div></div>
+          <span style="min-width:72px;text-align:right;">${st.ok}/${st.total} (${p}%)</span>
+        </div>`;
+      }).join('');
+      document.getElementById('view-report').innerHTML = `
+        <div class="sec-block">
+          <div class="sec-head">
+            <div class="sec-title-wrap"><span class="sec-badge">📊</span><h3>${DATA.meta.title_zh} · 掌握度报告</h3></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-xs btn-primary" onclick="copyReportSummary(this)">📋 复制成绩摘要（发给老师/家长）</button>
+              <button class="btn btn-xs btn-soft" onclick="if(confirm('确定重置本单元全部进度吗？')){solvedMap={};saveProgress();renderReport();}">↺ 重置全部进度</button>
+            </div>
+          </div>
+          <div class="report-grid">
+            <div class="kpi-card"><div class="kpi-val">${done} / ${all.length}</div><div class="kpi-lbl">已掌握题目</div></div>
+            <div class="kpi-card"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">单元总完成度</div></div>
+            <div class="kpi-card"><div class="kpi-val">${DATA.pages.length} 页</div><div class="kpi-lbl">完整覆盖练习页数</div></div>
+          </div>
+          <h4 style="margin-bottom:10px;font-weight:900;">各知识点掌握进度</h4>
+          ${bars}
+        </div>
+      `;
+    }
+
+    function copyReportSummary(btn) {
+      const all = getAllQuestions();
+      const done = all.filter(q => solvedMap[q.id]?.ok).length;
+      const pct = Math.round((done / all.length) * 100);
+      const txt = `【CWTC 互动练习学习报告】\n科目：${DATA.meta.grade_zh}${DATA.meta.subject_zh} ${DATA.meta.title_zh}\n已完成：${done} / ${all.length} 题（${pct}%）\n继续加油！`;
+      navigator.clipboard?.writeText(txt);
+      btn.textContent = '✓ 已复制！';
+      setTimeout(() => btn.textContent = '📋 复制成绩摘要（发给老师/家长）', 1800);
+    }
+
+    function closeShareModal() { document.getElementById('share-modal').classList.remove('open'); }
+    function copyShareUrl(id, btn) {
+      const el = document.getElementById(id);
+      el.select();
+      navigator.clipboard?.writeText(el.value);
+      const old = btn.textContent;
+      btn.textContent = '✓ 已复制链接！';
+      setTimeout(() => btn.textContent = old, 1600);
+    }
+
+    let wbOn = false, wbColor = '#ef4444', wbDrawing = false;
+    const wbCanvas = document.getElementById('wb-canvas');
+    const wbCtx = wbCanvas.getContext('2d');
+    function resizeWb() { wbCanvas.width = window.innerWidth; wbCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeWb); resizeWb();
+    function toggleWhiteboard() {
+      wbOn = !wbOn;
+      document.body.classList.toggle('wb-on', wbOn);
+      document.getElementById('btn-wb').classList.toggle('active', wbOn);
+    }
+    function setWbColor(c, dot) {
+      wbColor = c;
+      document.querySelectorAll('.wb-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    }
+    function clearWb() { wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height); }
+    function wbPos(e) { const t = e.touches ? e.touches[0] : e; return { x: t.clientX, y: t.clientY }; }
+    ['mousedown','touchstart'].forEach(ev => wbCanvas.addEventListener(ev, e => {
+      if (!wbOn) return; wbDrawing = true; const p = wbPos(e);
+      wbCtx.beginPath(); wbCtx.moveTo(p.x, p.y); e.preventDefault();
+    }, { passive: false }));
+    ['mousemove','touchmove'].forEach(ev => wbCanvas.addEventListener(ev, e => {
+      if (!wbDrawing) return; const p = wbPos(e);
+      wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = 3.2; wbCtx.lineCap = 'round';
+      wbCtx.lineTo(p.x, p.y); wbCtx.stroke(); e.preventDefault();
+    }, { passive: false }));
+    ['mouseup','touchend','mouseleave'].forEach(ev => wbCanvas.addEventListener(ev, () => wbDrawing = false));
+
+    
+let asOp = '+';
+function setAsOp(op, btn) {
+  asOp = op;
+  document.querySelectorAll('#as-op-row button').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  playTone(560, 0.06);
+  updateAsLab();
+}
+function setAsPreset(a, b, op) {
+  document.getElementById('as-a').value = a;
+  document.getElementById('as-b').value = b;
+  asOp = op;
+  const btns = document.querySelectorAll('#as-op-row button');
+  btns[0].classList.toggle('selected', op === '+');
+  btns[1].classList.toggle('selected', op === '-');
+  playTone(600, 0.06);
+  updateAsLab();
+}
+function updateAsLab() {
+  let a = Math.max(0, Math.min(999, parseInt(document.getElementById('as-a').value || '0', 10)));
+  let b = Math.max(0, Math.min(999, parseInt(document.getElementById('as-b').value || '0', 10)));
+  if (asOp === '-' && a < b) { [a, b] = [b, a]; }
+  const ans = asOp === '+' ? a + b : a - b;
+  const aH = Math.floor(a/100), aT = Math.floor((a%100)/10), aO = a%10;
+  const bH = Math.floor(b/100), bT = Math.floor((b%100)/10), bO = b%10;
+  const steps = [];
+  let topHint = '';
+  if (asOp === '+') {
+    const oSum = aO + bO, c1 = Math.floor(oSum / 10), oDig = oSum % 10;
+    const tSum = aT + bT + c1, c2 = Math.floor(tSum / 10), tDig = tSum % 10;
+    const hSum = aH + bH + c2;
+    steps.push(`个位：${aO} + ${bO} = ${oSum}${c1 ? ` → 写 ${oDig}，进 ${c1} 到十位` : ''}`);
+    steps.push(`十位：${aT} + ${bT}${c1 ? ' + 进位1' : ''} = ${tSum}${c2 ? ` → 写 ${tDig}，进 ${c2} 到百位` : ''}`);
+    steps.push(`百位：${aH} + ${bH}${c2 ? ' + 进位1' : ''} = ${hSum}`);
+    topHint = `<span style="color:#dc2626;font-size:0.85rem;">${c2 ? '进1 ' : '&nbsp;&nbsp;'}${c1 ? '进1' : '&nbsp;&nbsp;'}</span>`;
+  } else {
+    let o = aO, t = aT, h = aH;
+    let b1 = 0, b2 = 0;
+    if (o < bO) { b1 = 1; o += 10; t -= 1; }
+    steps.push(`个位：${b1 ? `不够减，向十位借 1 → ${o} − ${bO} = ${o - bO}` : `${o} − ${bO} = ${o - bO}`}`);
+    if (t < bT) { b2 = 1; t += 10; h -= 1; }
+    steps.push(`十位：${b2 ? `不够减，向百位借 1 → ${t} − ${bT} = ${t - bT}` : `${t} − ${bT} = ${t - bT}`}`);
+    steps.push(`百位：${h} − ${bH} = ${h - bH}`);
+    topHint = `<span style="color:#dc2626;font-size:0.85rem;">${b2 ? '借1 ' : ''}${b1 ? '借1' : ''}</span>`;
+  }
+  document.getElementById('as-stage').innerHTML = `
+    <div style="background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;font-family:monospace;font-size:1.55rem;font-weight:900;text-align:right;line-height:1.45;">
+      <div style="min-height:20px;text-align:center;">${topHint}</div>
+      <div>${String(a).padStart(4, ' ').replace(/ /g, '&nbsp;')}</div>
+      <div style="border-bottom:3px solid var(--ink);padding-bottom:4px;">${asOp}${String(b).padStart(3, ' ').replace(/ /g, '&nbsp;')}</div>
+      <div style="color:var(--accent-dark);padding-top:4px;">${ans}</div>
+    </div>
+    <div class="eq-demo-stage">
+      <div class="demo-title">${a} ${asOp} ${b} = ${ans}</div>
+      <ol class="demo-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    </div>
+  `;
+}
+function initConceptLab() { updateAsLab(); }
+
+
+    function bootFromHash() {
+      const h = location.hash || '';
+      const pm = h.match(/page=(\d+)/);
+      if (pm) openPage(Number(pm[1]));
+      else if (h.includes('report')) openReport();
+      else openLab();
+    }
+
+    initConceptLab();
+    updateHeaderStats();
+    bootFromHash();
+  </script>
+</body>
+</html>

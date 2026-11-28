@@ -1,26 +1,34 @@
-# CWTC 小学互动练习中心 · Primary Interactive Teacher Hub
+# CWTC 小学互动练习中心 · Primary Interactive Learning Platform (S2–S6)
 
-A static, zero-backend, offline-ready interactive teaching & practice platform for **CW Tuition Centre (SJKC Standard 1–6)**.
+A static, zero-backend, offline-ready interactive teaching & practice platform for **CW Tuition Centre (SJKC Standard 2–6)** — with **strictly separated Student Edition & Teacher Edition** HTML builds.
 
-## What's Live in Phase 1 (Pilot Workbook + Teacher Hub)
+## Dual-Edition Architecture (Zero Answer Leaks for Students)
 
-1. **Teacher Sharing Hub (`index.html`)**
-   - Unified portal indexing **581 core S1–S6 V1–V4 & Sejarah materials** from `Teaching materials (Primary)` with Grade / Subject / Volume filters and direct Drive links.
-   - Instant **Student Practice** & **Teacher Mode** launch buttons, **Module/Page Quick-Jumps**, and **One-Click Share Links** (for WhatsApp / Google Classroom / Zoom).
-   - Works identically both hosted online (**GitHub Pages**) and offline from a synced **Google Drive Desktop** folder (`H:\My Drive\...`).
+1. **🎓 Student Practice Hall (`student.html`) & Student Editions (`lessons/s2/`, `lessons/s4/`, ...)**
+   - Uses a stripped student-only catalog (`assets/student-catalog.js`).
+   - **Zero** Teacher Mode button, **zero** "Fill Answers" button, **zero** `#teacher=1` unlock, **zero** links to the Teacher Hub or Google Drive PPTX files.
+   - Worked explanations unlock per question only after the student answers correctly. Includes a built-in scratchpad (`📝 草稿纸`), sound FX, and shareable mastery report.
 
-2. **Complete Pilot Workbook: S4 Mathematics Volume 1 (`S4 MM V1`)**
-   - **[Topic 1: 整数与运算](lessons/s4/s4-mm-v1-t1-whole-numbers.html)** — 3 interactive Concept Labs (Place-Value Builder, Rounding Mountain, Equation Balance) + **all 19 workbook pages (Sections A–O + 试卷二 Q1–Q7, 129 interactive questions)** verified 100% against the official marking scheme.
-   - **[Topic 2: 分数、小数与百分比](lessons/s4/s4-mm-v1-t2-fractions-decimals.html)** — 3 interactive Concept Labs (Fraction Pie Visualizer, 10×10 F-D-P Grid, Common Denominator Lab) + **all 14 workbook pages (Sections A–M + 试卷二 Q1–Q6, 113 interactive questions)** verified 100% against the official marking scheme.
-   - **Integrated Existing Benchmarks**: `S4 BC Topic 1 p.5` and `S2 MM C7 Space Geometry`.
+2. **👨‍🏫 Teacher Hub (`index.html`) & Teacher Editions (`lessons/teacher/s2/`, `lessons/teacher/s4/`, ...)**
+   - Indexes **S2–S6 core V1–V4 & Sejarah materials** from Google Drive with Grade / Subject / Volume filters and search.
+   - Full Teacher Edition controls: toggle answers on/off for classroom projection, one-click **Fill Page Answers**, **Classroom Whiteboard**, direct Drive PPTX link, and a **Share This Page** modal that automatically generates the **clean Student Edition deep-link** (`#page=N`) for WhatsApp / Google Classroom.
 
-## Teacher Superpowers Built Into Every Workbook
-- **👨‍🏫 Teacher Mode (`#teacher=1`)**: Shows full worked solutions for every question, one-click **Fill Page Answers**, and links directly to the source PPTX.
-- **🖍️ Live Classroom Whiteboard**: Annotate directly on top of any question during live lessons or Zoom screen-sharing.
-- **🔗 Deep-Link Sharing (`#page=N`)**: Share a link to a specific workbook page (e.g. `#page=7` for students, `#page=7&teacher=1` for teachers).
-- **📊 Mastery Report**: Skill-by-skill progress bars + one-click summary copy for parents/teachers.
+## Live Interactive Workbooks
 
-## Scaling Pipeline (`scripts/`)
-- `scripts/data_s4_mm_v1_t1.py` & `scripts/data_s4_mm_v1_t2.py`: Structured, programmatically verified question datasets.
-- `scripts/workbook_engine.py`: Compiles any dataset into a 100% self-contained standalone HTML workbook.
-- `scripts/generate_catalog.py`: Rebuilds `assets/curriculum-data.js` from the Google Drive inventory.
+- **S2 Mathematics Volume 1 (`S2 MM V1` — Complete 5-Unit Workbook)**:
+  - Topic 1: `1000 以内的整数` (14 pages)
+  - Topic 2.1: `1000 以内的加法` (13 pages)
+  - Topic 2.2: `1000 以内的减法` (13 pages)
+  - Topic 2.3: `乘法` (10 pages)
+  - Topic 2.4: `除法` (10 pages)
+  - Plus integrated `S2 MM C7 空间互动探索乐园` (3D/2D Geometry Lab)
+- **S4 Mathematics Volume 1 (`S4 MM V1` — Complete 2-Unit Workbook)**:
+  - Topic 1: `整数与运算` (19 pages, 129 questions)
+  - Topic 2: `分数、小数与百分比` (14 pages, 113 questions)
+  - Plus integrated `S4 BC Topic 1 p.5` (split into Student & Teacher Editions)
+
+## Build, Audit & Deploy Pipeline (`scripts/`)
+- `python3 scripts/build_all.py` — Verify math assertions and compile all Student + Teacher HTML editions.
+- `python3 scripts/generate_catalog.py` — Rebuild `assets/curriculum-data.js` and `assets/student-catalog.js`.
+- `node scripts/audit_all.js` — Strict JS syntax, unique ID, link integrity, and Student Edition security audit.
+- `python3 scripts/sync_drive.py` — Mirror all offline-ready HTML files to Google Drive.

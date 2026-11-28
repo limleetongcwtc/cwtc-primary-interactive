@@ -369,10 +369,18 @@ function initConceptLab() { updateFracLab(); updateFdpLab(40); showFracDemo(0); 
 """
 
 
+from s2_labs import S2_LABS
+
+LAB_REGISTRY = {
+    "whole_numbers": (LAB_HTML_WHOLE_NUMBERS, LAB_JS_WHOLE_NUMBERS),
+    "fractions_decimals": (LAB_HTML_FRACTIONS, LAB_JS_FRACTIONS),
+    **S2_LABS,
+}
+
+
 def build_workbook_html(meta, pages, output_path, edition="student", student_rel_from_teacher=None):
     is_teacher = (edition == "teacher")
-    lab_html = LAB_HTML_WHOLE_NUMBERS if meta["lab_type"] == "whole_numbers" else LAB_HTML_FRACTIONS
-    lab_js = LAB_JS_WHOLE_NUMBERS if meta["lab_type"] == "whole_numbers" else LAB_JS_FRACTIONS
+    lab_html, lab_js = LAB_REGISTRY.get(meta["lab_type"], (LAB_HTML_WHOLE_NUMBERS, LAB_JS_WHOLE_NUMBERS))
 
     # Clean meta for student edition (don't even embed drive_source_url or hub_path in student payload)
     clean_meta = dict(meta)
