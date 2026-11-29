@@ -169,9 +169,9 @@ Every Survey feature from `explorer_survey_1`, `explorer_survey_2`, and `spec_mi
 
 | # | Name | Scope | Dependencies | Status | Sub-Orchestrator Conv ID |
 |---|---|---|---|---|---|
-| **M1** | `M1_platform_v2` | Engine v2 bug fixes + 7 new question types + `stimulus`, SVG v2 helpers, S2 Concept Labs (MM V2–V4 + SC/BC/BM/ENG), modular `registry_*.py` build/catalog, portal Subject/Volume filters, `extract_source.py`, `.gitignore` + `audit_all.js` + `sync_drive.py` updates | none | `IN_PROGRESS` | `cfff2da45a67f620a3b3692d830eab04` |
-| **E2E** | `E2E_testing_track` | Opaque-box requirement-driven E2E test infrastructure & Tiers 1–4 test cases in `tests/e2e/`; publishes `TEST_INFRA.md` & `TEST_READY.md` | none (parallel with M1; tests run against live outputs in M7) | `IN_PROGRESS` | `27819c29307a62a08f4fd9b0e3116caf` |
-| **M2** | `M2_s2_mm_v2_v4` | Complete S2 Mathematics V2–V4 (8 core units: V2 T2 Assmt/T3/T4, V3 T5/T6, V4 T7/T8/Assmt; ~142 pages, verified answers) | M1 | `PLANNED` | — |
+| **M1** | `M1_platform_v2` | Engine v2 bug fixes + 7 new question types + `stimulus`, SVG v2 helpers, S2 Concept Labs (MM V2–V4 + SC/BC/BM/ENG), modular `registry_*.py` build/catalog, portal Subject/Volume filters, `extract_source.py`, `.gitignore` + `audit_all.js` + `sync_drive.py` updates | none | `DONE` (commit `bee3249`, Drive synced, audited `CLEAN`) | `worker_m1_final` + `auditor_m1` |
+| **E2E** | `E2E_testing_track` | Opaque-box requirement-driven E2E test infrastructure & Tiers 1–4 test cases in `tests/e2e/`; publishes `TEST_INFRA.md` & `TEST_READY.md` | none (parallel with M1; tests run against live outputs in M7) | `DONE` (`TEST_READY.md` published; 83/97 green at M1; audited `CLEAN`) | `auditor_m1` |
+| **M2** | `M2_s2_mm_v2_v4` | Complete S2 Mathematics V2–V4 (8 core units: V2 T2 Assmt/T3/T4, V3 T5/T6, V4 T7/T8/Assmt; ~142 pages, verified answers) | M1 | `IN_PROGRESS` | `worker_m2_v2`, `worker_m2_v3`, `worker_m2_v4` |
 | **M3** | `M3_s2_sc_v1_v4` | Complete S2 Science V1–V4 (13 core units: V1 T1–T3+Midterm, V2 T4–T5+Assmt, V3 T6–T8, V4 T9–T10+Assmt; subject ID `"SC"`) | M1 | `PLANNED` | — |
 | **M4** | `M4_s2_bc_v1_v4` | Complete S2 Chinese V1–V4 (20 core units: V1 T1–T4, V2 U5–U9, V3 U10–U16, V4 U17–U20) | M1 | `PLANNED` | — |
 | **M5** | `M5_s2_bm_v1_v4` | Complete S2 Bahasa Melayu V1–V4 (4 core bundles split into clean unit workbooks, extracted from `.ppt`/`.pptx` w/ `Jawapan`) | M1 | `PLANNED` | — |

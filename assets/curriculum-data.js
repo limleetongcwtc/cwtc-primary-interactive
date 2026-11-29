@@ -225,6 +225,270 @@ window.CWTC_CATALOG = {
       "featured": true
     },
     {
+      "id": "s2-mm-v2-t2-assessment",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "MM",
+      "title": "V2 评估：单元 1 & 单元 2 综合复习",
+      "subtitle": "CW Tuition Centre · S2 MM V2 评估完整互动练习册（第 1–16 页 · 复习 1 整数 + 复习 2 基本运算）",
+      "pages": 16,
+      "questions": 159,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v2-t2-assessment.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v2-t2-assessment-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1-naXG2V1jYXp7foQIACsaH5WIcNfGEpQ/view",
+      "quickJumps": [
+        {
+          "label": "🧪 乘除实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "Set 1 复习 1 (p.1–8)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "Set 2 复习 2 (p.9–16)",
+          "hash": "#page=9"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v2-t3",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "MM",
+      "title": "单元 3：分数与小数",
+      "subtitle": "CW Tuition Centre · S2 MM V2 完整互动练习册（第 1–16 页 · 含分数与小数概念实验室）",
+      "pages": 16,
+      "questions": 138,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v2-t3-fractions-decimals.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v2-t3-fractions-decimals-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1kFzB-qCknZiwu4ourppQBRAY8yBjA77c/view",
+      "quickJumps": [
+        {
+          "label": "🧪 分数小数实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "M1 测验 6 分数 (p.1–5)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "M2 第 6 课强化 (p.6–9)",
+          "hash": "#page=6"
+        },
+        {
+          "label": "M3 测验 7 小数 (p.10–13)",
+          "hash": "#page=10"
+        },
+        {
+          "label": "M4 第 7 课强化 (p.14–16)",
+          "hash": "#page=14"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v2-t4",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "MM",
+      "title": "单元 4：钱币",
+      "subtitle": "CW Tuition Centre · S2 MM V2 完整互动练习册（第 1–16 页 · 含马来西亚币值概念实验室）",
+      "pages": 16,
+      "questions": 91,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v2-t4-money.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v2-t4-money-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/184LlfysxfJWWly7_UA-zxrcllPvE8C1D/view",
+      "quickJumps": [
+        {
+          "label": "🧪 钱币实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "M1 测验 8 (p.1–6)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "M2 第 8 课强化 (p.7–10)",
+          "hash": "#page=7"
+        },
+        {
+          "label": "M3 练习四至七 (p.11–16)",
+          "hash": "#page=11"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v3-t5",
+      "grade": "S2",
+      "volume": "V3",
+      "subject": "MM",
+      "title": "单元 5：时间与时刻",
+      "subtitle": "CW Tuition Centre · S2 MM V3 完整互动练习册（第 1–8 页 · 含互动时钟与时间换算概念实验室）",
+      "pages": 8,
+      "questions": 61,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v3-t5-time.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v3-t5-time-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1PiIVBl4ao88zF6CH9h1HuAf-vaNByIW8/view",
+      "quickJumps": [
+        {
+          "label": "🧪 互动时钟实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "M1 测验 9 (p.1–5)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "M2 第 9 课强化 (p.6–8)",
+          "hash": "#page=6"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v3-t6",
+      "grade": "S2",
+      "volume": "V3",
+      "subject": "MM",
+      "title": "单元 6：度量衡（长度 · 质量 · 液体的体积）",
+      "subtitle": "CW Tuition Centre · S2 MM V3 完整互动练习册（第 1–21 页 · 含直尺、台秤与量筒概念实验室）",
+      "pages": 21,
+      "questions": 166,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v3-t6-measurement.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v3-t6-measurement-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1Wf0Zte4kBQZkR6WTuoOD0QfLPbgdQpek/view",
+      "quickJumps": [
+        {
+          "label": "🧪 度量衡实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "6.1 长度 (p.1–7)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "6.2 质量 (p.8–14)",
+          "hash": "#page=8"
+        },
+        {
+          "label": "6.3 液体的体积 (p.15–21)",
+          "hash": "#page=15"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v4-t7",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "MM",
+      "title": "单元 7：空间",
+      "subtitle": "CW Tuition Centre · S2 MM V4 完整互动练习册（第 1–14 页 · 含立体与展开图概念实验室）",
+      "pages": 14,
+      "questions": 71,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v4-t7-space.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v4-t7-space-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1xAePIq_k9RMGx4SdV2r8vWdjXC7BaRsx/view",
+      "quickJumps": [
+        {
+          "label": "🧪 立体与展开图实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "M1 概念与基础 (p.1–5)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "M2 练习一至五 (p.6–11)",
+          "hash": "#page=6"
+        },
+        {
+          "label": "M3 单元巩固 (p.12–14)",
+          "hash": "#page=12"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v4-t8",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "MM",
+      "title": "单元 8：数据处理",
+      "subtitle": "CW Tuition Centre · S2 MM V4 完整互动练习册（第 1–17 页 · 含统计图表概念实验室）",
+      "pages": 17,
+      "questions": 60,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v4-t8-data.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v4-t8-data-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1tWitF-6E4kYy-MDpx5oy6UOq8ynihjzR/view",
+      "quickJumps": [
+        {
+          "label": "🧪 统计图表实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "M1 概念与基础 (p.1–7)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "M2 练习一至三 (p.8–14)",
+          "hash": "#page=8"
+        },
+        {
+          "label": "M3 单元巩固 (p.15–17)",
+          "hash": "#page=15"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "s2-mm-v4-assessment",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "MM",
+      "title": "V4 综合评审与年终评审",
+      "subtitle": "CW Tuition Centre · S2 MM V4 完整互动评审册（第 1–32 页 · 评审 3、评审 4、评审 5、年终评审）",
+      "pages": 32,
+      "questions": 221,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-mm-v4-assessment.html",
+      "teacherHref": "lessons/teacher/s2/s2-mm-v4-assessment-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1YAm5cgXzxd3YWXUU-emIOcvbAVOK9uQC/view",
+      "quickJumps": [
+        {
+          "label": "🧪 数据图表实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "评审 3 (p.1–7)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "评审 4 (p.8–17)",
+          "hash": "#page=8"
+        },
+        {
+          "label": "评审 5 (p.18–25)",
+          "hash": "#page=18"
+        },
+        {
+          "label": "年终评审 (p.26–32)",
+          "hash": "#page=26"
+        }
+      ],
+      "featured": true
+    },
+    {
       "id": "s2-mm-c7-space",
       "grade": "S2",
       "volume": "V4",
