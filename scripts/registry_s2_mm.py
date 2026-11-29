@@ -1,0 +1,83 @@
+# -*- coding: utf-8 -*-
+"""Workbook registry for Standard 2 Mathematics (S2 MM) interactive workbooks."""
+
+WORKBOOKS = [
+    {
+        "module": "data_s2_mm_v1_t1",
+        "meta_attr": "META",
+        "pages_attr": "PAGES",
+        "verify_attr": "verify",
+        "grade_dir": "s2",
+        "subject": "MM",
+        "slug": "s2-mm-v1-t1-whole-numbers-1000",
+        "featured": True,
+        "quick_jumps": [
+            {"label": "🧪 积木/算盘实验室", "hash": "#lab"},
+            {"label": "M1 测验1 (p.1–5)", "hash": "#page=1"},
+            {"label": "M2 练习1 (p.6–9)", "hash": "#page=6"},
+            {"label": "M3 第1课 (p.10–14)", "hash": "#page=10"},
+        ],
+    },
+    {
+        "module": "data_s2_mm_v1_t2_1",
+        "meta_attr": "META",
+        "pages_attr": "PAGES",
+        "verify_attr": "verify",
+        "grade_dir": "s2",
+        "subject": "MM",
+        "slug": "s2-mm-v1-t2-1-addition",
+        "featured": True,
+        "quick_jumps": [
+            {"label": "🧪 竖式进位实验室", "hash": "#lab"},
+            {"label": "M1 测验2", "hash": "#page=1"},
+            {"label": "M2 练习2", "hash": "#page=6"},
+            {"label": "M3 第2课", "hash": "#page=10"},
+        ],
+    },
+    {
+        "module": "data_s2_mm_v1_t2_2",
+        "meta_attr": "META",
+        "pages_attr": "PAGES",
+        "verify_attr": "verify",
+        "grade_dir": "s2",
+        "subject": "MM",
+        "slug": "s2-mm-v1-t2-2-subtraction",
+        "featured": True,
+        "quick_jumps": [
+            {"label": "🧪 竖式借位实验室", "hash": "#lab"},
+            {"label": "M1 测验3", "hash": "#page=1"},
+            {"label": "M2 练习3", "hash": "#page=6"},
+            {"label": "M3 第3课", "hash": "#page=10"},
+        ],
+    },
+    {
+        "module": "data_s2_mm_v1_t2_3",
+        "meta_attr": "META",
+        "pages_attr": "PAGES",
+        "verify_attr": "verify",
+        "grade_dir": "s2",
+        "subject": "MM",
+        "slug": "s2-mm-v1-t2-3-multiplication",
+        "featured": True,
+        "quick_jumps": [
+            {"label": "🧪 点阵连加实验室", "hash": "#lab"},
+            {"label": "M1 测验4", "hash": "#page=1"},
+            {"label": "M2 强化练习", "hash": "#page=6"},
+        ],
+    },
+    {
+        "module": "data_s2_mm_v1_t2_4",
+        "meta_attr": "META",
+        "pages_attr": "PAGES",
+        "verify_attr": "verify",
+        "grade_dir": "s2",
+        "subject": "MM",
+        "slug": "s2-mm-v1-t2-4-division",
+        "featured": True,
+        "quick_jumps": [
+            {"label": "🧪 平均分余数实验室", "hash": "#lab"},
+            {"label": "M1 测验5", "hash": "#page=1"},
+            {"label": "M2 强化练习", "hash": "#page=6"},
+        ],
+    },
+]

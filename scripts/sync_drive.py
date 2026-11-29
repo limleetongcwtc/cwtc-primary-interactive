@@ -6,6 +6,14 @@ import subprocess
 
 HUB_ID = "1dcfLFF3vd32W-gUQEz6mVJ8HAhOzOxj2"
 BASE = "/home/antigravity/cwtc-primary-interactive"
+SKIP_ENTRIES = {
+    "scripts",
+    "__pycache__",
+    "tests",
+    "PROJECT.md",
+    "TEST_INFRA.md",
+    "TEST_READY.md",
+}
 
 
 def ls_folder(fid):
@@ -60,7 +68,7 @@ def sync_dir(local_dir, remote_folder_id, cache):
         if it["mimeType"] != "application/vnd.google-apps.folder"
     }
     for entry in sorted(os.listdir(local_dir)):
-        if entry.startswith(".") or entry in ("scripts", "__pycache__"):
+        if entry.startswith(".") or entry in SKIP_ENTRIES:
             continue
         full = os.path.join(local_dir, entry)
         if os.path.isdir(full):

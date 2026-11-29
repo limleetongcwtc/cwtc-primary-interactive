@@ -213,6 +213,20 @@ window.CWTC_STUDENT_CATALOG = {
       "featured": true
     },
     {
+      "id": "s2-mm-c7-space",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "MM",
+      "title": "单元 7：空间互动探索乐园（3D 立体 + 2D 平面）",
+      "subtitle": "3D 立体旋转实验室 · X-Ray 透视模式 · 2D 平面实验室 · 互动闯关",
+      "pages": 1,
+      "questions": 12,
+      "format": "3D 概念探索 + 闯关",
+      "href": "lessons/s2/s2-mm-c7-space-geometry.html",
+      "quickJumps": [],
+      "featured": false
+    },
+    {
       "id": "s4-mm-v1-t1",
       "grade": "S4",
       "volume": "V1",
@@ -277,20 +291,6 @@ window.CWTC_STUDENT_CATALOG = {
         }
       ],
       "featured": true
-    },
-    {
-      "id": "s2-mm-c7-space",
-      "grade": "S2",
-      "volume": "V4",
-      "subject": "MM",
-      "title": "单元 7：空间互动探索乐园（3D 立体 + 2D 平面）",
-      "subtitle": "3D 立体旋转实验室 · X-Ray 透视模式 · 2D 平面实验室 · 互动闯关",
-      "pages": 1,
-      "questions": 12,
-      "format": "3D 概念探索 + 闯关",
-      "href": "lessons/s2/s2-mm-c7-space-geometry.html",
-      "quickJumps": [],
-      "featured": false
     },
     {
       "id": "s4-bc-v1-t1-p5",

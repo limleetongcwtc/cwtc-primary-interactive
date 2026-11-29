@@ -37,7 +37,14 @@
     <section aria-labelledby="live-heading">
       <div class="sec-head">
         <h3 id="live-heading">🎓 互动练习册</h3>
-        <div class="pill-group" id="grade-filter"></div>
+        <div class="live-count" id="live-count"></div>
+      </div>
+      <div class="live-filters">
+        <div class="live-filter-line">
+          <div class="pill-group" role="group" aria-label="Grade filter" id="grade-filter"></div>
+          <div class="pill-group" role="group" aria-label="Volume filter" id="vol-filter"></div>
+        </div>
+        <div class="pill-group" role="group" aria-label="Subject filter" id="subject-filter"></div>
       </div>
       <div class="live-grid" id="live-grid"></div>
     </section>
@@ -53,8 +60,19 @@
     const CAT = window.CWTC_STUDENT_CATALOG;
     const SUBJ_MAP = Object.fromEntries(CAT.subjects.map(s => [s.id, s]));
     const GRADE_MAP = Object.fromEntries(CAT.grades.map(g => [g.id, g]));
+    const LIVE_SUBJECTS = ['ALL', 'MM', 'SC', 'BC', 'BM', 'ENG'];
+    const LIVE_VOLUMES = ['ALL', 'V1', 'V2', 'V3', 'V4'];
     let bilingual = false;
     let selGrade = 'ALL';
+    let selSubj = 'ALL';
+    let selVol = 'ALL';
+
+    function resetFilters() {
+      selGrade = 'ALL';
+      selSubj = 'ALL';
+      selVol = 'ALL';
+      renderAll();
+    }
 
     function toggleLang() {
       bilingual = !bilingual;
@@ -74,11 +92,47 @@
       `;
 
       const gradesPresent = ['ALL', ...new Set(CAT.interactive.map(x => x.grade))];
-      document.getElementById('grade-filter').innerHTML = gradesPresent.map(g =>
-        `<button class="f-pill ${selGrade === g ? 'active' : ''}" onclick="selGrade='${g}';renderAll()">${g === 'ALL' ? (bilingual ? 'All Grades' : '全部年级') : g + ' ' + (GRADE_MAP[g]?.zh || '')}</button>`
-      ).join('');
+      document.getElementById('grade-filter').innerHTML =
+        `<span class="pill-lbl">${bilingual ? 'Grade:' : '年级：'}</span>` +
+        gradesPresent.map(g =>
+          `<button type="button" class="f-pill ${selGrade === g ? 'active' : ''}" onclick="selGrade='${g}';renderAll()">${g === 'ALL' ? (bilingual ? 'All Grades' : '全部年级') : g + ' ' + (GRADE_MAP[g]?.zh || '')}</button>`
+        ).join('');
 
-      const list = CAT.interactive.filter(x => selGrade === 'ALL' || x.grade === selGrade);
+      document.getElementById('subject-filter').innerHTML =
+        `<span class="pill-lbl">${bilingual ? 'Subject:' : '科目：'}</span>` +
+        LIVE_SUBJECTS.map(s => {
+          const info = SUBJ_MAP[s];
+          const lbl = s === 'ALL' ? (bilingual ? 'All Subjects' : '全部科目') : `${info ? info.zh + ' ' : ''}${s}`;
+          return `<button type="button" class="f-pill ${selSubj === s ? 'active' : ''}" onclick="selSubj='${s}';renderAll()">${lbl}</button>`;
+        }).join('');
+
+      document.getElementById('vol-filter').innerHTML =
+        `<span class="pill-lbl">${bilingual ? 'Volume:' : '册数：'}</span>` +
+        LIVE_VOLUMES.map(v =>
+          `<button type="button" class="f-pill ${selVol === v ? 'active' : ''}" onclick="selVol='${v}';renderAll()">${v === 'ALL' ? (bilingual ? 'All Volumes' : '全部册数') : v}</button>`
+        ).join('');
+
+      const list = CAT.interactive.filter(x =>
+        (selGrade === 'ALL' || x.grade === selGrade) &&
+        (selSubj === 'ALL' || x.subject === selSubj) &&
+        (selVol === 'ALL' || x.volume === selVol)
+      );
+
+      document.getElementById('live-count').textContent = bilingual
+        ? `Showing ${list.length} / ${CAT.interactive.length} practice units`
+        : `显示 ${list.length} / ${CAT.interactive.length} 个互动单元`;
+
+      if (!list.length) {
+        document.getElementById('live-grid').innerHTML = `
+          <div class="live-empty">
+            <strong>${bilingual ? 'No practice units match this filter yet.' : '当前筛选条件下暂无互动练习册'}</strong>
+            <span>${bilingual ? 'Try choosing another Grade, Subject, or Volume, or reset filters.' : '请切换其他年级、科目或册数，或点击下方重置筛选。'}</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetFilters()">↺ ${bilingual ? 'Reset Filters' : '重置筛选'}</button>
+          </div>
+        `;
+        return;
+      }
+
       document.getElementById('live-grid').innerHTML = list.map(item => {
         const subj = SUBJ_MAP[item.subject] || { zh: item.subject, color: '#334155' };
         const gr = GRADE_MAP[item.grade] || { zh: item.grade };

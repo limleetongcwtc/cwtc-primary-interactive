@@ -1,50 +1,116 @@
 # -*- coding: utf-8 -*-
-"""Compile all registered CWTC interactive workbooks into Student & Teacher Editions."""
+"""Compile registered CWTC interactive workbooks into Student & Teacher Editions.
+
+Auto-discovers all ``scripts/registry_*.py`` modules in sorted deterministic order.
+Supports optional CLI filters:
+  python3 scripts/build_all.py
+  python3 scripts/build_all.py --subject MM
+  python3 scripts/build_all.py --module data_s2_mm_v1_t1
+"""
+import argparse
+import importlib
 import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(__file__))
+SCRIPTS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPTS_DIR.parent
+LESSONS_ROOT = PROJECT_ROOT / "lessons"
+
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
 from workbook_engine import build_workbook_html
 
-ROOT = "/home/antigravity/cwtc-primary-interactive/lessons"
 
-WORKBOOKS = [
-    # S2 MM V1 (Complete 5-unit Volume 1)
-    ("data_s2_mm_v1_t1", "META", "PAGES", "verify", "s2", "s2-mm-v1-t1-whole-numbers-1000"),
-    ("data_s2_mm_v1_t2_1", "META", "PAGES", "verify", "s2", "s2-mm-v1-t2-1-addition"),
-    ("data_s2_mm_v1_t2_2", "META", "PAGES", "verify", "s2", "s2-mm-v1-t2-2-subtraction"),
-    ("data_s2_mm_v1_t2_3", "META", "PAGES", "verify", "s2", "s2-mm-v1-t2-3-multiplication"),
-    ("data_s2_mm_v1_t2_4", "META", "PAGES", "verify", "s2", "s2-mm-v1-t2-4-division"),
-    # S4 MM V1 (Complete 2-unit Volume 1)
-    ("data_s4_mm_v1_t1", "TOPIC_1_META", "PAGES_T1", "verify_t1", "s4", "s4-mm-v1-t1-whole-numbers"),
-    ("data_s4_mm_v1_t2", "TOPIC_2_META", "PAGES_T2", "verify_t2", "s4", "s4-mm-v1-t2-fractions-decimals"),
-]
+def discover_workbooks():
+    """Auto-discover WORKBOOKS entries from all scripts/registry_*.py in sorted order."""
+    entries = []
+    seen_modules = set()
+    for reg_path in sorted(SCRIPTS_DIR.glob("registry_*.py")):
+        mod_name = reg_path.stem
+        reg_mod = importlib.import_module(mod_name)
+        for entry in getattr(reg_mod, "WORKBOOKS", []):
+            mod_id = entry["module"]
+            if mod_id in seen_modules:
+                continue
+            seen_modules.add(mod_id)
+            entries.append(dict(entry))
+    return entries
 
 
-def main():
+def build_workbooks(subject_filter=None, module_filter=None):
+    all_entries = discover_workbooks()
+    subj_norm = subject_filter.strip().upper() if subject_filter else None
+    mod_norm = module_filter.strip() if module_filter else None
+
+    selected = []
+    for entry in all_entries:
+        if subj_norm and str(entry.get("subject", "")).upper() != subj_norm:
+            continue
+        if mod_norm and entry.get("module") != mod_norm:
+            continue
+        selected.append(entry)
+
     built = []
-    for mod_name, meta_attr, pages_attr, verify_attr, grade_dir, slug in WORKBOOKS:
+    for entry in selected:
+        mod_name = entry["module"]
+        meta_attr = entry.get("meta_attr", "META")
+        pages_attr = entry.get("pages_attr", "PAGES")
+        verify_attr = entry.get("verify_attr", "verify")
+        grade_dir = entry["grade_dir"]
+        slug = entry["slug"]
+
         try:
-            mod = __import__(mod_name)
+            mod = importlib.import_module(mod_name)
         except ImportError:
             print(f"[SKIP] {mod_name} not yet present")
             continue
-        getattr(mod, verify_attr)()
+
+        if verify_attr:
+            verify_fn = getattr(mod, verify_attr, None)
+            if callable(verify_fn):
+                verify_fn()
+
         meta = getattr(mod, meta_attr)
         pages = getattr(mod, pages_attr)
-        student_path = f"{ROOT}/{grade_dir}/{slug}.html"
-        teacher_path = f"{ROOT}/teacher/{grade_dir}/{slug}-teacher.html"
-        build_workbook_html(meta, pages, student_path, edition="student")
+
+        student_path = LESSONS_ROOT / grade_dir / f"{slug}.html"
+        teacher_path = LESSONS_ROOT / "teacher" / grade_dir / f"{slug}-teacher.html"
+        student_path.parent.mkdir(parents=True, exist_ok=True)
+        teacher_path.parent.mkdir(parents=True, exist_ok=True)
+
+        build_workbook_html(meta, pages, str(student_path), edition="student")
         build_workbook_html(
-            meta, pages, teacher_path,
+            meta,
+            pages,
+            str(teacher_path),
             edition="teacher",
             student_rel_from_teacher=f"../../{grade_dir}/{slug}.html",
         )
         q_cnt = sum(len(s["questions"]) for p in pages for s in p["sections"])
         built.append((meta["id"], len(pages), q_cnt))
-    print(f"\n=== BUILD SUMMARY: {len(built)} workbooks ({len(built)*2} HTML files) ===")
+
+    print(f"\n=== BUILD SUMMARY: {len(built)} workbooks ({len(built) * 2} HTML files) ===")
     for wid, pcnt, qcnt in built:
         print(f"  - {wid}: {pcnt} pages, {qcnt} questions")
+    return built
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Compile registered CWTC interactive workbooks (Student + Teacher Editions)."
+    )
+    parser.add_argument(
+        "--subject",
+        help="Build only workbooks matching canonical subject ID (case-insensitive, e.g. MM, SC, BC, BM, ENG).",
+    )
+    parser.add_argument(
+        "--module",
+        help="Build only a single workbook module (e.g. data_s2_mm_v1_t1).",
+    )
+    args = parser.parse_args()
+    build_workbooks(subject_filter=args.subject, module_filter=args.module)
 
 
 if __name__ == "__main__":

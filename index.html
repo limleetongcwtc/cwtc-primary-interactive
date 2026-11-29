@@ -45,7 +45,14 @@
           <h3 id="live-heading">✨ 已上线互动练习册 · 双版本已就绪</h3>
           <p id="live-sub">已跳过一年级，从二年级（S2）起系统推进 · 每一单元皆含「学生纯净版」与「教师授课版」</p>
         </div>
-        <div class="pill-group" id="live-grade-pills"></div>
+        <div class="live-count" id="live-count"></div>
+      </div>
+      <div class="live-filters">
+        <div class="live-filter-line">
+          <div class="pill-group" role="group" aria-label="Grade filter" id="live-grade-pills"></div>
+          <div class="pill-group" role="group" aria-label="Volume filter" id="live-vol-pills"></div>
+        </div>
+        <div class="pill-group" role="group" aria-label="Subject filter" id="live-subject-pills"></div>
       </div>
       <div class="live-grid" id="live-grid"></div>
     </section>
@@ -88,10 +95,15 @@
     const CAT = window.CWTC_CATALOG;
     let bilingual = false;
     let liveGrade = 'ALL';
+    let liveSubj = 'ALL';
+    let liveVol = 'ALL';
     let selGrade = 'ALL';
     let selSubj = 'ALL';
     let selVol = 'ALL';
     let visibleCount = 30;
+
+    const LIVE_SUBJECTS = ['ALL', 'MM', 'SC', 'BC', 'BM', 'ENG'];
+    const LIVE_VOLUMES = ['ALL', 'V1', 'V2', 'V3', 'V4'];
 
     const SUBJ_MAP = Object.fromEntries(CAT.subjects.map(s => [s.id, s]));
     const GRADE_MAP = Object.fromEntries(CAT.grades.map(g => [g.id, g]));
@@ -116,6 +128,19 @@
         () => showToast(`✓ 已复制${label}！`),
         () => showToast(`链接：${text}`)
       );
+    }
+
+    function copyLiveStudentLink(itemId) {
+      const item = CAT.interactive.find(x => x.id === itemId);
+      if (!item) return;
+      copyText(absUrl(item.href), `「${item.title}」纯净学生版链接`);
+    }
+
+    function resetLiveFilters() {
+      liveGrade = 'ALL';
+      liveSubj = 'ALL';
+      liveVol = 'ALL';
+      renderLiveCards();
     }
 
     function copyHubLink() {
@@ -146,10 +171,47 @@
 
     function renderLiveCards() {
       const gradesPresent = ['ALL', ...new Set(CAT.interactive.map(x => x.grade))];
-      document.getElementById('live-grade-pills').innerHTML = gradesPresent.map(g =>
-        `<button class="f-pill ${liveGrade === g ? 'active' : ''}" onclick="liveGrade='${g}';renderLiveCards()">${g === 'ALL' ? (bilingual ? 'All Live' : '全部已上线') : g + ' ' + (GRADE_MAP[g]?.zh || '')}</button>`
-      ).join('');
-      const filtered = CAT.interactive.filter(x => liveGrade === 'ALL' || x.grade === liveGrade);
+      document.getElementById('live-grade-pills').innerHTML =
+        `<span class="pill-lbl">${bilingual ? 'Grade:' : '年级：'}</span>` +
+        gradesPresent.map(g =>
+          `<button type="button" class="f-pill ${liveGrade === g ? 'active' : ''}" onclick="liveGrade='${g}';renderLiveCards()">${g === 'ALL' ? (bilingual ? 'All Grades' : '全部年级') : g + ' ' + (GRADE_MAP[g]?.zh || '')}</button>`
+        ).join('');
+
+      document.getElementById('live-subject-pills').innerHTML =
+        `<span class="pill-lbl">${bilingual ? 'Subject:' : '科目：'}</span>` +
+        LIVE_SUBJECTS.map(s => {
+          const info = SUBJ_MAP[s];
+          const lbl = s === 'ALL' ? (bilingual ? 'All Subjects' : '全部科目') : `${info ? info.zh + ' ' : ''}${s}`;
+          return `<button type="button" class="f-pill ${liveSubj === s ? 'active' : ''}" onclick="liveSubj='${s}';renderLiveCards()">${lbl}</button>`;
+        }).join('');
+
+      document.getElementById('live-vol-pills').innerHTML =
+        `<span class="pill-lbl">${bilingual ? 'Volume:' : '册数：'}</span>` +
+        LIVE_VOLUMES.map(v =>
+          `<button type="button" class="f-pill ${liveVol === v ? 'active' : ''}" onclick="liveVol='${v}';renderLiveCards()">${v === 'ALL' ? (bilingual ? 'All Volumes' : '全部册数') : v}</button>`
+        ).join('');
+
+      const filtered = CAT.interactive.filter(x =>
+        (liveGrade === 'ALL' || x.grade === liveGrade) &&
+        (liveSubj === 'ALL' || x.subject === liveSubj) &&
+        (liveVol === 'ALL' || x.volume === liveVol)
+      );
+
+      document.getElementById('live-count').textContent = bilingual
+        ? `Showing ${filtered.length} / ${CAT.interactive.length} live units`
+        : `显示 ${filtered.length} / ${CAT.interactive.length} 个已上线互动单元`;
+
+      if (!filtered.length) {
+        document.getElementById('live-grid').innerHTML = `
+          <div class="live-empty">
+            <strong>${bilingual ? 'No matching interactive workbooks yet.' : '当前筛选条件下暂无已上线互动单元'}</strong>
+            <span>${bilingual ? 'Try another Grade, Subject, or Volume filter, or reset all filters.' : '请切换其他年级、科目或册数筛选，或点击下方重置全部筛选。'}</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetLiveFilters()">↺ ${bilingual ? 'Reset Filters' : '重置筛选'}</button>
+          </div>
+        `;
+        return;
+      }
+
       document.getElementById('live-grid').innerHTML = filtered.map(item => {
         const subj = SUBJ_MAP[item.subject] || { zh: item.subject, en: item.subject, color: '#334155' };
         const gr = GRADE_MAP[item.grade] || { zh: item.grade, en: item.grade };
@@ -179,7 +241,7 @@
             <div class="card-actions">
               <a class="btn btn-teacher btn-sm" href="${item.teacherHref}">👨‍🏫 ${bilingual ? 'Teacher Edition' : '打开教师版（含解析）'}</a>
               <a class="btn btn-primary btn-sm" href="${item.href}" target="_blank" rel="noopener">🎓 ${bilingual ? 'Student Edition' : '预览学生版（无答案）'}</a>
-              <button class="btn btn-ghost btn-sm" onclick="copyText(absUrl('${item.href}'), '「${item.title}」纯净学生版链接')">🔗 ${bilingual ? 'Copy Student Link' : '复制学生版链接'}</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyLiveStudentLink('${item.id}')">🔗 ${bilingual ? 'Copy Student Link' : '复制学生版链接'}</button>
               <a class="btn btn-ghost btn-sm" href="${item.driveUrl}" target="_blank" rel="noopener">📂 Drive</a>
             </div>
           </article>

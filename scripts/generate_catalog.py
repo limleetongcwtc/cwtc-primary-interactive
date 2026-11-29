@@ -1,82 +1,65 @@
 # -*- coding: utf-8 -*-
 """Generate assets/curriculum-data.js & assets/student-catalog.js from S2-S6 Drive inventory + live lessons."""
+from datetime import datetime, timezone
+import importlib
 import json
 import os
+from pathlib import Path
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
+SCRIPTS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPTS_DIR.parent
 
-INV_PATH = "/tmp/sjkc_inventory.json"
-OUT_PATH = "/home/antigravity/cwtc-primary-interactive/assets/curriculum-data.js"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+INV_PATH = Path("/tmp/sjkc_inventory.json")
+INV_BACKUP_PATH = SCRIPTS_DIR / "sjkc_inventory_backup.json"
+OUT_PATH = PROJECT_ROOT / "assets" / "curriculum-data.js"
+
+GRADE_ORDER = {"S2": 2, "S3": 3, "S4": 4, "S5": 5, "S6": 6}
+VOL_ORDER = {"V1": 1, "V2": 2, "V3": 3, "V4": 4, "Sejarah": 5}
+SUBJ_ORDER = {"MM": 1, "SC": 2, "BC": 3, "BM": 4, "ENG": 5, "SEJ": 6}
 
 
-def load_stats(mod_name, pages_attr):
-    try:
-        mod = __import__(mod_name)
-        pages = getattr(mod, pages_attr)
-        q_cnt = sum(len(s["questions"]) for p in pages for s in p["sections"])
-        return len(pages), q_cnt
-    except ImportError:
-        return None
+def discover_registry_entries():
+    """Auto-discover WORKBOOKS entries from all scripts/registry_*.py in sorted order."""
+    entries = []
+    seen_modules = set()
+    for reg_path in sorted(SCRIPTS_DIR.glob("registry_*.py")):
+        reg_mod = importlib.import_module(reg_path.stem)
+        for entry in getattr(reg_mod, "WORKBOOKS", []):
+            mod_id = entry["module"]
+            if mod_id in seen_modules:
+                continue
+            seen_modules.add(mod_id)
+            entries.append(dict(entry))
+    return entries
 
 
 def build_live_list():
-    items = []
-    registry = [
-        # S2 MM V1 (5 units)
-        ("data_s2_mm_v1_t1", "META", "PAGES", "lessons/s2/s2-mm-v1-t1-whole-numbers-1000.html", "lessons/teacher/s2/s2-mm-v1-t1-whole-numbers-1000-teacher.html", True, [
-            {"label": "🧪 积木/算盘实验室", "hash": "#lab"},
-            {"label": "M1 测验1 (p.1–5)", "hash": "#page=1"},
-            {"label": "M2 练习1 (p.6–9)", "hash": "#page=6"},
-            {"label": "M3 第1课 (p.10–14)", "hash": "#page=10"},
-        ]),
-        ("data_s2_mm_v1_t2_1", "META", "PAGES", "lessons/s2/s2-mm-v1-t2-1-addition.html", "lessons/teacher/s2/s2-mm-v1-t2-1-addition-teacher.html", True, [
-            {"label": "🧪 竖式进位实验室", "hash": "#lab"},
-            {"label": "M1 测验2", "hash": "#page=1"},
-            {"label": "M2 练习2", "hash": "#page=6"},
-            {"label": "M3 第2课", "hash": "#page=10"},
-        ]),
-        ("data_s2_mm_v1_t2_2", "META", "PAGES", "lessons/s2/s2-mm-v1-t2-2-subtraction.html", "lessons/teacher/s2/s2-mm-v1-t2-2-subtraction-teacher.html", True, [
-            {"label": "🧪 竖式借位实验室", "hash": "#lab"},
-            {"label": "M1 测验3", "hash": "#page=1"},
-            {"label": "M2 练习3", "hash": "#page=6"},
-            {"label": "M3 第3课", "hash": "#page=10"},
-        ]),
-        ("data_s2_mm_v1_t2_3", "META", "PAGES", "lessons/s2/s2-mm-v1-t2-3-multiplication.html", "lessons/teacher/s2/s2-mm-v1-t2-3-multiplication-teacher.html", True, [
-            {"label": "🧪 点阵连加实验室", "hash": "#lab"},
-            {"label": "M1 测验4", "hash": "#page=1"},
-            {"label": "M2 强化练习", "hash": "#page=6"},
-        ]),
-        ("data_s2_mm_v1_t2_4", "META", "PAGES", "lessons/s2/s2-mm-v1-t2-4-division.html", "lessons/teacher/s2/s2-mm-v1-t2-4-division-teacher.html", True, [
-            {"label": "🧪 平均分余数实验室", "hash": "#lab"},
-            {"label": "M1 测验5", "hash": "#page=1"},
-            {"label": "M2 强化练习", "hash": "#page=6"},
-        ]),
-        # S4 MM V1 (2 units)
-        ("data_s4_mm_v1_t1", "TOPIC_1_META", "PAGES_T1", "lessons/s4/s4-mm-v1-t1-whole-numbers.html", "lessons/teacher/s4/s4-mm-v1-t1-whole-numbers-teacher.html", True, [
-            {"label": "🧪 概念实验室", "hash": "#lab"},
-            {"label": "M1 (p.1–6)", "hash": "#page=1"},
-            {"label": "M2 (p.7–13)", "hash": "#page=7"},
-            {"label": "M3 应用题 (p.14–15)", "hash": "#page=14"},
-            {"label": "M4 试卷二 (p.16–19)", "hash": "#page=16"},
-        ]),
-        ("data_s4_mm_v1_t2", "TOPIC_2_META", "PAGES_T2", "lessons/s4/s4-mm-v1-t2-fractions-decimals.html", "lessons/teacher/s4/s4-mm-v1-t2-fractions-decimals-teacher.html", True, [
-            {"label": "🧪 概念实验室", "hash": "#lab"},
-            {"label": "M1 分数与小数加 (p.16–21)", "hash": "#page=16"},
-            {"label": "M2 乘除与百分比 (p.23–27)", "hash": "#page=23"},
-            {"label": "M3 试卷二 (Q1–Q6)", "hash": "#page=28"},
-        ]),
-    ]
+    raw_items = []
+    registry_entries = discover_registry_entries()
 
-    for mod_name, meta_attr, pages_attr, href, thref, featured, qj in registry:
+    for seq_idx, entry in enumerate(registry_entries):
+        mod_name = entry["module"]
+        meta_attr = entry.get("meta_attr", "META")
+        pages_attr = entry.get("pages_attr", "PAGES")
+        grade_dir = entry["grade_dir"]
+        slug = entry["slug"]
+        featured = bool(entry.get("featured", False))
+        qj = entry.get("quick_jumps") or []
+
         try:
-            mod = __import__(mod_name)
+            mod = importlib.import_module(mod_name)
         except ImportError:
             continue
+
         meta = getattr(mod, meta_attr)
         pages = getattr(mod, pages_attr)
         q_cnt = sum(len(s["questions"]) for p in pages for s in p["sections"])
+
         # Ensure quickJump page hashes exist in pages
         valid_pages = {p["page"] for p in pages}
         clean_qj = []
@@ -88,25 +71,31 @@ def build_live_list():
                 clean_qj.append({"label": q["label"], "hash": f"#page={pnum}"})
             else:
                 clean_qj.append(q)
-        items.append({
-            "id": meta["id"],
-            "grade": meta["grade"],
-            "volume": meta["volume"],
-            "subject": meta["subject"],
-            "title": meta["title_zh"],
-            "subtitle": meta["subtitle"],
-            "pages": len(pages),
-            "questions": q_cnt,
-            "format": "Hybrid（概念实验室 + 逐页全题）",
-            "href": href,
-            "teacherHref": thref,
-            "driveUrl": meta["drive_source_url"],
-            "quickJumps": clean_qj,
-            "featured": featured,
-        })
 
-    # Add existing benchmark HTMLs
-    items.extend([
+        href = f"lessons/{grade_dir}/{slug}.html"
+        thref = f"lessons/teacher/{grade_dir}/{slug}-teacher.html"
+        raw_items.append((
+            seq_idx,
+            {
+                "id": meta["id"],
+                "grade": meta["grade"],
+                "volume": meta["volume"],
+                "subject": meta["subject"],
+                "title": meta["title_zh"],
+                "subtitle": meta["subtitle"],
+                "pages": len(pages),
+                "questions": q_cnt,
+                "format": "Hybrid（概念实验室 + 逐页全题）",
+                "href": href,
+                "teacherHref": thref,
+                "driveUrl": meta["drive_source_url"],
+                "quickJumps": clean_qj,
+                "featured": featured,
+            },
+        ))
+
+    # Preserve standalone legacy benchmark HTMLs
+    standalone_items = [
         {
             "id": "s2-mm-c7-space",
             "grade": "S2",
@@ -119,7 +108,7 @@ def build_live_list():
             "format": "3D 概念探索 + 闯关",
             "href": "lessons/s2/s2-mm-c7-space-geometry.html",
             "teacherHref": "lessons/s2/s2-mm-c7-space-geometry.html",
-            "driveUrl": "https://drive.google.com/file/d/1decaRwDAL5gdxlvst3nWCpvyfj1Rjsr0/view",
+            "driveUrl": "https://drive.google.com/file/d/1vF3Nkikdb-mF-G9Ldr_oBSjqMtFB-kJt/view",
             "quickJumps": [],
             "featured": False,
         },
@@ -139,8 +128,21 @@ def build_live_list():
             "quickJumps": [],
             "featured": False,
         },
-    ])
-    return items
+    ]
+    base_offset = len(raw_items)
+    for idx, st_item in enumerate(standalone_items):
+        raw_items.append((base_offset + idx, st_item))
+
+    # Deterministic ordering: Grade -> Volume -> Subject -> Unit (preserving registry order within group)
+    raw_items.sort(
+        key=lambda pair: (
+            GRADE_ORDER.get(pair[1]["grade"], 99),
+            VOL_ORDER.get(pair[1]["volume"], 99),
+            SUBJ_ORDER.get(pair[1]["subject"], 99),
+            pair[0],
+        )
+    )
+    return [item for _, item in raw_items]
 
 
 def detect_subject(fname, vname):
@@ -151,7 +153,7 @@ def detect_subject(fname, vname):
         return "BC"
     if re.search(r"\bBM\b|TATABAHASA|PENULISAN|PEMAHAMAN|KARANGAN|BAHASA MELAYU|UASA.*BM|LATIHAN TOPIKAL", u):
         return "BM"
-    if re.search(r"\bENG\b|ENGLISH|\bBI\b|GRAMMAR|PHONICS|WRITING|READING|CAMBRIDGE", u):
+    if re.search(r"\bENG\b|ENGLISH|\bBI\b|GRAMMAR|PHONICS|WRITING|READING|CAMBRIDGE|CONJUNCTION", u):
         return "ENG"
     if re.search(r"\bMM\b|MATH|数学|标准巩固", u):
         return "MM"
@@ -170,9 +172,15 @@ def normalize_volume(vname):
     return vname.strip()
 
 
+def load_inventory():
+    path = INV_PATH if INV_PATH.is_file() else INV_BACKUP_PATH
+    with open(path, encoding="utf-8") as fp:
+        return json.load(fp), path
+
+
 def main():
     live_items = build_live_list()
-    inv = json.load(open(INV_PATH, encoding="utf-8"))
+    inv, inv_used = load_inventory()
     sources = []
     # Skip S1 per user request — focus on S2 through S6
     for grade in ["S2", "S3", "S4", "S5", "S6"]:
@@ -207,7 +215,7 @@ def main():
                 })
 
     data = {
-        "generatedAt": "2026-11-27",
+        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "driveRootUrl": "https://drive.google.com/drive/folders/15XRMGYeLo9RDvr0zmh1SlMUEHXx-BvuG",
         "grades": [
             {"id": "S2", "zh": "二年级", "en": "Standard 2"},
@@ -228,7 +236,7 @@ def main():
         "sources": sources,
     }
 
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as fp:
         fp.write("window.CWTC_CATALOG = ")
         json.dump(data, fp, ensure_ascii=False, indent=2)
@@ -242,12 +250,12 @@ def main():
             for it in live_items
         ],
     }
-    student_out = os.path.join(os.path.dirname(OUT_PATH), "student-catalog.js")
+    student_out = OUT_PATH.parent / "student-catalog.js"
     with open(student_out, "w", encoding="utf-8") as fp:
         fp.write("window.CWTC_STUDENT_CATALOG = ")
         json.dump(student_data, fp, ensure_ascii=False, indent=2)
         fp.write(";\n")
-    print(f"[CATALOG] Wrote {OUT_PATH} & {student_out}: {len(live_items)} live lessons, {len(sources)} S2-S6 core Drive sources.")
+    print(f"[CATALOG] Wrote {OUT_PATH} & {student_out} (inv={inv_used}): {len(live_items)} live lessons, {len(sources)} S2-S6 core Drive sources.")
 
 
 if __name__ == "__main__":
