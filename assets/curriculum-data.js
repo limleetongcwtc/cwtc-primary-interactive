@@ -225,6 +225,142 @@ window.CWTC_CATALOG = {
       "featured": true
     },
     {
+      "id": "s2-sc-v1-t1",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "SC",
+      "title": "单元 1：科学技能",
+      "subtitle": "CW Tuition Centre · S2 SC V1 完整互动练习册（第 3–17 页 · 含第 1–2 页重点笔记互动实验室）",
+      "pages": 15,
+      "questions": 49,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v1-t1-scientific-skills.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v1-t1-scientific-skills-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1r4gDiV_6QyDTYA3uzoGMeDU-iWnJpDbv/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 3 页 · 观察与分类",
+          "hash": "#page=3"
+        },
+        {
+          "label": "第 7 页 · 强化练习",
+          "hash": "#page=7"
+        },
+        {
+          "label": "第 15 页 · 评估 1",
+          "hash": "#page=15"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v1-t2",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "SC",
+      "title": "单元 2：科学室规则",
+      "subtitle": "CW Tuition Centre · S2 SC V1 完整互动练习册（第 2–9 页 · 含第 1 页科学室安全规范实验室）",
+      "pages": 8,
+      "questions": 30,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v1-t2-science-room-rules.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v1-t2-science-room-rules-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/16vO7OQAE9PUlJKz228inAFLfWZYrufmI/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 2 页 · 科学室规则",
+          "hash": "#page=2"
+        },
+        {
+          "label": "第 4 页 · 强化练习",
+          "hash": "#page=4"
+        },
+        {
+          "label": "第 8 页 · 评估 2",
+          "hash": "#page=8"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v1-t3",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "SC",
+      "title": "单元 3：人类",
+      "subtitle": "CW Tuition Centre · S2 SC V1 完整互动练习册（第 3–21 页 · 含第 1–2 页人类繁殖、成长与遗传实验室）",
+      "pages": 19,
+      "questions": 82,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v1-t3-humans.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v1-t3-humans-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1LR8kvqO9bdttX5zIaJ2vBtoEHnQ_2lgV/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 3 页 · 繁殖与成长",
+          "hash": "#page=3"
+        },
+        {
+          "label": "第 7 页 · 强化练习",
+          "hash": "#page=7"
+        },
+        {
+          "label": "第 14 页 · 家族遗传",
+          "hash": "#page=14"
+        },
+        {
+          "label": "第 17 页 · 评估 3",
+          "hash": "#page=17"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v1-midterm",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "SC",
+      "title": "年中评审（单元 1–3 总复习）",
+      "subtitle": "CW Tuition Centre · S2 SC V1 年中综合评估互动练习册（第 1–14 页 · Set 1 复习 1 + Set 2 每月评估 1）",
+      "pages": 14,
+      "questions": 59,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v1-midterm-revision.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v1-midterm-revision-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1CG34-DxaMeLqWnc7AZHCw1Dp5MW9rOjm/view",
+      "quickJumps": [
+        {
+          "label": "总复习实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 1 页 · 复习 1",
+          "hash": "#page=1"
+        },
+        {
+          "label": "第 9 页 · 每月评估 1 试卷一",
+          "hash": "#page=9"
+        },
+        {
+          "label": "第 12 页 · 每月评估 1 试卷二",
+          "hash": "#page=12"
+        }
+      ],
+      "featured": false
+    },
+    {
       "id": "s2-mm-v2-t2-assessment",
       "grade": "S2",
       "volume": "V2",
@@ -324,6 +460,113 @@ window.CWTC_CATALOG = {
       "featured": true
     },
     {
+      "id": "s2-sc-v2-t4",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "SC",
+      "title": "单元 4：动物",
+      "subtitle": "CW Tuition Centre · S2 SC V2 完整互动练习册（第 1–25 页 · 动物繁殖方法、产卵与幼儿数量、成长生命周期与保护后代）",
+      "pages": 25,
+      "questions": 81,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v2-t4-animals.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v2-t4-animals-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1YEt2t7ImXPyAn6gOdRlhuGdtN53TioFN/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "同步与备考 (p.1–6)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "巩固练习 (p.7–15)",
+          "hash": "#page=7"
+        },
+        {
+          "label": "课本练习 (p.16–20)",
+          "hash": "#page=16"
+        },
+        {
+          "label": "评估 4 (p.21–25)",
+          "hash": "#page=21"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v2-t5",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "SC",
+      "title": "单元 5：植物",
+      "subtitle": "CW Tuition Centre · S2 SC V2 完整互动练习册（第 1–24 页 · 植物的重要性、种子发芽与植物生长的基本需求及变化）",
+      "pages": 24,
+      "questions": 87,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v2-t5-plants.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v2-t5-plants-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1QX9_x5ltai2pNiLIaj485CSumWC05DII/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "同步与备考 (p.1–6)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "巩固练习 (p.7–15)",
+          "hash": "#page=7"
+        },
+        {
+          "label": "课本练习 (p.16–20)",
+          "hash": "#page=16"
+        },
+        {
+          "label": "评估 5 (p.21–24)",
+          "hash": "#page=21"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v2-assessment",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "SC",
+      "title": "V2 评审：人类、动物与植物综合评估",
+      "subtitle": "CW Tuition Centre · S2 SC V2 完整评审练习册（第 1–18 页 · 复习 2 + 每月评估 2（动物）+ 每月评估 3（植物））",
+      "pages": 18,
+      "questions": 76,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v2-assessment.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v2-assessment-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1ELfCrzuR0nIsDcYl3SbYP2exBrXvxier/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "复习 2 (p.1–8)",
+          "hash": "#page=1"
+        },
+        {
+          "label": "每月评估 2 · 动物 (p.9–13)",
+          "hash": "#page=9"
+        },
+        {
+          "label": "每月评估 3 · 植物 (p.14–18)",
+          "hash": "#page=14"
+        }
+      ],
+      "featured": false
+    },
+    {
       "id": "s2-mm-v3-t5",
       "grade": "S2",
       "volume": "V3",
@@ -384,6 +627,93 @@ window.CWTC_CATALOG = {
         }
       ],
       "featured": true
+    },
+    {
+      "id": "s2-sc-v3-t6",
+      "grade": "S2",
+      "volume": "V3",
+      "subject": "SC",
+      "title": "单元 6：光和暗",
+      "subtitle": "CW Tuition Centre · S2 SC V3 完整互动练习册（第 3–24 页 · 含第 1–2 页光源与影子概念实验室）",
+      "pages": 22,
+      "questions": 70,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v3-t6-light-and-dark.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v3-t6-light-and-dark-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1Fc__7tM6-AkzQqj6nBVlC0xWbtezvEF4/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 3 页",
+          "hash": "#page=3"
+        },
+        {
+          "label": "评估 6",
+          "hash": "#page=22"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v3-t7",
+      "grade": "S2",
+      "volume": "V3",
+      "subject": "SC",
+      "title": "单元 7：电",
+      "subtitle": "CW Tuition Centre · S2 SC V3 完整互动练习册（第 3–25 页 · 含第 1–2 页完整电路与导体概念实验室）",
+      "pages": 23,
+      "questions": 74,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v3-t7-electricity.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v3-t7-electricity-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/13O8Ft7cq5onQSPq3I8baD2gKlYzTnUAX/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 3 页",
+          "hash": "#page=3"
+        },
+        {
+          "label": "评估 7",
+          "hash": "#page=22"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v3-t8",
+      "grade": "S2",
+      "volume": "V3",
+      "subject": "SC",
+      "title": "单元 8：混合物",
+      "subtitle": "CW Tuition Centre · S2 SC V3 完整互动练习册（第 3–22 页 · 含第 1–2 页分离混合物与溶解概念实验室）",
+      "pages": 20,
+      "questions": 78,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v3-t8-mixture.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v3-t8-mixture-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1pDp9Q8uN4UXrdmr_4zF2tWtymec3fn_J/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 3 页",
+          "hash": "#page=3"
+        },
+        {
+          "label": "评估 8",
+          "hash": "#page=20"
+        }
+      ],
+      "featured": false
     },
     {
       "id": "s2-mm-v4-t7",
@@ -503,6 +833,101 @@ window.CWTC_CATALOG = {
       "driveUrl": "https://drive.google.com/file/d/1vF3Nkikdb-mF-G9Ldr_oBSjqMtFB-kJt/view",
       "quickJumps": [],
       "featured": false
+    },
+    {
+      "id": "s2-sc-v4-t9",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "SC",
+      "title": "单元 9：地球（水与空气）",
+      "subtitle": "CW Tuition Centre · S2 SC V4 完整互动练习册（第 1–24 页 · 含水循环与空气概念实验室）",
+      "pages": 24,
+      "questions": 76,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v4-t9-earth.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v4-t9-earth-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1UetJq0FURiZzClCaj8e5XlsnGz41DgGg/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 1 页",
+          "hash": "#page=1"
+        },
+        {
+          "label": "评估 9",
+          "hash": "#page=20"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v4-t10",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "SC",
+      "title": "单元 10：工艺（模型组件）",
+      "subtitle": "CW Tuition Centre · S2 SC V4 完整互动练习册（第 1–4 页 · 含模型组件工艺概念实验室）",
+      "pages": 4,
+      "questions": 11,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v4-t10-technology.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v4-t10-technology-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1r1TWCUUOFXzuQz_REeW8ZYju8DCQ15-M/view",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 1 页",
+          "hash": "#page=1"
+        },
+        {
+          "label": "评估 10",
+          "hash": "#page=3"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-sc-v4-assessment",
+      "grade": "S2",
+      "volume": "V4",
+      "subject": "SC",
+      "title": "V4 综合评审与年终评估",
+      "subtitle": "CW Tuition Centre · S2 SC V4 完整互动评审册（第 1–30 页 · 含全年 10 单元核心总复习实验室）",
+      "pages": 30,
+      "questions": 143,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-sc-v4-assessment.html",
+      "teacherHref": "lessons/teacher/s2/s2-sc-v4-assessment-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1qXYyp06K6nsbdxBErTU74I7OZ8fBsoMK/view",
+      "quickJumps": [
+        {
+          "label": "总复习实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "总评审",
+          "hash": "#page=1"
+        },
+        {
+          "label": "评估 2",
+          "hash": "#page=9"
+        },
+        {
+          "label": "试卷一",
+          "hash": "#page=17"
+        },
+        {
+          "label": "试卷二",
+          "hash": "#page=23"
+        }
+      ],
+      "featured": true
     },
     {
       "id": "s4-mm-v1-t1",
