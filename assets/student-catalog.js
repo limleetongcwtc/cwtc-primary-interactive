@@ -341,6 +341,72 @@ window.CWTC_STUDENT_CATALOG = {
       "featured": false
     },
     {
+      "id": "s2-bc-v1-t1",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "BC",
+      "title": "单元 1：丰富多彩的校园生活 · 新的开始（含语法 1–2）",
+      "subtitle": "CW Tuition Centre · S2 BC V1 完整互动练习册（第 1–16 页 · 校园生活、童诗阅读、笔画笔顺、偏旁部首、标点符号与别字辨析）",
+      "pages": 16,
+      "questions": 106,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-bc-v1-t1-campus-life.html",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 1 页 · 看图理解",
+          "hash": "#page=1"
+        },
+        {
+          "label": "第 9 页 · 语法 1 笔画",
+          "hash": "#page=9"
+        },
+        {
+          "label": "第 12 页 · 语法 2 偏旁部首",
+          "hash": "#page=12"
+        },
+        {
+          "label": "第 16 页 · 阅读理解",
+          "hash": "#page=16"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-bc-v1-t2",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "BC",
+      "title": "单元 2–3：小乌鸦，爱妈妈 · 温暖的家",
+      "subtitle": "CW Tuition Centre · S2 BC V1 完整互动练习册（第 1–7 页 · 乌鸦反哺理解、猜字谜、疑问代词提问、部首归类、比喻造句与量词寻词）",
+      "pages": 7,
+      "questions": 39,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-bc-v1-t2-little-crow-warm-home.html",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 1 页 · 小乌鸦，爱妈妈",
+          "hash": "#page=1"
+        },
+        {
+          "label": "第 4 页 · 单元 3 温暖的家",
+          "hash": "#page=4"
+        },
+        {
+          "label": "第 7 页 · 迷宫寻词",
+          "hash": "#page=7"
+        }
+      ],
+      "featured": false
+    },
+    {
       "id": "s2-mm-v2-t2-assessment",
       "grade": "S2",
       "volume": "V2",
@@ -530,6 +596,41 @@ window.CWTC_STUDENT_CATALOG = {
         {
           "label": "每月评估 3 · 植物 (p.14–18)",
           "hash": "#page=14"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-bc-v2-u5",
+      "grade": "S2",
+      "volume": "V2",
+      "subject": "BC",
+      "title": "单元 5：珍贵的友情（含语法 5–9）",
+      "subtitle": "CW Tuition Centre · S2 BC V2 完整互动练习册（第 1–16 页 · 多音多义字、名词、动词、形容词、代词与单元 5 同步练习）",
+      "pages": 16,
+      "questions": 99,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-bc-v2-u5-precious-friendship.html",
+      "quickJumps": [
+        {
+          "label": "概念实验室",
+          "hash": "#lab"
+        },
+        {
+          "label": "第 1 页 · 语法 5 多音多义字",
+          "hash": "#page=1"
+        },
+        {
+          "label": "第 3 页 · 语法 6 名词",
+          "hash": "#page=3"
+        },
+        {
+          "label": "第 6 页 · 语法 7 动词",
+          "hash": "#page=6"
+        },
+        {
+          "label": "第 13 页 · 单元 5 同步练习",
+          "hash": "#page=13"
         }
       ],
       "featured": false
