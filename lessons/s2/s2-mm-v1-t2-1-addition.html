@@ -811,7 +811,8 @@
       const pObj = DATA.pages.find(p => p.page === pageNum) || DATA.pages[0];
       currentView = 'page';
       currentPageNum = pObj.page;
-      activeModule = pObj.module || 'all';
+      const hasModPills = Array.isArray(DATA.meta.modules) && DATA.meta.modules.length > 0;
+      activeModule = hasModPills ? (pObj.module || 'all') : 'all';
       document.getElementById('view-lab').style.display = 'none';
       document.getElementById('view-report').style.display = 'none';
       document.getElementById('view-page').style.display = 'block';

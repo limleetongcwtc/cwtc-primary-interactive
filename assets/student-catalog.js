@@ -56,12 +56,6 @@ window.CWTC_STUDENT_CATALOG = {
       "zh": "英文",
       "en": "English",
       "color": "#7c3aed"
-    },
-    {
-      "id": "SEJ",
-      "zh": "历史",
-      "en": "Sejarah",
-      "color": "#b45309"
     }
   ],
   "interactive": [
@@ -402,6 +396,37 @@ window.CWTC_STUDENT_CATALOG = {
         {
           "label": "第 7 页 · 迷宫寻词",
           "hash": "#page=7"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-bm-v1-u1",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "BM",
+      "title": "Unit 1：Keluarga Guan Hong（国文 · 家庭）",
+      "subtitle": "CW Tuition Centre · S2 BM V1 Latihan Interaktif (ms 1–3 · Rutin harian, aktiviti keluarga & Kata Nama Am)",
+      "pages": 3,
+      "questions": 7,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-bm-v1-u1-keluarga-guan-hong.html",
+      "quickJumps": [
+        {
+          "label": "Makmal Konsep",
+          "hash": "#lab"
+        },
+        {
+          "label": "ms 1 · Rutin harian",
+          "hash": "#page=1"
+        },
+        {
+          "label": "ms 2 · Aktiviti keluarga",
+          "hash": "#page=2"
+        },
+        {
+          "label": "ms 3 · Kata Nama Am",
+          "hash": "#page=3"
         }
       ],
       "featured": false

@@ -264,7 +264,7 @@
 
       const vWrap = document.getElementById('vol-pills');
       vWrap.innerHTML = `<span class="pill-lbl">${bilingual ? 'Volume:' : '册数：'}</span>` +
-        ['ALL', 'V1', 'V2', 'V3', 'V4', 'Sejarah'].map(v =>
+        ['ALL', 'V1', 'V2', 'V3', 'V4'].map(v =>
           `<button class="f-pill ${selVol===v ? 'active' : ''}" onclick="selVol='${v}';renderFilters();renderSources(true)">${v === 'ALL' ? '全部' : v}</button>`
         ).join('');
     }

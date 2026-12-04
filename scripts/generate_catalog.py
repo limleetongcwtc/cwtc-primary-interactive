@@ -195,7 +195,7 @@ def main():
                 if f["mimeType"] == "application/vnd.google-apps.folder":
                     continue
                 subj = detect_subject(name, vname)
-                if subj == "OTHER":
+                if subj in ("OTHER", "SEJ"):  # Sejarah skipped per user request (2026-12-04)
                     continue
                 ext = "PPTX" if "presentation" in f["mimeType"] or nl.endswith(".pptx") else (
                     "PPT" if "powerpoint" in f["mimeType"] or nl.endswith(".ppt") else (
@@ -230,7 +230,6 @@ def main():
             {"id": "SC", "zh": "科学", "en": "Science", "color": "#2563eb"},
             {"id": "BM", "zh": "国文", "en": "Bahasa Melayu", "color": "#d97706"},
             {"id": "ENG", "zh": "英文", "en": "English", "color": "#7c3aed"},
-            {"id": "SEJ", "zh": "历史", "en": "Sejarah", "color": "#b45309"},
         ],
         "interactive": live_items,
         "sources": sources,

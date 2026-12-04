@@ -1,5 +1,5 @@
 window.CWTC_CATALOG = {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-04",
   "driveRootUrl": "https://drive.google.com/drive/folders/15XRMGYeLo9RDvr0zmh1SlMUEHXx-BvuG",
   "grades": [
     {
@@ -58,12 +58,6 @@ window.CWTC_CATALOG = {
       "zh": "英文",
       "en": "English",
       "color": "#7c3aed"
-    },
-    {
-      "id": "SEJ",
-      "zh": "历史",
-      "en": "Sejarah",
-      "color": "#b45309"
     }
   ],
   "interactive": [
@@ -426,6 +420,39 @@ window.CWTC_CATALOG = {
         {
           "label": "第 7 页 · 迷宫寻词",
           "hash": "#page=7"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "s2-bm-v1-u1",
+      "grade": "S2",
+      "volume": "V1",
+      "subject": "BM",
+      "title": "Unit 1：Keluarga Guan Hong（国文 · 家庭）",
+      "subtitle": "CW Tuition Centre · S2 BM V1 Latihan Interaktif (ms 1–3 · Rutin harian, aktiviti keluarga & Kata Nama Am)",
+      "pages": 3,
+      "questions": 7,
+      "format": "Hybrid（概念实验室 + 逐页全题）",
+      "href": "lessons/s2/s2-bm-v1-u1-keluarga-guan-hong.html",
+      "teacherHref": "lessons/teacher/s2/s2-bm-v1-u1-keluarga-guan-hong-teacher.html",
+      "driveUrl": "https://drive.google.com/file/d/1_2erxsthaePCgBOoCByUpwaihoFs1EWF/view",
+      "quickJumps": [
+        {
+          "label": "Makmal Konsep",
+          "hash": "#lab"
+        },
+        {
+          "label": "ms 1 · Rutin harian",
+          "hash": "#page=1"
+        },
+        {
+          "label": "ms 2 · Aktiviti keluarga",
+          "hash": "#page=2"
+        },
+        {
+          "label": "ms 3 · Kata Nama Am",
+          "hash": "#page=3"
         }
       ],
       "featured": false
@@ -3072,39 +3099,6 @@ window.CWTC_CATALOG = {
       "driveUrl": "https://drive.google.com/file/d/1xUHkxu3zRBCwhb2SYHF6FPjXqA5a1tI-/view"
     },
     {
-      "id": "1YSyNdkyTxz3NA57g-Tzf2avd5SQkPxF_",
-      "grade": "S4",
-      "volume": "Sejarah",
-      "folder": "S4 Sejarah Materials",
-      "subject": "SEJ",
-      "name": "S4 SEJ UASA Praktis Topikal",
-      "ext": "DOC",
-      "sizeMB": 0.0,
-      "driveUrl": "https://drive.google.com/file/d/1YSyNdkyTxz3NA57g-Tzf2avd5SQkPxF_/view"
-    },
-    {
-      "id": "153EISlvFyZrkBqRXaCshLGoniU0Jcu3j",
-      "grade": "S4",
-      "volume": "Sejarah",
-      "folder": "S4 Sejarah Materials",
-      "subject": "SEJ",
-      "name": "四年级历史练习模拟试卷05.pdf",
-      "ext": "PDF",
-      "sizeMB": 4.1,
-      "driveUrl": "https://drive.google.com/file/d/153EISlvFyZrkBqRXaCshLGoniU0Jcu3j/view"
-    },
-    {
-      "id": "1eG53S-4-r0q2dNDwQc2Z27SDwQGih57n",
-      "grade": "S4",
-      "volume": "Sejarah",
-      "folder": "S4 Sejarah Materials",
-      "subject": "SEJ",
-      "name": "四年级历史练习模拟试卷05.pdf答案.pdf",
-      "ext": "PDF",
-      "sizeMB": 2.3,
-      "driveUrl": "https://drive.google.com/file/d/1eG53S-4-r0q2dNDwQc2Z27SDwQGih57n/view"
-    },
-    {
       "id": "1B0GLXpyBwu2k2ZLHtiI59i_wPdQl8H3y",
       "grade": "S4",
       "volume": "V1",
@@ -4104,39 +4098,6 @@ window.CWTC_CATALOG = {
       "ext": "PPT",
       "sizeMB": 43.8,
       "driveUrl": "https://drive.google.com/file/d/1fkklS_GeQVdfGOeQbhIkRWeXHp2t7Tyu/view"
-    },
-    {
-      "id": "1iqYR6kESgIWBPBxKa3TEQNxSaAC-jVcp",
-      "grade": "S5",
-      "volume": "Sejarah",
-      "folder": "S5 Sejarah Materials",
-      "subject": "SEJ",
-      "name": "S5 Sej Praktis Topikal UASA",
-      "ext": "DOC",
-      "sizeMB": 0.0,
-      "driveUrl": "https://drive.google.com/file/d/1iqYR6kESgIWBPBxKa3TEQNxSaAC-jVcp/view"
-    },
-    {
-      "id": "16oC6vzLAMWZMw7b4_Sv39phj_RzBa_7f",
-      "grade": "S5",
-      "volume": "Sejarah",
-      "folder": "S5 Sejarah Materials",
-      "subject": "SEJ",
-      "name": "S5 SEJ UASA Ketas Model.pdf",
-      "ext": "PDF",
-      "sizeMB": 11.3,
-      "driveUrl": "https://drive.google.com/file/d/16oC6vzLAMWZMw7b4_Sv39phj_RzBa_7f/view"
-    },
-    {
-      "id": "1UYZt1J1cSkr4xe2e57kYYnMopyG4ke_3",
-      "grade": "S5",
-      "volume": "Sejarah",
-      "folder": "S5 Sejarah Materials",
-      "subject": "SEJ",
-      "name": "S5 SEJ UASA Ketas Model.pptx",
-      "ext": "PPTX",
-      "sizeMB": 36.1,
-      "driveUrl": "https://drive.google.com/file/d/1UYZt1J1cSkr4xe2e57kYYnMopyG4ke_3/view"
     },
     {
       "id": "1S0JISey8XoIqcGXTBPS0pDTS_DeNaoV_",

@@ -177,6 +177,10 @@ Every Survey feature from `explorer_survey_1`, `explorer_survey_2`, and `spec_mi
 | **M5** | `M5_s2_bm_v1_v4` | Complete S2 Bahasa Melayu V1–V4 (4 core bundles split into clean unit workbooks, extracted from `.ppt`/`.pptx` w/ `Jawapan`) | M1 | `PLANNED` | — |
 | **M6** | `M6_s2_eng_v1_v4` | Complete S2 English V1–V4 (5 core bundles split into clean unit workbooks, extracted from `.pptx`/`.ppt` w/ `Answers`) | M1 | `PLANNED` | — |
 | **M7** | `M7_final_e2e_deploy` | Final Milestone: Full rebuild + catalog regen → Phase 1 E2E Pass (Tiers 1→2→3→4) → Phase 2 Tier 5 Adversarial Hardening → Whole-Project Forensic Audit → GitHub Pages Push + Google Drive Sync | M1, M2, M3, M4, M5, M6, E2E (`TEST_READY.md`) | `PLANNED` | — |
+| **M8** | `M8_s3_all` | Standard 3 all subjects (94 Drive decks: BC 45, SCI/SC 24, MM 17, BM 4, ENG 4) — user request 2026-12-03 "把3456年级的也要做" | M7 | `PLANNED` | — |
+| **M9** | `M9_s4_all` | Standard 4 all subjects (72 decks; S4 MM V1 T1–T2 already live) | M7 | `PLANNED` | — |
+| **M10** | `M10_s5_all` | Standard 5 all subjects incl. SEJ (50 decks) | M7 | `PLANNED` | — |
+| **M11** | `M11_s6_all` | Standard 6 all subjects (100 decks) + final whole-site E2E/audit/deploy | M7 | `PLANNED` | — |
 
 ---
 
@@ -247,3 +251,14 @@ WORKBOOKS = [
 - E2E tests live strictly under `tests/e2e/` and test the compiled artifacts (`index.html`, `student.html`, `assets/*.js`, `lessons/**/*.html`) as an **opaque box** using Node/Python + Playwright (`google-chrome`) + static isolation checks.
 - Test runner command documented in `TEST_READY.md` MUST exit `0` when all Tiers 1–4 pass and non-zero on any failure, and support running by tier (`--tier 1`, `--tier 2`, `--tier 3`, `--tier 4`, or `--all`).
 - E2E tests MUST NOT depend on internal Python module implementation details — only on user-facing portal/lesson HTML behavior, DOM interactions, grading accuracy, Student vs Teacher isolation, offline file loading, and S2 curriculum completeness.
+
+## Execution Order Override (user, 2026-12-04)
+- **Skip SEJ (Sejarah) entirely.** Skip S1.
+- **Chapter-by-chapter across grades**: Round N = chapter/unit N for S2 → S3 → S4 → S5 → S6 (subjects MM, SC, BC, BM, ENG within each grade), then Round N+1.
+- Round 1 (chapter 1) first fills chapter 1 for S2 BM/ENG and S3–S6 (S2 MM/SC/BC ch1 already live, S4 MM T1 live).
+- Bundled decks (BM/ENG `U1-U9` etc.) are split per unit: unit N of a bundle belongs to Round N; answers come from the bundle's `Jawapan`/`Answers` slides.
+- Data module naming: `scripts/data_<grade>_<subj>_v<vol>_<t|u><n>.py`; registries `scripts/registry_<grade>_<subj>.py` (create S3–S6 registries as needed and add to build list).
+- Subagents repeatedly fail with third-party quota → main agent transcribes directly, one unit at a time, deploying after each round segment.
+
+### Round progress
+- Round 1: S2 BM U1 ✅ (3p, 7q) · S2 ENG U1 ⏳ · S3 ⏳ · S4 ⏳ · S5 ⏳ · S6 ⏳
